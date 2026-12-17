@@ -12,18 +12,28 @@ let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noiseBuf: AudioBuffer | null = null;
 let muted = false;
+const listeners = new Set<() => void>();
+
+/** "running" once sound can play; "blocked" while the browser is waiting for a click or key press. */
+export type AudioState = "running" | "blocked";
+export const getAudioState = (): AudioState => (ctx && ctx.state === "running" ? "running" : "blocked");
+export const subscribeAudio = (cb: () => void): (() => void) => {
+  listeners.add(cb);
+  return () => { listeners.delete(cb); };
+};
 
 const MASTER_GAIN = 0.55;
 
 export function unlockAudio(): void {
   if (typeof window === "undefined") return;
   if (ctx) {
-    if (ctx.state === "suspended") void ctx.resume();
+    if (ctx.state === "suspended") void ctx.resume().catch(() => {});
     return;
   }
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AC) return;
   ctx = new AC();
+  ctx.onstatechange = () => listeners.forEach((l) => l());
   master = ctx.createGain();
   master.gain.value = muted ? 0 : MASTER_GAIN;
   const comp = ctx.createDynamicsCompressor();
@@ -32,6 +42,7 @@ export function unlockAudio(): void {
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  void ctx.resume().catch(() => {});
 }
 
 export function setMuted(m: boolean): void {
@@ -106,7 +117,8 @@ const VOICES: Record<SoundName, (t: number) => void> = {
 
 /** Play a named sound after an optional delay (seconds). Silent until unlocked, or while muted. */
 export function playSound(name: SoundName, delay = 0): void {
-  if (!ctx || muted) return;
+  // while the browser still blocks sound, a scheduled note would only play late, so skip it
+  if (!ctx || muted || ctx.state !== "running") return;
   try {
     VOICES[name](ctx.currentTime + 0.02 + delay);
   } catch {

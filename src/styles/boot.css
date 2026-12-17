@@ -49,3 +49,8 @@
 /* Reduced motion: no flashing. One calm frame, then continue. */
 .boot--calm .boot__stack, .boot--calm .boot__flash, .boot--calm .boot__dot, .boot--calm .boot__black { display: none; }
 .boot--calm .boot__online { opacity: 1; }
+
+/* Shown only while the browser blocks sound (before the first click or key press). */
+.boot__hint { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 3; text-align: center; font: 500 12px/16px var(--font-body); letter-spacing: .2em; color: var(--text-muted); animation: boot-hint 1.6s ease-in-out infinite; }
+@keyframes boot-hint { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .boot__hint { animation: none; } }

@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { Volume2, VolumeX } from "lucide-react";
-import { playSound, unlockAudio } from "@/lib/fx/audio";
+import { getAudioState, playSound, subscribeAudio, unlockAudio } from "@/lib/fx/audio";
 import { useGame } from "@/store/game";
 import { HexBackground } from "./HexBackground";
 
@@ -23,6 +23,10 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
   const calm = useSyncExternalStore(subscribe, getReduce, getServerReduce);
   const muted = useGame((s) => s.muted);
   const setMuted = useGame((s) => s.setMuted);
+  const audio = useSyncExternalStore(subscribeAudio, getAudioState, () => "blocked" as const);
+
+  // Start the audio engine now. If the browser allows sound for this site it runs at once; otherwise it waits for the first click or key.
+  useEffect(() => { unlockAudio(); }, []);
 
   useEffect(() => {
     if (calm === null) return;
@@ -57,6 +61,7 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
       <div className="boot__flash" aria-hidden="true" />
       <div className="boot__dot" aria-hidden="true" />
       <div className="boot__black" aria-hidden="true" />
+      {audio === "blocked" && !muted && <div className="boot__hint">CLICK OR PRESS ANY KEY FOR SOUND</div>}
       <button
         type="button"
         className="lu-mute boot__mute"
