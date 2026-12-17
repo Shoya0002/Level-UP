@@ -1,0 +1,30 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Space+Grotesk:wght@400&display=swap">
+<style>
+html,body{margin:0;background:var(--bg-midnight)}
+svg{display:block;width:960px;height:288px}
+.ground{fill:var(--bg-midnight)}
+.b-accent{fill:var(--accent)}.b-azure{fill:var(--accent-azure)}.b-panel{fill:var(--bg-panel)}.b-neon{fill:var(--accent-neon)}.b-navy{fill:var(--bg-navy)}
+.cut{fill:none;stroke:var(--bg-midnight);stroke-width:1.5}.line{fill:none;stroke:var(--accent-azure);stroke-width:1.5}
+.name{font-family:var(--font-display);font-weight:700;font-size:96px;fill:var(--text-primary)}
+.tag{font-family:var(--font-body);font-size:14px;fill:var(--text-muted)}
+</style></head>
+<body>
+<svg viewBox="0 0 960 288" role="img" aria-label="Level Up design system cover">
+<!-- derivation
+ blocks: accent 160x176 slab, accent-azure 240x112, bg-panel 240x112, accent-neon 120x64, bg-navy 120x112; sides are multiples of space-8 (32); sharp corners (radius-none) because the system is sharp.
+ arrangement: a staggered stack right of x=480, bleeding off the top, right and bottom edges, cyan slab tallest.
+ pattern: flat-top hexagon outlines at radius space-8, because the product's own background is a hexagon network (the literal motif); ground-coloured cut-outs over the bright blocks, azure lines over the dark ones.
+ name: Orbitron 96px on two lines (Level / Up), tagline in text-muted; nothing crosses x<480. -->
+<rect class="ground" width="960" height="288"/>
+<rect class="b-accent" x="560" y="0" width="160" height="176"/><rect class="b-azure" x="720" y="64" width="240" height="112"/><rect class="b-panel" x="480" y="176" width="240" height="112"/><rect class="b-neon" x="720" y="176" width="120" height="64"/><rect class="b-navy" x="840" y="176" width="120" height="112"/>
+<defs><clipPath id="bright"><rect x="560" y="0" width="160" height="176"/><rect x="720" y="64" width="240" height="112"/><rect x="720" y="176" width="120" height="64"/></clipPath>
+<clipPath id="dark"><rect x="480" y="176" width="240" height="112"/><rect x="840" y="176" width="120" height="112"/></clipPath></defs>
+<path class="cut" clip-path="url(#bright)" d="M592.0 55.4 L576.0 83.1 L544.0 83.1 L528.0 55.4 L544.0 27.7 L576.0 27.7Z M592.0 110.9 L576.0 138.6 L544.0 138.6 L528.0 110.9 L544.0 83.1 L576.0 83.1Z M592.0 166.3 L576.0 194.0 L544.0 194.0 L528.0 166.3 L544.0 138.6 L576.0 138.6Z M640.0 27.7 L624.0 55.4 L592.0 55.4 L576.0 27.7 L592.0 0.0 L624.0 0.0Z M640.0 83.1 L624.0 110.9 L592.0 110.9 L576.0 83.1 L592.0 55.4 L624.0 55.4Z M640.0 138.6 L624.0 166.3 L592.0 166.3 L576.0 138.6 L592.0 110.9 L624.0 110.9Z M688.0 55.4 L672.0 83.1 L640.0 83.1 L624.0 55.4 L640.0 27.7 L672.0 27.7Z M688.0 110.9 L672.0 138.6 L640.0 138.6 L624.0 110.9 L640.0 83.1 L672.0 83.1Z M688.0 166.3 L672.0 194.0 L640.0 194.0 L624.0 166.3 L640.0 138.6 L672.0 138.6Z M736.0 27.7 L720.0 55.4 L688.0 55.4 L672.0 27.7 L688.0 0.0 L720.0 0.0Z M736.0 83.1 L720.0 110.9 L688.0 110.9 L672.0 83.1 L688.0 55.4 L720.0 55.4Z M736.0 138.6 L720.0 166.3 L688.0 166.3 L672.0 138.6 L688.0 110.9 L720.0 110.9Z M784.0 110.9 L768.0 138.6 L736.0 138.6 L720.0 110.9 L736.0 83.1 L768.0 83.1Z M784.0 166.3 L768.0 194.0 L736.0 194.0 L720.0 166.3 L736.0 138.6 L768.0 138.6Z M784.0 221.7 L768.0 249.4 L736.0 249.4 L720.0 221.7 L736.0 194.0 L768.0 194.0Z M832.0 83.1 L816.0 110.9 L784.0 110.9 L768.0 83.1 L784.0 55.4 L816.0 55.4Z M832.0 138.6 L816.0 166.3 L784.0 166.3 L768.0 138.6 L784.0 110.9 L816.0 110.9Z M832.0 194.0 L816.0 221.7 L784.0 221.7 L768.0 194.0 L784.0 166.3 L816.0 166.3Z M880.0 110.9 L864.0 138.6 L832.0 138.6 L816.0 110.9 L832.0 83.1 L864.0 83.1Z M880.0 166.3 L864.0 194.0 L832.0 194.0 L816.0 166.3 L832.0 138.6 L864.0 138.6Z M928.0 83.1 L912.0 110.9 L880.0 110.9 L864.0 83.1 L880.0 55.4 L912.0 55.4Z M928.0 138.6 L912.0 166.3 L880.0 166.3 L864.0 138.6 L880.0 110.9 L912.0 110.9Z M976.0 110.9 L960.0 138.6 L928.0 138.6 L912.0 110.9 L928.0 83.1 L960.0 83.1Z M976.0 166.3 L960.0 194.0 L928.0 194.0 L912.0 166.3 L928.0 138.6 L960.0 138.6Z"/>
+<path class="line" clip-path="url(#dark)" d="M544.0 194.0 L528.0 221.7 L496.0 221.7 L480.0 194.0 L496.0 166.3 L528.0 166.3Z M544.0 249.4 L528.0 277.1 L496.0 277.1 L480.0 249.4 L496.0 221.7 L528.0 221.7Z M592.0 221.7 L576.0 249.4 L544.0 249.4 L528.0 221.7 L544.0 194.0 L576.0 194.0Z M592.0 277.1 L576.0 304.8 L544.0 304.8 L528.0 277.1 L544.0 249.4 L576.0 249.4Z M640.0 194.0 L624.0 221.7 L592.0 221.7 L576.0 194.0 L592.0 166.3 L624.0 166.3Z M640.0 249.4 L624.0 277.1 L592.0 277.1 L576.0 249.4 L592.0 221.7 L624.0 221.7Z M688.0 221.7 L672.0 249.4 L640.0 249.4 L624.0 221.7 L640.0 194.0 L672.0 194.0Z M688.0 277.1 L672.0 304.8 L640.0 304.8 L624.0 277.1 L640.0 249.4 L672.0 249.4Z M736.0 194.0 L720.0 221.7 L688.0 221.7 L672.0 194.0 L688.0 166.3 L720.0 166.3Z M736.0 249.4 L720.0 277.1 L688.0 277.1 L672.0 249.4 L688.0 221.7 L720.0 221.7Z M880.0 221.7 L864.0 249.4 L832.0 249.4 L816.0 221.7 L832.0 194.0 L864.0 194.0Z M880.0 277.1 L864.0 304.8 L832.0 304.8 L816.0 277.1 L832.0 249.4 L864.0 249.4Z M928.0 194.0 L912.0 221.7 L880.0 221.7 L864.0 194.0 L880.0 166.3 L912.0 166.3Z M928.0 249.4 L912.0 277.1 L880.0 277.1 L864.0 249.4 L880.0 221.7 L912.0 221.7Z M976.0 221.7 L960.0 249.4 L928.0 249.4 L912.0 221.7 L928.0 194.0 L960.0 194.0Z M976.0 277.1 L960.0 304.8 L928.0 304.8 L912.0 277.1 L928.0 249.4 L960.0 249.4Z"/>
+<text class="tag" x="48" y="64">Discipline, made into power.</text>
+<text class="name" x="48" y="186">Level</text>
+<text class="name" x="48" y="270">Up</text>
+</svg>
+</body></html>

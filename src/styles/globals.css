@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./ds.css";
+@import "./shell.css";
+@import "./boot.css";
+@import "./onboarding.css";
+@import "./overlays.css";
+@import "./home.css";
+@import "./quests.css";
+@import "./market.css";
+@import "./stats.css";
+@import "./profile.css";
+
+html, body { background: var(--bg-midnight); color: var(--text-primary); }
+body { font-family: var(--font-body); font-size: 16px; line-height: 24px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+/* One focus rule for the whole app: always visible. */
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 100ms !important; scroll-behavior: auto !important; }
+}

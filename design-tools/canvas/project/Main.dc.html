@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome · A Console</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#020817}
+@keyframes ty{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bl{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(0,217,255,.5)}50%{box-shadow:0 0 0 6px rgba(0,217,255,0)}}
+.ty{animation:ty .8s steps(22) both}.fu{animation:fu .7s ease-out both}.cur{animation:bl 1s steps(1) infinite}.dot{animation:pd 2.4s ease-out infinite}
+.btn{transition:background .25s,box-shadow .25s}.btn:hover{background:rgba(0,217,255,.16);box-shadow:0 0 28px rgba(0,217,255,.25)}
+.btn:focus-visible,.mute:focus-visible{outline:2px solid #00D9FF;outline-offset:3px}
+.mute:hover{border-color:#00D9FF;color:#00D9FF}
+@media (prefers-reduced-motion:reduce){.ty,.fu,.cur,.dot{animation:none!important}}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#020817;font-family:'Space Grotesk',system-ui,sans-serif;color:#EAF4FF">
+  <div style="position:absolute;left:0;top:0"><dc-import name="HexBg" w="1440" h="900" cid="hx-a" ox="0.8" oy="0.25" hint-size="1440px,900px"></dc-import></div>
+  <div style="position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(2,8,23,.94) 0%,rgba(2,8,23,.72) 40%,rgba(2,8,23,0) 72%);pointer-events:none"></div>
+
+  <button class="mute" aria-label="Mute sound" style="position:absolute;right:40px;top:36px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(11,35,64,.6);border:1px solid rgba(47,140,255,.4);color:#EAF4FF;cursor:pointer;border-radius:0;padding:0">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+  </button>
+
+  <main style="position:absolute;left:140px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:10px;width:440px;font-size:15px;letter-spacing:.1em;color:#8FB4DB">
+      <div class="ty" style="display:flex;align-items:baseline;gap:10px;animation-delay:.2s"><span>&gt; CORE MODULES</span><span style="flex:1;border-bottom:1px dotted rgba(143,180,219,.4)"></span><span style="color:#00D9FF">OK</span></div>
+      <div class="ty" style="display:flex;align-items:baseline;gap:10px;animation-delay:.7s"><span>&gt; DOMAIN ENGINE</span><span style="flex:1;border-bottom:1px dotted rgba(143,180,219,.4)"></span><span style="color:#00D9FF">OK</span></div>
+      <div class="ty" style="display:flex;align-items:baseline;gap:10px;animation-delay:1.2s"><span>&gt; PLAYER DATA</span><span style="flex:1;border-bottom:1px dotted rgba(143,180,219,.4)"></span><span style="color:#EAF4FF">NOT FOUND</span></div>
+    </div>
+    <div class="fu" style="margin-top:56px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;letter-spacing:.24em;color:#9CC3EA;animation-delay:1.7s">
+      <span class="dot" style="width:8px;height:8px;border-radius:50%;background:#00D9FF;display:block"></span>SYSTEM STATUS: ONLINE
+    </div>
+    <h1 class="fu" style="margin:18px 0 0;font-family:Orbitron,'Space Grotesk',sans-serif;font-weight:700;font-size:112px;line-height:1.05;letter-spacing:.06em;color:#EAF4FF;text-shadow:0 0 44px rgba(0,217,255,.32);animation-delay:1.9s">LEVEL UP</h1>
+    <p class="fu" style="margin:20px 0 0;max-width:520px;font-size:21px;line-height:1.5;color:#C5DAF0;animation-delay:2.1s">A personal progression system designed to turn discipline into power.</p>
+    <button class="btn fu" style="margin-top:48px;height:60px;padding:0 32px;display:flex;align-items:center;gap:14px;background:rgba(0,217,255,.07);border:1px solid #00D9FF;color:#EAF4FF;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;letter-spacing:.22em;cursor:pointer;border-radius:0;animation-delay:2.3s">
+      <span aria-hidden="true" style="color:#00D9FF">&gt;</span>INITIALIZE PROFILE<span class="cur" aria-hidden="true" style="color:#00D9FF;margin-left:-8px">_</span>
+    </button>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

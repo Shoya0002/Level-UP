@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · Signature</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#020817}.lu,.lu *{box-sizing:border-box}
+.lu{font-family:'Space Grotesk',system-ui,sans-serif;color:#EAF4FF}
+.lu-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 32px;font:600 16px/24px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#EAF4FF;background:#00D9FF24;border:1px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18);cursor:pointer;transition:background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1),border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-btn:hover,.lu-btn.is-hover{background:#00D9FF38;box-shadow:0 0 34px rgba(0,217,255,0.30)}
+.lu-btn:active,.lu-btn.is-active{transform:translateY(1px);background:#00D9FF4D}
+.lu-btn:focus-visible,.lu-btn.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-btn:disabled,.lu-btn.is-disabled{color:#4D6A8C;background:transparent;border-color:#2A4263;box-shadow:none;cursor:not-allowed;transform:none}
+.lu-btn.is-loading{cursor:progress;pointer-events:none}
+.lu-btn--wide{width:560px;justify-content:space-between;padding:0 12px 0 28px}
+.lu-btn--block{width:100%}
+.lu-btn--secondary{background:transparent;border-color:#4676AB;box-shadow:none}
+.lu-btn--secondary:hover,.lu-btn--secondary.is-hover{background:#00D9FF24;border-color:#00D9FF;color:#00D9FF;box-shadow:none}
+.lu-btn--secondary:active,.lu-btn--secondary.is-active{background:#00D9FF38}
+.lu-btn--secondary:disabled,.lu-btn--secondary.is-disabled{background:transparent;color:#4D6A8C;border-color:#2A4263}
+.lu-btn--sm{height:44px;padding:0 20px;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.18em}
+.lu-prompt{color:#00D9FF}
+.lu-cursor{color:#00D9FF;margin-left:-8px;animation:lu-blink 1s steps(1) infinite}
+.lu-keycap{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #4676AB;background:#020817;font:500 12px/16px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.2em;color:#8FB4DB}
+.lu-meter{display:inline-flex;gap:3px}
+.lu-meter i{display:block;width:10px;height:14px;background:#00D9FF;opacity:.25;animation:lu-seg 1.2s ease-in-out infinite}
+.lu-meter i:nth-child(2){animation-delay:.15s}.lu-meter i:nth-child(3){animation-delay:.3s}.lu-meter i:nth-child(4){animation-delay:.45s}.lu-meter i:nth-child(5){animation-delay:.6s}
+@keyframes lu-seg{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes lu-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.lu-mute{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:#0B2340;color:#EAF4FF;border:1px solid #4676AB;border-radius:0;cursor:pointer;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-mute:hover,.lu-mute.is-hover{border-color:#00D9FF;color:#00D9FF}
+.lu-mute:active,.lu-mute.is-active{background:#00D9FF24}
+.lu-mute:focus-visible,.lu-mute.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-mute[aria-pressed="true"],.lu-mute.is-muted{color:#8FB4DB}
+.lu-field{display:flex;flex-direction:column;gap:8px;width:320px}
+.lu-label{font:500 13px/18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C5DAF0}
+.lu-input,.lu-select{display:block;width:100%;height:52px;padding:0 16px;font:400 16px/24px 'Space Grotesk',system-ui,sans-serif;color:#EAF4FF;background:#061426;border:1px solid #4676AB;border-radius:0;outline:none;color-scheme:dark;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-input::placeholder{color:#6F95BF}
+.lu-input:hover,.lu-input.is-hover,.lu-select:hover,.lu-select.is-hover{border-color:#2F8CFF}
+.lu-input:focus,.lu-input.is-focus,.lu-select:focus,.lu-select.is-focus{border-color:#00D9FF;box-shadow:0 0 0 3px #00D9FF47}
+.lu-input[aria-invalid="true"],.lu-input.is-error,.lu-select.is-error{border-color:#FF6B6B}
+.lu-input[aria-invalid="true"]:focus,.lu-input.is-error.is-focus{box-shadow:0 0 0 3px #FF6B6B24}
+.lu-input:disabled,.lu-input.is-disabled,.lu-select:disabled,.lu-select.is-disabled{color:#4D6A8C;background:#020817;border-color:#2A4263;cursor:not-allowed}
+.lu-help{font:400 12px/16px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.08em;color:#8FB4DB}
+.lu-help--row{display:flex;justify-content:space-between;gap:16px}
+.lu-msg{display:flex;align-items:center;gap:6px;font:500 13px/18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF6B6B}
+.lu-affix{display:flex}
+.lu-affix .lu-input{flex:1;min-width:0}
+.lu-unit{display:flex;align-items:center;padding:0 16px;border:1px solid #4676AB;border-left:0;background:#081B33;font:500 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;color:#C5DAF0}
+.lu-affix:focus-within .lu-unit,.lu-affix.is-focus .lu-unit{border-color:#00D9FF}
+.lu-affix.is-error .lu-unit{border-color:#FF6B6B}
+.lu-affix.is-disabled .lu-unit{border-color:#2A4263;color:#4D6A8C}
+.lu-selectwrap{position:relative}
+.lu-select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+.lu-selectwrap svg{position:absolute;right:14px;top:16px;pointer-events:none;color:#C5DAF0}
+.lu-seg{display:inline-flex;border:1px solid #4676AB;background:#061426}
+.lu-seg button{height:50px;padding:0 20px;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C5DAF0;background:transparent;border:0;border-left:1px solid #4676AB;cursor:pointer;transition:background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-seg button:first-child{border-left:0}
+.lu-seg button:hover,.lu-seg button.is-hover{background:#081B33;color:#EAF4FF}
+.lu-seg button[aria-checked="true"],.lu-seg button.is-selected{background:#00D9FF24;color:#EAF4FF;box-shadow:inset 0 -2px 0 #00D9FF}
+.lu-seg button:focus-visible,.lu-seg button.is-focus{outline:2px solid #00D9FF;outline-offset:-4px}
+.lu-seg.is-error{border-color:#FF6B6B}
+.lu-seg.is-disabled button{color:#4D6A8C;cursor:not-allowed}
+.lu-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:132px;height:164px;padding:16px;background:#061426;color:#C5DAF0;border:1px solid #4676AB;border-radius:0;cursor:pointer;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-card:hover,.lu-card.is-hover{border-color:#2F8CFF;background:#081B33}
+.lu-card:focus-visible,.lu-card.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-card[aria-pressed="true"],.lu-card.is-selected{border-color:#00D9FF;background:#00D9FF24;color:#EAF4FF;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-card:disabled,.lu-card.is-disabled{color:#4D6A8C;border-color:#2A4263;background:#020817;cursor:not-allowed}
+.lu-card__art{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#081B33;border:1px solid #2F8CFF47;color:#8FB4DB}
+.lu-card__check{position:absolute;top:8px;right:8px;display:none;align-items:center;justify-content:center;width:20px;height:20px;background:#00D9FF;color:#020817}
+.lu-card[aria-pressed="true"] .lu-card__check,.lu-card.is-selected .lu-card__check{display:flex}
+.lu-step{display:inline-flex;align-items:stretch;height:48px}
+.lu-step button{width:48px;display:flex;align-items:center;justify-content:center;background:#061426;color:#EAF4FF;border:1px solid #4676AB;border-radius:0;cursor:pointer;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-step button:hover,.lu-step button.is-hover{border-color:#00D9FF;color:#00D9FF}
+.lu-step button:active{background:#00D9FF24}
+.lu-step button:focus-visible,.lu-step button.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-step button:disabled{color:#4D6A8C;border-color:#2A4263;cursor:not-allowed}
+.lu-step output{display:flex;align-items:center;justify-content:center;width:64px;font:700 20px/28px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#EAF4FF;border-top:1px solid #4676AB;border-bottom:1px solid #4676AB;background:#081B33}
+.lu-range{-webkit-appearance:none;appearance:none;width:280px;height:44px;background:transparent;cursor:pointer;--pct:50%}
+.lu-range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#00D9FF var(--pct),#4676AB var(--pct))}
+.lu-range::-moz-range-track{height:4px;background:linear-gradient(90deg,#00D9FF var(--pct),#4676AB var(--pct))}
+.lu-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;background:#020817;border:2px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-range::-moz-range-thumb{width:16px;height:16px;background:#020817;border:2px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-range:focus-visible,.lu-range.is-focus{outline:2px solid #00D9FF;outline-offset:2px}
+.lu-range:disabled{opacity:.4;cursor:not-allowed}
+.lu-pips{display:inline-flex;gap:4px}
+.lu-pips button{width:20px;height:32px;padding:0;background:#061426;border:1px solid #4676AB;border-radius:0;cursor:pointer}
+.lu-pips button[aria-pressed="true"],.lu-pips button.is-on{background:#00D9FF;border-color:#00D9FF}
+.lu-pips button:hover{border-color:#00D9FF}
+.lu-pips button:focus-visible{outline:2px solid #00D9FF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+ .lu-cursor,.lu-meter i{animation:none}.lu-meter i{opacity:.7}
+ .lu-btn,.lu-mute,.lu-input,.lu-select,.lu-card,.lu-seg button,.lu-step button{transition-duration:100ms}
+}.lu-mute.off{color:#8FB4DB}.lu-field.fw{width:100%}@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(0,217,255,.5)}50%{box-shadow:0 0 0 6px rgba(0,217,255,0)}}.fu{animation:fu .7s ease-out both}.dot{animation:pd 2.4s ease-out infinite}@media (prefers-reduced-motion:reduce){.fu,.dot{animation:none!important}}.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:96px;height:56px;border-radius:8px;border:1px solid transparent;color:#8FB4DB;text-decoration:none;transition:color 200ms,background 200ms}.tile span{font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.14em}.tile:hover{color:#EAF4FF;background:rgba(47,140,255,.1)}.tile.on{color:#00D9FF;background:rgba(0,217,255,.12);border-color:#00D9FF}.tile:focus-visible,.hold:focus-visible{outline:2px solid #00D9FF;outline-offset:2px}.sg{flex:1;height:100%;background:#0B2340;border:1px solid #2A4263;box-sizing:border-box}.sg.on{background:#00D9FF;border-color:#00D9FF}.hold{position:relative;overflow:hidden;width:208px;height:48px;padding:0;background:#061426;border:1px solid #00D9FF;color:#00D9FF;font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.16em;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}.hold .hf{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(0,217,255,.32);transition:width .25s ease-out}.hold.on .hf{width:100%;transition:width 1.2s linear}.hold .ht{position:relative}.hold:hover{background:rgba(0,217,255,.1)}.done{display:inline-flex;align-items:center;gap:8px;height:48px;width:208px;justify-content:center;color:#34D399;font:600 12px/1 'Space Grotesk',sans-serif;letter-spacing:.16em}.rk{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #4676AB;color:#EAF4FF;font:700 14px/1 Orbitron,sans-serif;flex:none}.qn{flex:1;min-width:0;font:600 17px/24px 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#EAF4FF}.qn.d{color:#8FB4DB;text-decoration:line-through;text-decoration-color:#4676AB}.qx{width:92px;text-align:right;font:700 16px/1 Orbitron,sans-serif;letter-spacing:.06em;color:#EAF4FF;font-variant-numeric:tabular-nums}.qx.d{color:#8FB4DB}.cap{font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.2em;color:#8FB4DB}@media (prefers-reduced-motion:reduce){.hold .hf{transition:none!important}}.sg.ga{background:rgba(251,191,36,.3);border-color:#FBBF24}.sg.gr{background:rgba(255,107,107,.3);border-color:#FF6B6B}.hold.pri{background:#00D9FF;color:#020817;border-color:#00D9FF}.hold.pri .hf{background:rgba(2,8,23,.32)}.hold.pri:hover{background:#19BFFF}.pv{height:32px;padding:0 12px;background:transparent;border:1px solid #2A4263;color:#8FB4DB;font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;cursor:pointer}.pv.on{border-color:#00D9FF;color:#00D9FF}.pv:focus-visible{outline:2px solid #00D9FF;outline-offset:2px}.bn{display:flex;align-items:center;gap:10px;padding:12px 16px;margin-bottom:16px;font:600 13px/18px 'Space Grotesk',sans-serif;letter-spacing:.14em;border:1px solid}.bn.a{color:#FBBF24;border-color:#FBBF24;background:rgba(251,191,36,.08)}.bn.r{color:#FF6B6B;border-color:#FF6B6B;background:rgba(255,107,107,.08)}.tm.a{color:#FBBF24}.tm.r{color:#FF6B6B}@keyframes scan{0%{transform:translateY(0);opacity:0}8%{opacity:.5}92%{opacity:.5}100%{transform:translateY(640px);opacity:0}}.scan{position:absolute;left:0;right:0;top:44px;height:2px;background:linear-gradient(90deg,rgba(0,217,255,0),#00D9FF,rgba(0,217,255,0));animation:scan 7s linear infinite;pointer-events:none}@media (prefers-reduced-motion:reduce){.scan{display:none}}.qrow{display:flex;align-items:center;gap:16px;height:76px;padding:0 20px;background:rgba(11,35,64,.5);border:1px solid #2F8CFF47;border-left:3px solid #00D9FF;margin-bottom:12px}.qrow.x{border-left-color:#2A4263}.st{display:flex;justify-content:space-between;align-items:baseline;height:48px;border-bottom:1px solid #1B3556}.st:last-of-type{border-bottom:0}.st b{font:700 18px/1 Orbitron,sans-serif;letter-spacing:.08em;color:#EAF4FF}.ex{position:absolute;font:700 13px/1 Orbitron,sans-serif;color:#00D9FF}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#020817;font-family:'Space Grotesk',system-ui,sans-serif;color:#EAF4FF"><div style="position:absolute;left:0;top:0"><dc-import name="HexBg" w="1440" h="900" cid="hx-hv2" ox="0.5" oy="0.4" hint-size="1440px,900px"></dc-import></div><div style="position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(2,8,23,.55);pointer-events:none"></div><header style="position:absolute;left:0;top:0;width:1440px;height:72px;background:rgba(2,8,23,.82);border-bottom:1px solid #2F8CFF47"><div style="position:absolute;left:40px;top:16px"><svg width="40" height="40" viewBox="0 0 24 24" aria-label="Level Up" role="img"><polygon points="12,1.5 21.5,7 21.5,17 12,22.5 2.5,17 2.5,7" fill="none" stroke="#00D9FF" stroke-width="1.4"/><path d="M8 13.5l4-4 4 4M8 17l4-4 4 4" fill="none" stroke="#EAF4FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><nav aria-label="Main" style="position:absolute;left:464px;top:8px;display:flex;gap:8px"><a class="tile" href="#" aria-label="Market"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg><span>MARKET</span></a><a class="tile" href="#" aria-label="Stats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>STATS</span></a><a class="tile on" href="#" aria-label="Home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>HOME</span></a><a class="tile" href="#" aria-label="Quests"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg><span>QUESTS</span></a><a class="tile" href="#" aria-label="Profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>PROFILE</span></a></nav><div style="position:absolute;right:112px;top:0;height:72px;display:flex;align-items:center;gap:10px;color:#EAF4FF" aria-label="Drachmae balance"><span style="color:#00D9FF;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><span style="font:700 18px/1 Orbitron,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums">1,240</span><span style="font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.14em;color:#8FB4DB">DRACHMAE</span></div></header><div class="fu"><section style="position:absolute;left:80px;top:128px;width:400px;height:680px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));background:#2F8CFF72"><div style="position:absolute;inset:1px;clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));background:rgba(6,20,38,.9)"><div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #2F8CFF47;background:rgba(11,35,64,.75)"><span style="font:700 13px/1 Orbitron,sans-serif;letter-spacing:.18em;color:#00D9FF">[ PLAYER STATUS ]</span><span style="display:flex;gap:6px"><i style="width:6px;height:6px;background:#00D9FF;display:block"></i><i style="width:6px;height:6px;background:#2F8CFF;display:block"></i><i style="width:6px;height:6px;background:#4676AB;display:block"></i></span></div><div style="padding:28px 28px;display:flex;flex-direction:column;position:relative"><div style="display:flex;align-items:center;gap:20px"><svg width="88" height="88" viewBox="0 0 24 24" style="flex:none" role="img" aria-label="Player avatar"><polygon points="12,1 22,6.5 22,17.5 12,23 2,17.5 2,6.5" fill="#0B2340" stroke="#2F8CFF" stroke-width=".8"/><g transform="translate(6 5.5) scale(.5)" fill="none" stroke="#8FB4DB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></svg><div><div class="cap">NAME</div><h1 style="margin:8px 0 0;font:700 30px/1 Orbitron,sans-serif;letter-spacing:.1em">SUNG</h1></div></div><div style="margin-top:28px;border-top:1px solid #1B3556"><div class="st"><span class="cap" style="line-height:48px">RANK</span><span style="display:flex;align-items:center;gap:10px"><svg width="30" height="30" viewBox="0 0 24 24" style="flex:none;filter:drop-shadow(0 0 10px rgba(0,217,255,.55));" role="img" aria-label="Rank {{rankL}}"><polygon points="12,1.5 21.5,7 21.5,17 12,22.5 2.5,17 2.5,7" fill="#0B2340" stroke="#00D9FF" stroke-width="1.4"/><text x="12" y="16" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="700" font-size="11" fill="#EAF4FF">{{rankL}}</text></svg><b style="font-size:15px">{{title}}</b></span></div><div class="st"><span class="cap" style="line-height:48px">LEVEL</span><b style="line-height:48px;font-size:26px;text-shadow:0 0 24px rgba(0,217,255,.4)">{{level}}</b></div><div class="st"><span class="cap" style="line-height:48px">XP</span><b style="line-height:48px">{{xp}} / {{max}}</b></div></div><div style="margin-top:24px"><div role="img" aria-label="XP {{xp}} of {{max}}" style="display:flex;gap:3px;height:14px;"><sc-for list="{{segs}}" as="s" hint-placeholder-count="25"><i class="sg {{s.cls}}"></i></sc-for></div><div class="cap" style="margin-top:10px;text-align:right"><sc-if value="{{notMaxed}}" hint-placeholder-val="{{ true }}"><span>{{toNext}} TO LEVEL {{nextLevel}}</span></sc-if><sc-if value="{{maxed}}" hint-placeholder-val="{{ false }}"><span style="color:#00D9FF">MAX LEVEL</span></sc-if></div></div></div></div></section></div><div class="fu" style="animation-delay:.15s"><section style="position:absolute;left:520px;top:128px;width:840px;height:680px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));background:#2F8CFF72"><div style="position:absolute;inset:1px;clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));background:rgba(6,20,38,.9)"><div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #2F8CFF47;background:rgba(11,35,64,.75)"><span style="font:700 13px/1 Orbitron,sans-serif;letter-spacing:.18em;color:#00D9FF">[ SYSTEM  ·  DAILY QUESTS ]</span><span style="display:flex;gap:6px"><i style="width:6px;height:6px;background:#00D9FF;display:block"></i><i style="width:6px;height:6px;background:#2F8CFF;display:block"></i><i style="width:6px;height:6px;background:#4676AB;display:block"></i></span></div><div class="scan"></div><div style="padding:24px 28px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><span style="font:700 14px/1 Orbitron,sans-serif;letter-spacing:.2em;color:#EAF4FF">[ ! ]  DAILY QUESTS HAVE ARRIVED</span><span class="cap tm {{timeCls}}" style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>{{timeLabel}}</span></div><sc-if value="{{showAmber}}" hint-placeholder-val="{{ false }}"><div class="bn a" role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>XP AT RISK  ·  UP TO −{{riskXp}} XP IF TODAY IS FAILED</span></div></sc-if><sc-if value="{{showRed}}" hint-placeholder-val="{{ false }}"><div class="bn r" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>LEVEL DOWN RISK  ·  −{{riskXp}} XP  ·  LEVEL {{lowerLevel}}</span></div></sc-if><sc-if value="{{hasQuests}}" hint-placeholder-val="{{ true }}"><sc-for list="{{quests}}" as="q" hint-placeholder-count="4"><div class="qrow {{q.nameCls}}"><span class="rk">{{q.rank}}</span><span class="qn {{q.nameCls}}">{{q.name}}</span><span class="qx {{q.nameCls}}">{{q.xpLabel}}</span><sc-if value="{{q.pending}}" hint-placeholder-val="{{ true }}"><button class="hold {{q.holdCls}} {{q.nextCls}}" aria-label="Hold to complete {{q.name}}" onPointerDown="{{q.down}}" onPointerUp="{{q.up}}" onPointerLeave="{{q.up}}" onKeyDown="{{q.kdown}}" onKeyUp="{{q.up}}"><span class="hf"></span><span class="ht">HOLD TO COMPLETE</span></button></sc-if><sc-if value="{{q.isDone}}" hint-placeholder-val="{{ false }}"><span class="done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> COMPLETE</span></sc-if></div></sc-for></sc-if><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding:32px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px"><span style="color:#4676AB"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></span><h3 style="margin:0;font:700 20px/1.3 Orbitron,sans-serif;letter-spacing:.12em">NO DAILY QUESTS YET</h3><p style="margin:0;max-width:420px;font:400 15px/22px 'Space Grotesk',sans-serif;color:#8FB4DB">Daily quests are the habits you repeat every day. Create your first one to start earning XP.</p><button class="lu-btn" style="margin-top:8px">New daily quest</button></div></sc-if><div class="cap" style="margin-top:8px;letter-spacing:.14em">FAILURE TO COMPLETE WILL APPLY A PENALTY AT DAY END.</div></div></div></section></div><div style="position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:8px"><span class="cap" style="margin-right:6px">PREVIEW STATE (CANVAS ONLY)</span><sc-for list="{{views}}" as="v" hint-placeholder-count="6"><button class="pv {{v.cls}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div><button class="mute lu-mute {{muteClass}}" onClick="{{toggleMute}}" aria-pressed="{{pressed}}" aria-label="Mute sound" style="position:absolute;right:40px;top:12px"><sc-if value="{{isOn}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg></sc-if><sc-if value="{{isMuted}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg></sc-if></button></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const MAX0 = 500;
+const QS = [
+  { id: '1', name: 'Morning workout', rank: 'C', xp: 40 },
+  { id: '2', name: 'Read 20 pages', rank: 'D', xp: 25 },
+  { id: '3', name: 'Budget review', rank: 'D', xp: 25 },
+  { id: '4', name: 'Inbox zero', rank: 'E', xp: 10 }
+];
+const V = {
+  default: { label: 'DEFAULT', level: 14, rank: 'D', title: 'WARRIOR', xp: 340, max: 500, done: { '4': 1 }, time: '6H 12M', near: false },
+  first:   { label: 'FIRST TIME', level: 1, rank: 'E', title: 'PEASANT', xp: 0, max: 100, none: true, time: '', near: false },
+  cleared: { label: 'ALL CLEARED', level: 14, rank: 'D', title: 'WARRIOR', xp: 500, max: 500, done: { '1': 1, '2': 1, '3': 1, '4': 1 }, time: '6H 12M', near: false },
+  amber:   { label: 'XP AT RISK', level: 14, rank: 'D', title: 'WARRIOR', xp: 340, max: 500, done: { '4': 1 }, time: '1H 04M', near: true },
+  red:     { label: 'LEVEL DOWN RISK', level: 14, rank: 'D', title: 'WARRIOR', xp: 40, max: 500, done: { '4': 1 }, time: '1H 04M', near: true },
+  maxed:   { label: 'LEVEL 100', level: 100, rank: 'S', title: 'SHADOW MONARCH', xp: 1, max: 1, done: { '1': 1, '4': 1 }, time: '6H 12M', near: false, maxed: true }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const muted = !!(this.state && this.state.muted);
+    const s = this.state || {};
+    const view = s.view || 'default';
+    const v = V[view];
+    const extra = s.extra || {};
+    const hold = s.hold || '';
+    const start = (id) => {
+      this.setState({ hold: id });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => {
+        const e = Object.assign({}, (this.state && this.state.extra) || {}); e[id] = 1;
+        this.setState({ extra: e, hold: '' });
+      }, 1200);
+    };
+    const stop = () => { clearTimeout(this._t); if (this.state && this.state.hold) this.setState({ hold: '' }); };
+    const done = Object.assign({}, v.done || {}, extra);
+    const list = v.none ? [] : QS;
+    let xp = v.xp; list.forEach((q) => { if (extra[q.id] && !(v.done || {})[q.id]) xp += q.xp; });
+    xp = Math.min(xp, v.max);
+    const pend = list.filter((q) => !done[q.id]);
+    const risk = pend.reduce((a, q) => a + q.xp, 0);
+    const down = !v.maxed && v.near && pend.length > 0 && risk > xp;
+    const amber = !v.maxed && v.near && pend.length > 0 && !down;
+    const lit = Math.round(xp / v.max * 25);
+    const rs = (down || amber) ? Math.max(1, Math.min(lit, Math.round(Math.min(risk, xp) / v.max * 25))) : 0;
+    const tone = down ? 'r' : amber ? 'a' : '';
+    const nextId = pend.length ? pend[0].id : '';
+    return {
+      isMuted: muted, isOn: !muted, pressed: muted ? 'true' : 'false', muteClass: muted ? 'off' : '', toggleMute: () => this.setState({ muted: !muted }),
+      level: v.level, rankL: v.rank, title: v.title, xp, max: v.max, toNext: v.max - xp, nextLevel: v.level + 1, lowerLevel: v.level - 1,
+      maxed: !!v.maxed, notMaxed: !v.maxed, none: !!v.none, hasQuests: !v.none,
+      segs: Array.from({ length: 25 }, (_, i) => ({ cls: i < lit ? (i >= lit - rs && rs ? (down ? 'gr' : 'ga') : 'on') : '' })),
+      showAmber: amber, showRed: down, tone, riskXp: risk,
+      cleared: !v.none && pend.length === 0, active: !v.none && pend.length > 0,
+      timeLabel: pend.length ? v.time + ' LEFT  ·  ' + pend.length + ' REMAINING' : 'DAILY QUESTS CLEARED',
+      timeCls: tone,
+      quests: list.map((q) => ({
+        name: q.name, rank: q.rank, xpLabel: '+' + q.xp + ' XP',
+        isDone: !!done[q.id], pending: !done[q.id], nameCls: done[q.id] ? 'd' : '', holdCls: hold === q.id ? 'on' : '', nextCls: nextId === q.id ? 'pri' : '',
+        down: () => start(q.id), up: stop,
+        kdown: (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(q.id); } }
+      })),
+      views: Object.keys(V).map((k) => ({ label: V[k].label, cls: k === view ? 'on' : '', pick: () => { clearTimeout(this._t); this.setState({ view: k, extra: {}, hold: '' }); } }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quests: Special · phone (try it)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#020817}.lu,.lu *{box-sizing:border-box}
+.lu{font-family:'Space Grotesk',system-ui,sans-serif;color:#EAF4FF}
+.lu-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 32px;font:600 16px/24px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#EAF4FF;background:#00D9FF24;border:1px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18);cursor:pointer;transition:background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1),border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-btn:hover,.lu-btn.is-hover{background:#00D9FF38;box-shadow:0 0 34px rgba(0,217,255,0.30)}
+.lu-btn:active,.lu-btn.is-active{transform:translateY(1px);background:#00D9FF4D}
+.lu-btn:focus-visible,.lu-btn.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-btn:disabled,.lu-btn.is-disabled{color:#4D6A8C;background:transparent;border-color:#2A4263;box-shadow:none;cursor:not-allowed;transform:none}
+.lu-btn.is-loading{cursor:progress;pointer-events:none}
+.lu-btn--wide{width:560px;justify-content:space-between;padding:0 12px 0 28px}
+.lu-btn--block{width:100%}
+.lu-btn--secondary{background:transparent;border-color:#4676AB;box-shadow:none}
+.lu-btn--secondary:hover,.lu-btn--secondary.is-hover{background:#00D9FF24;border-color:#00D9FF;color:#00D9FF;box-shadow:none}
+.lu-btn--secondary:active,.lu-btn--secondary.is-active{background:#00D9FF38}
+.lu-btn--secondary:disabled,.lu-btn--secondary.is-disabled{background:transparent;color:#4D6A8C;border-color:#2A4263}
+.lu-btn--sm{height:44px;padding:0 20px;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.18em}
+.lu-prompt{color:#00D9FF}
+.lu-cursor{color:#00D9FF;margin-left:-8px;animation:lu-blink 1s steps(1) infinite}
+.lu-keycap{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #4676AB;background:#020817;font:500 12px/16px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.2em;color:#8FB4DB}
+.lu-meter{display:inline-flex;gap:3px}
+.lu-meter i{display:block;width:10px;height:14px;background:#00D9FF;opacity:.25;animation:lu-seg 1.2s ease-in-out infinite}
+.lu-meter i:nth-child(2){animation-delay:.15s}.lu-meter i:nth-child(3){animation-delay:.3s}.lu-meter i:nth-child(4){animation-delay:.45s}.lu-meter i:nth-child(5){animation-delay:.6s}
+@keyframes lu-seg{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes lu-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.lu-mute{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:#0B2340;color:#EAF4FF;border:1px solid #4676AB;border-radius:0;cursor:pointer;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-mute:hover,.lu-mute.is-hover{border-color:#00D9FF;color:#00D9FF}
+.lu-mute:active,.lu-mute.is-active{background:#00D9FF24}
+.lu-mute:focus-visible,.lu-mute.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-mute[aria-pressed="true"],.lu-mute.is-muted{color:#8FB4DB}
+.lu-field{display:flex;flex-direction:column;gap:8px;width:320px}
+.lu-label{font:500 13px/18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C5DAF0}
+.lu-input,.lu-select{display:block;width:100%;height:52px;padding:0 16px;font:400 16px/24px 'Space Grotesk',system-ui,sans-serif;color:#EAF4FF;background:#061426;border:1px solid #4676AB;border-radius:0;outline:none;color-scheme:dark;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-input::placeholder{color:#6F95BF}
+.lu-input:hover,.lu-input.is-hover,.lu-select:hover,.lu-select.is-hover{border-color:#2F8CFF}
+.lu-input:focus,.lu-input.is-focus,.lu-select:focus,.lu-select.is-focus{border-color:#00D9FF;box-shadow:0 0 0 3px #00D9FF47}
+.lu-input[aria-invalid="true"],.lu-input.is-error,.lu-select.is-error{border-color:#FF6B6B}
+.lu-input[aria-invalid="true"]:focus,.lu-input.is-error.is-focus{box-shadow:0 0 0 3px #FF6B6B24}
+.lu-input:disabled,.lu-input.is-disabled,.lu-select:disabled,.lu-select.is-disabled{color:#4D6A8C;background:#020817;border-color:#2A4263;cursor:not-allowed}
+.lu-help{font:400 12px/16px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.08em;color:#8FB4DB}
+.lu-help--row{display:flex;justify-content:space-between;gap:16px}
+.lu-msg{display:flex;align-items:center;gap:6px;font:500 13px/18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF6B6B}
+.lu-affix{display:flex}
+.lu-affix .lu-input{flex:1;min-width:0}
+.lu-unit{display:flex;align-items:center;padding:0 16px;border:1px solid #4676AB;border-left:0;background:#081B33;font:500 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;color:#C5DAF0}
+.lu-affix:focus-within .lu-unit,.lu-affix.is-focus .lu-unit{border-color:#00D9FF}
+.lu-affix.is-error .lu-unit{border-color:#FF6B6B}
+.lu-affix.is-disabled .lu-unit{border-color:#2A4263;color:#4D6A8C}
+.lu-selectwrap{position:relative}
+.lu-select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+.lu-selectwrap svg{position:absolute;right:14px;top:16px;pointer-events:none;color:#C5DAF0}
+.lu-seg{display:inline-flex;border:1px solid #4676AB;background:#061426}
+.lu-seg button{height:50px;padding:0 20px;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C5DAF0;background:transparent;border:0;border-left:1px solid #4676AB;cursor:pointer;transition:background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-seg button:first-child{border-left:0}
+.lu-seg button:hover,.lu-seg button.is-hover{background:#081B33;color:#EAF4FF}
+.lu-seg button[aria-checked="true"],.lu-seg button.is-selected{background:#00D9FF24;color:#EAF4FF;box-shadow:inset 0 -2px 0 #00D9FF}
+.lu-seg button:focus-visible,.lu-seg button.is-focus{outline:2px solid #00D9FF;outline-offset:-4px}
+.lu-seg.is-error{border-color:#FF6B6B}
+.lu-seg.is-disabled button{color:#4D6A8C;cursor:not-allowed}
+.lu-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:132px;height:164px;padding:16px;background:#061426;color:#C5DAF0;border:1px solid #4676AB;border-radius:0;cursor:pointer;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-card:hover,.lu-card.is-hover{border-color:#2F8CFF;background:#081B33}
+.lu-card:focus-visible,.lu-card.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-card[aria-pressed="true"],.lu-card.is-selected{border-color:#00D9FF;background:#00D9FF24;color:#EAF4FF;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-card:disabled,.lu-card.is-disabled{color:#4D6A8C;border-color:#2A4263;background:#020817;cursor:not-allowed}
+.lu-card__art{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#081B33;border:1px solid #2F8CFF47;color:#8FB4DB}
+.lu-card__check{position:absolute;top:8px;right:8px;display:none;align-items:center;justify-content:center;width:20px;height:20px;background:#00D9FF;color:#020817}
+.lu-card[aria-pressed="true"] .lu-card__check,.lu-card.is-selected .lu-card__check{display:flex}
+.lu-step{display:inline-flex;align-items:stretch;height:48px}
+.lu-step button{width:48px;display:flex;align-items:center;justify-content:center;background:#061426;color:#EAF4FF;border:1px solid #4676AB;border-radius:0;cursor:pointer;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-step button:hover,.lu-step button.is-hover{border-color:#00D9FF;color:#00D9FF}
+.lu-step button:active{background:#00D9FF24}
+.lu-step button:focus-visible,.lu-step button.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-step button:disabled{color:#4D6A8C;border-color:#2A4263;cursor:not-allowed}
+.lu-step output{display:flex;align-items:center;justify-content:center;width:64px;font:700 20px/28px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#EAF4FF;border-top:1px solid #4676AB;border-bottom:1px solid #4676AB;background:#081B33}
+.lu-range{-webkit-appearance:none;appearance:none;width:280px;height:44px;background:transparent;cursor:pointer;--pct:50%}
+.lu-range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#00D9FF var(--pct),#4676AB var(--pct))}
+.lu-range::-moz-range-track{height:4px;background:linear-gradient(90deg,#00D9FF var(--pct),#4676AB var(--pct))}
+.lu-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;background:#020817;border:2px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-range::-moz-range-thumb{width:16px;height:16px;background:#020817;border:2px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-range:focus-visible,.lu-range.is-focus{outline:2px solid #00D9FF;outline-offset:2px}
+.lu-range:disabled{opacity:.4;cursor:not-allowed}
+.lu-pips{display:inline-flex;gap:4px}
+.lu-pips button{width:20px;height:32px;padding:0;background:#061426;border:1px solid #4676AB;border-radius:0;cursor:pointer}
+.lu-pips button[aria-pressed="true"],.lu-pips button.is-on{background:#00D9FF;border-color:#00D9FF}
+.lu-pips button:hover{border-color:#00D9FF}
+.lu-pips button:focus-visible{outline:2px solid #00D9FF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+ .lu-cursor,.lu-meter i{animation:none}.lu-meter i{opacity:.7}
+ .lu-btn,.lu-mute,.lu-input,.lu-select,.lu-card,.lu-seg button,.lu-step button{transition-duration:100ms}
+}
+.lu-window{position:relative;background:#2F8CFF72;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.lu-window__in{margin:1px;background:#061426E6;clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,17px 100%,0 calc(100% - 17px));height:calc(100% - 2px)}
+.lu-window__bar{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 24px;border-bottom:1px solid #2F8CFF47;background:#0B2340;font:700 13px/18px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#00D9FF}
+.lu-window__body{padding:24px}
+.lu-window--hero{filter:drop-shadow(0 0 22px rgba(0,217,255,.22))}
+.lu-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:96px;height:56px;border-radius:8px;border:1px solid transparent;background:transparent;color:#8FB4DB;text-decoration:none;cursor:pointer;transition:color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),background 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-tile span{font:500 12px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.lu-tile:hover,.lu-tile.is-hover{color:#EAF4FF;background:rgba(47,140,255,.1)}
+.lu-tile[aria-current="page"],.lu-tile.is-active{color:#00D9FF;background:#00D9FF24;border-color:#00D9FF}
+.lu-tile:focus-visible,.lu-tile.is-focus{outline:2px solid #00D9FF;outline-offset:2px}
+.lu-tile--icon{width:auto;flex:1;height:48px}.lu-tile--icon span{display:none}
+.lu-rank{flex:none}.lu-rank--s{filter:drop-shadow(0 0 8px rgba(0,217,255,.5))}
+.lu-drach{display:inline-flex;align-items:center;gap:8px;color:#EAF4FF}
+.lu-drach svg{color:#00D9FF}
+.lu-drach b{font:700 18px/1 Orbitron,'Space Grotesk',sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.lu-drach small{font:500 12px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;color:#8FB4DB}
+.lu-drach--lg b{font-size:28px}.lu-drach--sm b{font-size:15px}
+.lu-need{display:inline-flex;align-items:center;gap:6px;font:500 13px/18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FBBF24}
+.lu-xp{display:flex;gap:3px;height:14px}
+.lu-xp i{display:block;flex:1;height:100%;background:#0B2340;border:1px solid #2A4263}
+.lu-xp i.on{background:#00D9FF;border-color:#00D9FF}
+.lu-xp i.warn{background:#FBBF244D;border-color:#FBBF24}
+.lu-xp i.risk{background:#FF6B6B4D;border-color:#FF6B6B}
+.lu-xp--sm{height:10px}
+.lu-xp__meta{display:flex;justify-content:space-between;margin-top:8px;font:500 12px/16px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8FB4DB}
+.lu-xp__meta b{color:#EAF4FF;font-weight:600}.lu-xp__meta .max{color:#00D9FF}
+.lu-hold{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;width:208px;height:48px;padding:0;background:#061426;border:1px solid #00D9FF;border-radius:0;color:#00D9FF;font:600 12px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.lu-hold__fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#00D9FF38;transition:width 250ms ease-out}
+.lu-hold__label{position:relative}
+.lu-hold:hover,.lu-hold.is-hover{background:#00D9FF24}
+.lu-hold:focus-visible,.lu-hold.is-focus{outline:2px solid #00D9FF;outline-offset:2px}
+.lu-hold.is-holding .lu-hold__fill{transition:width 1200ms linear}
+.lu-hold.is-next{background:#00D9FF;color:#020817}.lu-hold.is-next .lu-hold__fill{background:rgba(2,8,23,.32)}
+.lu-hold.is-next:hover{background:#19BFFF}
+.lu-hold.is-denied{animation:lu-shake .3s ease-in-out}
+.lu-hold:disabled{color:#4D6A8C;border-color:#2A4263;background:transparent;cursor:not-allowed}
+.lu-done{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:208px;height:48px;color:#34D399;font:600 12px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+@keyframes lu-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lu-badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border:1px solid #4676AB;background:transparent;color:#C5DAF0;font:600 12px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.lu-badge--success{color:#34D399;border-color:#34D399;background:#34D39924}
+.lu-badge--warning{color:#FBBF24;border-color:#FBBF24;background:#FBBF2424}
+.lu-badge--danger{color:#FF6B6B;border-color:#FF6B6B;background:#FF6B6B24}
+.lu-badge--special{color:#B794F6;border-color:#B794F6;background:#B794F624}
+.lu-badge--neutral{color:#8FB4DB;border-color:#2A4263}
+.lu-count{display:inline-flex;align-items:center;gap:8px;font:500 12px/16px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8FB4DB}
+.lu-count b{font:700 16px/1 Orbitron,'Space Grotesk',sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#EAF4FF}
+.lu-count.is-warn,.lu-count.is-warn b{color:#FBBF24}.lu-count.is-over,.lu-count.is-over b{color:#FF6B6B}
+.lu-quest{display:flex;align-items:center;gap:16px;min-height:76px;padding:0 20px;background:#0B234080;border:1px solid #2F8CFF47;border-left:3px solid #00D9FF}
+.lu-quest__rk{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border:1px solid #4676AB;font:700 14px/1 Orbitron,'Space Grotesk',sans-serif;color:#EAF4FF}
+.lu-quest__name{flex:1;min-width:0;font:600 17px/24px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#EAF4FF}
+.lu-quest__meta{display:flex;align-items:center;gap:12px;margin-top:4px}
+.lu-quest__xp{width:92px;text-align:right;font:700 16px/1 Orbitron,'Space Grotesk',sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#EAF4FF}
+.lu-quest.is-done{border-left-color:#2A4263}
+.lu-quest.is-done .lu-quest__name,.lu-quest.is-done .lu-quest__xp{color:#8FB4DB;text-decoration:line-through;text-decoration-color:#4676AB}
+.lu-quest.is-failed{border-left-color:#FF6B6B;background:#FF6B6B24}
+.lu-quest--special{border-left-color:#B794F6}
+.lu-quest--special .lu-quest__rk{border-color:#B794F6;color:#B794F6}
+.lu-quest--special.is-inactive{border-left-color:#2A4263}
+.lu-quest--special.is-inactive .lu-quest__rk{border-color:#2A4263;color:#8FB4DB}
+.lu-quest--special.is-overdue{border-left-color:#FF6B6B;background:#FF6B6B24}
+.lu-sub{display:inline-flex;border-bottom:1px solid #2F8CFF47}
+.lu-sub button{height:48px;padding:0 24px;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8FB4DB;cursor:pointer}
+.lu-sub button:hover,.lu-sub button.is-hover{color:#EAF4FF}
+.lu-sub button[aria-selected="true"],.lu-sub button.is-selected{color:#00D9FF;border-bottom-color:#00D9FF}
+.lu-sub button.is-special[aria-selected="true"]{color:#B794F6;border-bottom-color:#B794F6}
+.lu-sub button:focus-visible,.lu-sub button.is-focus{outline:2px solid #00D9FF;outline-offset:-4px}
+.lu-chips{display:inline-flex;gap:8px;flex-wrap:wrap}
+.lu-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 16px;background:#061426;border:1px solid #4676AB;border-radius:0;font:600 13px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C5DAF0;cursor:pointer}
+.lu-chip:hover,.lu-chip.is-hover{border-color:#2F8CFF;color:#EAF4FF}
+.lu-chip[aria-pressed="true"],.lu-chip.is-selected{border-color:#00D9FF;background:#00D9FF24;color:#EAF4FF}
+.lu-chip:focus-visible,.lu-chip.is-focus{outline:2px solid #00D9FF;outline-offset:2px}
+.lu-chip:disabled{color:#4D6A8C;border-color:#2A4263;cursor:not-allowed}
+.lu-scrim{position:absolute;inset:0;background:#020817E6}
+.lu-sheet{position:absolute;right:0;top:0;bottom:0;width:480px;max-width:100%;background:#061426E6;border-left:1px solid #2F8CFF72;display:flex;flex-direction:column}
+.lu-sheet--bottom{left:0;right:0;top:auto;width:auto;max-height:85%;border-left:0;border-top:1px solid #2F8CFF72}
+.lu-sheet__head{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 24px;border-bottom:1px solid #2F8CFF47;font:700 16px/24px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.lu-sheet__body{flex:1;overflow:auto;padding:24px}
+.lu-sheet__foot{display:flex;gap:12px;padding:16px 24px;border-top:1px solid #2F8CFF47}
+.lu-icobtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid transparent;color:#8FB4DB;cursor:pointer}
+.lu-icobtn:hover{color:#EAF4FF;border-color:#4676AB}.lu-icobtn:focus-visible{outline:2px solid #00D9FF;outline-offset:2px}
+.lu-modal{position:relative;width:520px;max-width:calc(100% - 32px)}
+.lu-modal__title{margin:0 0 16px;font:700 20px/28px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#EAF4FF}
+.lu-modal__rows{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:0 0 16px;font:500 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lu-modal__rows dt{color:#8FB4DB}.lu-modal__rows dd{margin:0;color:#EAF4FF;text-align:right}
+.lu-modal__warn{display:flex;gap:8px;margin:0 0 24px;font:500 13px/18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#FF6B6B}
+.lu-modal__actions{display:flex;gap:12px}
+.lu-potion{position:relative;display:flex;flex-direction:column;gap:12px;width:240px;min-height:208px;padding:16px;background:#061426;border:1px solid #4676AB;border-radius:0;color:#EAF4FF;text-align:left;cursor:pointer}
+.lu-potion__top{display:flex;align-items:flex-start;justify-content:space-between}
+.lu-potion__name{margin:0;font:700 17px/24px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.lu-potion__effect{margin:0;font:400 14px/20px 'Space Grotesk',system-ui,sans-serif;color:#C5DAF0;flex:1}
+.lu-potion__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid #2F8CFF47}
+.lu-potion:hover,.lu-potion.is-hover{border-color:#2F8CFF;background:#081B33}
+.lu-potion:focus-visible,.lu-potion.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-potion.is-selected{border-color:#00D9FF;background:#00D9FF24;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-potion.is-locked .lu-potion__name,.lu-potion.is-locked .lu-potion__effect{color:#8FB4DB}
+.lu-potion--special{border-color:#B794F6}.lu-potion--special .lu-potion__name{color:#B794F6}
+.lu-empty{display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px 24px;text-align:center}
+.lu-empty svg{color:#4676AB}
+.lu-empty h3{margin:0;font:700 20px/28px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lu-empty p{margin:0;max-width:420px;font:400 15px/22px 'Space Grotesk',system-ui,sans-serif;color:#8FB4DB}
+@media (prefers-reduced-motion:reduce){
+ .lu-hold.is-holding .lu-hold__fill{transition:width 1200ms steps(6,end)}
+ .lu-hold.is-denied{animation:none}.lu-tile{transition-duration:100ms}
+}.lu-mute.off{color:#8FB4DB}.lu-field.fw{width:100%}@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(0,217,255,.5)}50%{box-shadow:0 0 0 6px rgba(0,217,255,0)}}.fu{animation:fu .7s ease-out both}.dot{animation:pd 2.4s ease-out infinite}@media (prefers-reduced-motion:reduce){.fu,.dot{animation:none!important}}.cap{font:500 12px/16px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:#8FB4DB;text-transform:uppercase}.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:96px;height:56px;border-radius:8px;border:1px solid transparent;color:#8FB4DB;text-decoration:none}.tile span{font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.14em}.tile.on{color:#00D9FF;background:rgba(0,217,255,.12);border-color:#00D9FF}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.pv{height:32px;padding:0 12px;background:transparent;border:1px solid #2A4263;color:#8FB4DB;font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.12em;cursor:pointer}.pv.on{border-color:#00D9FF;color:#00D9FF}.pv:focus-visible{outline:2px solid #00D9FF;outline-offset:2px}.qn{font:600 17px/24px 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#EAF4FF;min-width:0;overflow:hidden;text-overflow:ellipsis}.qn.d{color:#8FB4DB;text-decoration:line-through;text-decoration-color:#4676AB}.xv{font:700 15px/1 Orbitron,sans-serif;letter-spacing:.06em;color:#EAF4FF;font-variant-numeric:tabular-nums}.xl{margin-top:6px;font:500 12px/1 'Space Grotesk',sans-serif;letter-spacing:.1em;color:#FF8E8E}.tr{display:grid;grid-template-columns:32px minmax(220px,1fr) 100px 130px 84px 150px 208px;column-gap:16px;align-items:center;padding:0 24px}.tr.b{height:72px;border-bottom:1px solid #1B3556}.tr.h{height:40px;border-bottom:1px solid #2F8CFF47}.dr{display:flex;align-items:center;gap:6px;font:700 15px/1 Orbitron,sans-serif;color:#EAF4FF}.dr svg{color:#00D9FF}.gr{display:flex;align-items:center;gap:20px;height:52px;margin-top:12px}.gr:first-child{margin-top:0}.mb{width:140px;height:6px;background:#0B2340}.mb i{display:block;height:100%;background:#00D9FF}.qr{display:flex;align-items:center;gap:16px;min-height:68px;padding:0 20px;background:#0B234080;border:1px solid #2F8CFF47;border-left:3px solid #00D9FF;margin-bottom:8px}.qr.sel{background:#00D9FF24;border-color:#00D9FF}.qr .meta{margin-top:4px;font:500 12px/16px 'Space Grotesk',sans-serif;letter-spacing:.1em;color:#8FB4DB}.fx{display:flex;justify-content:space-between;align-items:baseline;height:48px;border-bottom:1px solid #1B3556}.fx:last-child{border-bottom:0}.fx b{font:700 17px/1 Orbitron,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}.lu-hold{width:200px}.lu-hold.is-denied{animation:lu-shake .3s ease-in-out}.ptile{display:flex;align-items:center;justify-content:center;flex:1;height:48px;border-radius:8px;border:1px solid transparent;color:#8FB4DB;text-decoration:none}.ptile.on{color:#00D9FF;background:rgba(0,217,255,.12);border-color:#00D9FF}.ptile:focus-visible{outline:2px solid #00D9FF;outline-offset:2px}.qr.sp{border-left-color:#B794F6;min-height:84px}.qr.sp.in{border-left-color:#2A4263}.qr.sp.ov{border-left-color:#FF6B6B;background:#FF6B6B24}.sp .lu-quest__rk{border-color:#B794F6;color:#B794F6}.sp.in .lu-quest__rk{border-color:#2A4263;color:#8FB4DB}.sp.ov .lu-quest__rk{border-color:#FF6B6B;color:#FF6B6B}.gt{margin:18px 0 10px;font:700 12px/1 'Space Grotesk',sans-serif;letter-spacing:.24em;color:#8FB4DB}.gt.r{color:#FF8E8E}.gt:first-child{margin-top:0}.bd{display:inline-flex;align-items:center;gap:6px}.ab{border-color:#FF6B6B!important;color:#FF8E8E!important}.ab:hover{background:#FF6B6B24!important}.qr.p{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px;min-height:0}.qr.p .l1{display:flex;align-items:center;gap:12px}.qr.p .acts{display:flex;gap:8px}.qr.p .acts .lu-btn{flex:1;padding:0 10px}.lu-chip.lk{position:relative}.lu-chip:disabled svg{margin-right:2px}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#020817;font-family:'Space Grotesk',system-ui,sans-serif;color:#EAF4FF"><div style="position:absolute;left:0;top:0"><dc-import name="HexBg" w="390" h="844" r="34" cid="hx-e46" ox="0.5" oy="0.4" hint-size="390px,844px"></dc-import></div><div style="position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(2,8,23,.6);pointer-events:none"></div><header style="position:absolute;left:0;top:0;width:390px;height:104px;background:rgba(2,8,23,.86);border-bottom:1px solid #2F8CFF47"><div style="position:absolute;left:16px;top:8px"><svg width="32" height="32" viewBox="0 0 24 24" aria-label="Level Up" role="img"><polygon points="12,1.5 21.5,7 21.5,17 12,22.5 2.5,17 2.5,7" fill="none" stroke="#00D9FF" stroke-width="1.4"/><path d="M8 13.5l4-4 4 4M8 17l4-4 4 4" fill="none" stroke="#EAF4FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="position:absolute;right:68px;top:0;height:48px;display:flex;align-items:center;gap:8px;color:#EAF4FF" aria-label="Drachmae balance"><span style="color:#00D9FF;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg></span><span style="font:700 16px/1 Orbitron,sans-serif;font-variant-numeric:tabular-nums">1,240</span></div><nav aria-label="Main" style="position:absolute;left:8px;right:8px;top:48px;display:flex;gap:6px"><a class="ptile" href="#" aria-label="Market"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></a><a class="ptile" href="#" aria-label="Stats"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></a><a class="ptile" href="#" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a><a class="ptile on" href="#" aria-label="Quests" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></a><a class="ptile" href="#" aria-label="Profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a></nav></header><div style="position:absolute;left:16px;right:16px;top:116px;display:flex;align-items:center;justify-content:space-between"><div class="lu-sub" role="tablist"><button role="tab" aria-selected="false">Daily</button><button class="is-special" role="tab" aria-selected="true">Special</button></div><button class="lu-icobtn" aria-label="New special quest" onClick="{{openForm}}" style="border-color:#4676AB;color:#B794F6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div><div class="cap" style="position:absolute;left:16px;top:172px">{{countLabel}}</div><section class="lu-window" style="position:absolute;left:16px;top:200px;width:358px;height:616px"><div class="lu-window__in"><div class="lu-window__bar"><span>[ SPECIAL QUESTS ]</span><span></span></div><div style="position:absolute;left:1px;right:1px;top:45px;bottom:1px;overflow:auto"><div style="padding:12px"><sc-if value="{{hasQuests}}" hint-placeholder-val="{{ true }}"><sc-for list="{{groups}}" as="g" hint-placeholder-count="3"><div><div class="gt {{g.cls}}">{{g.title}}</div><sc-for list="{{g.quests}}" as="q" hint-placeholder-count="2"><div class="qr sp p {{q.rowCls}}"><div class="l1"><span class="lu-quest__rk">{{q.rank}}</span><div style="flex:1;min-width:0"><div class="qn">{{q.name}}</div><div class="meta" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span>{{q.cat}}</span><sc-if value="{{q.isActive}}" hint-placeholder-val="{{ true }}"><span class="lu-badge lu-badge--special">Active</span></sc-if><sc-if value="{{q.isInactive}}" hint-placeholder-val="{{ false }}"><span class="lu-badge lu-badge--neutral">Inactive</span></sc-if><sc-if value="{{q.isOver}}" hint-placeholder-val="{{ false }}"><span class="lu-badge lu-badge--danger"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> Overdue</span></sc-if><sc-if value="{{q.challenge}}" hint-placeholder-val="{{ false }}"><span class="lu-badge lu-badge--warning">Challenge</span></sc-if><sc-if value="{{q.isInactive}}" hint-placeholder-val="{{ false }}"><span>{{q.dur}}</span></sc-if><sc-if value="{{q.isActive}}" hint-placeholder-val="{{ true }}"><span class="lu-count {{q.cdCls}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>{{q.cd}}</b> {{q.cdText}}</span></sc-if><sc-if value="{{q.isOver}}" hint-placeholder-val="{{ false }}"><span class="lu-count {{q.cdCls}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>{{q.cd}}</b> {{q.cdText}}</span></sc-if></div></div></div><div style="display:flex;justify-content:space-between;font:700 13px/1 Orbitron,sans-serif"><span>{{q.xpLabel}}</span><span style="color:#FF8E8E">{{q.penLabel}}</span><span style="color:#B794F6">{{q.chest}} DR</span></div><div class="acts"><sc-if value="{{q.isActive}}" hint-placeholder-val="{{ true }}"><button class="lu-btn lu-btn--sm lu-btn--secondary" onClick="{{q.complete}}">Complete</button><button class="lu-btn lu-btn--sm lu-btn--secondary ab" onClick="{{q.abandon}}">Abandon</button></sc-if><sc-if value="{{q.isInactive}}" hint-placeholder-val="{{ false }}"><button class="lu-btn lu-btn--sm" onClick="{{q.accept}}">Accept</button><button class="lu-btn lu-btn--sm lu-btn--secondary">Edit</button></sc-if></div></div></sc-for></div></sc-for></sc-if><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div class="lu-empty" style="padding:32px 8px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg><h3>No special quests</h3><p>Special quests are big, one-off goals with a deadline, a contract and a chest. Create one when you are ready for a challenge.</p><button class="lu-btn" onClick="{{openForm}}">New special quest</button></div></sc-if></div></div></div></section><div class="sr" role="status" aria-live="polite">{{live}}</div><div style="position:absolute;left:0;top:0;width:390px;height:844px"><sc-if value="{{formOpen}}" hint-placeholder-val="{{ true }}"><div class="lu-scrim"></div><aside class="lu-sheet lu-sheet--bottom" role="dialog" aria-modal="true" aria-labelledby="fh"><div class="lu-sheet__head"><span id="fh">New special quest</span><button class="lu-icobtn" aria-label="Close" onClick="{{closeForm}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="lu-sheet__body" style="display:flex;flex-direction:column;gap:18px"><div class="lu-field fw"><label class="lu-label" for="sn">Quest name</label><input id="sn" class="lu-input {{nameCls}}" value="{{sname}}" onInput="{{onName}}" aria-invalid="{{nameInvalid}}" placeholder="Enter a quest name" autocomplete="off"><sc-if value="{{nameShort}}" hint-placeholder-val="{{ false }}"><div class="lu-msg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>NAME IS TOO SHORT</div></sc-if></div><div class="lu-field fw"><label class="lu-label" for="sc">Domain</label><div class="lu-selectwrap"><select id="sc" class="lu-select" onInput="{{onCat}}"><sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><option value="{{c.v}}" selected="{{c.sel}}">{{c.label}}</option></sc-for></select><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="lu-field fw"><span class="lu-label">Rank</span><div class="lu-chips" role="group" aria-label="Rank"><sc-for list="{{ranks}}" as="r" hint-placeholder-count="6"><button class="lu-chip" aria-pressed="{{r.pressed}}" disabled="{{r.locked}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div><div class="lu-help">E, D and C are open to you (Warrior). Higher ranks unlock as you rank up. C is one above your rank: a CHALLENGE. Rank can not be lowered after creation.</div><sc-if value="{{isChallenge}}" hint-placeholder-val="{{ false }}"><span class="lu-badge lu-badge--warning" style="align-self:flex-start;margin-top:4px">Challenge · one above your rank</span></sc-if></div><div class="lu-field fw"><label class="lu-label" for="sd">Duration</label><div class="lu-selectwrap"><select id="sd" class="lu-select" onInput="{{onDur}}"><sc-for list="{{durs}}" as="d" hint-placeholder-count="8"><option value="{{d.v}}" selected="{{d.sel}}">{{d.label}}</option></sc-for></select><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div><div style="padding:14px 16px;border:1px solid #2F8CFF47;background:#0B234080"><div class="cap" style="margin-bottom:10px">SET BY THE SYSTEM</div><sc-if value="{{hasRank}}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between;gap:8px;font:700 13px/1.3 Orbitron,sans-serif;letter-spacing:.04em"><span>{{fxp}}</span><span style="color:#FF6B6B">{{fpen}} IF FAILED</span><span style="color:#B794F6">CHEST {{fchest}}</span></div></sc-if><sc-if value="{{noRank}}" hint-placeholder-val="{{ false }}"><div class="lu-help">Choose a rank to see the reward, the penalty and the chest.</div></sc-if></div><div class="cap" style="letter-spacing:.14em;line-height:18px">SAVED AS INACTIVE. THE TIMER STARTS ONLY WHEN YOU ACCEPT THE CONTRACT.</div></div><div class="lu-sheet__foot"><button class="lu-btn lu-btn--sm" style="flex:1" disabled="{{canSave}}" onClick="{{save}}">Save quest</button><button class="lu-btn lu-btn--sm lu-btn--secondary" onClick="{{closeForm}}">Cancel</button></div></aside></sc-if><sc-if value="{{contractOpen}}" hint-placeholder-val="{{ false }}"><div class="lu-scrim"></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div class="lu-window lu-window--hero lu-modal" role="dialog" aria-modal="true" aria-labelledby="mt" style="width:calc(100% - 32px);height:auto"><div class="lu-window__in" style="height:auto"><div class="lu-window__bar"><span>[ System ]</span></div><div class="lu-window__body"><h2 class="lu-modal__title" id="mt">Special quest contract</h2><dl class="lu-modal__rows"><dt>Quest</dt><dd>{{mName}}</dd><dt>Rank</dt><dd>{{mRank}}</dd><dt>Duration</dt><dd>{{mDur}}</dd><dt>Reward</dt><dd>{{mXp}}</dd><dt>Penalty</dt><dd style="color:#FF6B6B">{{mPen}}</dd><dt>Chest</dt><dd style="color:#B794F6">{{mChest}}</dd></dl><p class="lu-modal__warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>Failure will damage progression.</p><div class="lu-modal__actions"><button class="lu-btn lu-btn--sm" style="flex:1" onClick="{{mAccept}}">Accept quest</button><button class="lu-btn lu-btn--sm lu-btn--secondary" style="flex:1" onClick="{{closeModal}}">Cancel</button></div></div></div></div></div></sc-if><sc-if value="{{abandonOpen}}" hint-placeholder-val="{{ false }}"><div class="lu-scrim"></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div class="lu-window lu-window--hero lu-modal" role="alertdialog" aria-modal="true" aria-labelledby="mt" style="width:calc(100% - 32px);height:auto"><div class="lu-window__in" style="height:auto"><div class="lu-window__bar"><span>[ System ]</span></div><div class="lu-window__body"><h2 class="lu-modal__title" id="mt">Abandon quest?</h2><dl class="lu-modal__rows"><dt>Quest</dt><dd>{{mName}}</dd><dt>Penalty</dt><dd style="color:#FF6B6B">{{mPen}}</dd></dl><p class="lu-modal__warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>This counts as failure. It can not be undone.</p><div class="lu-modal__actions"><button class="lu-btn lu-btn--sm" style="flex:1" onClick="{{closeModal}}" autofocus>Keep quest</button><button class="lu-btn lu-btn--sm lu-btn--secondary ab" style="flex:1" onClick="{{mAbandon}}">Abandon quest</button></div></div></div></div></div></sc-if></div><button class="mute lu-mute {{muteClass}}" onClick="{{toggleMute}}" aria-pressed="{{pressed}}" aria-label="Mute sound" style="position:absolute;right:8px;top:0px"><sc-if value="{{isOn}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg></sc-if><sc-if value="{{isMuted}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg></sc-if></button></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const SQ = [
+  { id: 's1', name: 'Launch the side project', rank: 'B', cat: 'Career', status: 'active', cd: '01H 40M', warn: true, xp: 300, pen: 150, chest: '200–400', dur: '14 days' },
+  { id: 's2', name: 'Run a half marathon', rank: 'A', cat: 'Health', status: 'active', cd: '12D 04H', challenge: true, xp: 900, pen: 450, chest: '600–1,200', dur: '30 days' },
+  { id: 's3', name: 'Save 2,000 Drachmae', rank: 'C', cat: 'Career', status: 'inactive', cd: '', xp: 150, pen: 75, chest: '100–250', dur: '30 days' }
+];
+const OVER = { id: 's4', name: 'Finish the course', rank: 'C', cat: 'Studies', status: 'overdue', cd: '02H 10M', xp: 150, pen: 75, chest: '100–250', dur: '14 days' };
+const RWD = { E: [40, 20, '20–60'], D: [80, 40, '50–120'], C: [150, 75, '100–250'], B: [300, 150, '200–400'], A: [900, 450, '600–1,200'], S: [2000, 1000, '1,500–3,000'] };
+const OK = { E: 1, D: 1, C: 1 };
+const CATS = ['Career', 'Health', 'Studies'];
+const DURS = ['1 day', '3 days', '7 days', '14 days', '30 days', '60 days', '90 days'];
+const P = {"view": "default", "modal": "", "target": "s3", "form": false, "sname": "", "scat": "", "srank": "", "sdur": ""};
+const V = { default: { label: 'DEFAULT' }, overdue: { label: 'OVERDUE', over: true }, empty: { label: 'EMPTY', none: true } };
+class Component extends DCLogic {
+  renderVals() {
+    const muted = !!(this.state && this.state.muted);
+    const s = this.state || {};
+    const g = (k) => (s[k] !== undefined ? s[k] : P[k]);
+    const view = g('view'); const v = V[view];
+    const acc = s.acc || {}; const gone = s.gone || {}; const added = s.added || [];
+    const modal = g('modal'), target = g('target');
+    let list = (v.none ? [] : SQ.concat(v.over ? [OVER] : [])).concat(added).filter((q) => !gone[q.id]);
+    list = list.map((q) => (acc[q.id] ? Object.assign({}, q, { status: 'active', cd: q.dur === '14 days' ? '14D 00H' : '30D 00H' }) : q));
+    const mk = (q) => ({
+      id: q.id, name: q.name, rank: q.rank, cat: q.cat.toUpperCase(), isActive: q.status === 'active', isInactive: q.status === 'inactive', isOver: q.status === 'overdue',
+      cd: q.cd, cdCls: q.status === 'overdue' ? 'is-over' : (q.warn ? 'is-warn' : ''), cdText: q.status === 'overdue' ? 'late' : 'left',
+      xpLabel: '+' + q.xp + ' XP', penLabel: '−' + q.pen + ' XP', chest: q.chest, challenge: !!q.challenge, dur: q.dur,
+      rowCls: q.status === 'inactive' ? 'in' : q.status === 'overdue' ? 'ov' : '',
+      accept: () => this.setState({ modal: 'contract', target: q.id }), abandon: () => this.setState({ modal: 'abandon', target: q.id }),
+      complete: () => { const x = Object.assign({}, (this.state && this.state.gone) || {}); x[q.id] = 1; this.setState({ gone: x, live: q.name + ' complete. Chest reveal follows.' }); }
+    });
+    const qs = list.map(mk);
+    const groups = [
+      { title: 'EXPIRED  ·  PENALTY APPLIED', cls: 'r', quests: qs.filter((q) => q.isOver) },
+      { title: 'ACTIVE', cls: '', quests: qs.filter((q) => q.isActive) },
+      { title: 'INACTIVE', cls: '', quests: qs.filter((q) => q.isInactive) }
+    ].filter((x) => x.quests.length);
+    const tq = SQ.concat([OVER]).concat(added).find((q) => q.id === target) || SQ[2];
+    const sname = g('sname'), scat = g('scat'), srank = g('srank'), sdur = g('sdur');
+    const nameShort = sname.length > 0 && sname.trim().length < 2;
+    const valid = sname.trim().length >= 2 && !!scat && !!srank && !!sdur;
+    const rw = RWD[srank] || null;
+    const closeM = () => this.setState({ modal: '' });
+    return {
+      isMuted: muted, isOn: !muted, pressed: muted ? 'true' : 'false', muteClass: muted ? 'off' : '', toggleMute: () => this.setState({ muted: !muted }),
+      groups, none: !qs.length, hasQuests: qs.length > 0,
+      countLabel: qs.filter((q) => q.isActive).length + ' ACTIVE  ·  ' + qs.filter((q) => q.isInactive).length + ' INACTIVE',
+      live: s.live || '',
+      contractOpen: modal === 'contract', abandonOpen: modal === 'abandon', closeModal: closeM,
+      mName: tq.name, mRank: tq.rank + (tq.challenge ? ' · CHALLENGE' : ''), mDur: tq.dur, mXp: '+' + tq.xp + ' XP', mPen: '−' + tq.pen + ' XP', mChest: tq.chest + ' DR',
+      mAccept: () => { const a = Object.assign({}, (this.state && this.state.acc) || {}); a[tq.id] = 1; this.setState({ acc: a, modal: '', live: tq.name + ' accepted. The timer has started.' }); },
+      mAbandon: () => { const x = Object.assign({}, (this.state && this.state.gone) || {}); x[tq.id] = 1; this.setState({ gone: x, modal: '', live: tq.name + ' abandoned. A penalty of ' + tq.pen + ' XP was applied.' }); },
+      formOpen: !!g('form'), openForm: () => this.setState({ form: true, sname: '', scat: '', srank: '', sdur: '' }), closeForm: () => this.setState({ form: false }),
+      sname, nameShort, nameInvalid: nameShort ? 'true' : 'false', nameCls: nameShort ? 'is-error' : '', onName: (e) => this.setState({ sname: e.target.value.slice(0, 40) }),
+      cats: [{ v: '', label: 'Select a domain', sel: !scat }].concat(CATS.map((c) => ({ v: c, label: c, sel: scat === c }))), onCat: (e) => this.setState({ scat: e.target.value }),
+      durs: [{ v: '', label: 'Select a duration', sel: !sdur }].concat(DURS.map((d) => ({ v: d, label: d, sel: sdur === d }))), onDur: (e) => this.setState({ sdur: e.target.value }),
+      ranks: ['E', 'D', 'C', 'B', 'A', 'S'].map((r) => ({ label: r, pressed: srank === r ? 'true' : 'false', locked: !OK[r], pick: () => this.setState({ srank: r }) })),
+      hasRank: !!rw, noRank: !rw, isChallenge: srank === 'C', fxp: rw ? '+' + rw[0] + ' XP' : '', fpen: rw ? '−' + rw[1] + ' XP' : '', fchest: rw ? rw[2] + ' DR' : '',
+      canSave: !valid,
+      save: () => { const id = 'n' + (added.length + 1); this.setState({ added: added.concat([{ id, name: sname.trim(), rank: srank, cat: scat, status: 'inactive', cd: '', xp: rw[0], pen: rw[1], chest: rw[2], dur: sdur, challenge: srank === 'C' }]), form: false, live: sname.trim() + ' saved as inactive. Accept it to start the timer.' }); },
+      views: Object.keys(V).map((k) => ({ label: V[k].label, cls: k === view ? 'on' : '', pick: () => { clearTimeout(this._t); this.setState({ view: k, acc: {}, gone: {}, added: [], modal: '', form: false, live: '' }); } }))
+    };
+  }
+}
+</script>
+</body>
+</html>

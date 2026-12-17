@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome · B Core</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#020817}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(0,217,255,.5)}50%{box-shadow:0 0 0 6px rgba(0,217,255,0)}}
+.fu{animation:fu .9s ease-out both}.dot{animation:pd 2.4s ease-out infinite}
+.btn{transition:background .25s,box-shadow .25s}.btn:hover{background:rgba(0,217,255,.18);box-shadow:0 0 30px rgba(0,217,255,.28)}
+.btn:focus-visible,.mute:focus-visible{outline:2px solid #00D9FF;outline-offset:3px}
+.mute:hover{border-color:#00D9FF;color:#00D9FF}
+@media (prefers-reduced-motion:reduce){.fu,.dot{animation:none!important}}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:#020817;font-family:'Space Grotesk',system-ui,sans-serif;color:#EAF4FF">
+  <div style="position:absolute;left:0;top:0"><dc-import name="HexBg" w="1440" h="900" cid="hx-b" frame="330" cy="0.46" ox="0.5" oy="0.46" hint-size="1440px,900px"></dc-import></div>
+
+  <button class="mute" aria-label="Mute sound" style="position:absolute;right:40px;top:36px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(11,35,64,.6);border:1px solid rgba(47,140,255,.4);color:#EAF4FF;cursor:pointer;border-radius:0;padding:0">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+  </button>
+
+  <main style="position:absolute;left:0;top:128px;width:1440px;height:572px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div class="fu" style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.28em;color:#9CC3EA;animation-delay:.3s">
+      <span class="dot" style="width:8px;height:8px;border-radius:50%;background:#00D9FF;display:block"></span>SYSTEM STATUS: ONLINE
+    </div>
+    <h1 class="fu" style="margin:30px 0 0;padding-left:.14em;font-family:Orbitron,'Space Grotesk',sans-serif;font-weight:900;font-size:72px;line-height:1.05;letter-spacing:.14em;color:#EAF4FF;text-shadow:0 0 50px rgba(0,217,255,.35);animation-delay:.6s">LEVEL UP</h1>
+    <div class="fu" style="margin-top:30px;width:56px;height:1px;background:rgba(0,217,255,.6);animation-delay:.9s"></div>
+    <p class="fu" style="margin:26px 0 0;max-width:410px;font-size:19px;line-height:1.55;color:#C5DAF0;animation-delay:1s">A personal progression system designed to turn discipline into power.</p>
+  </main>
+
+  <div style="position:absolute;left:0;top:742px;width:1440px;display:flex;justify-content:center">
+    <button class="btn fu" style="height:60px;padding:0 44px;background:rgba(0,217,255,.07);border:1px solid #00D9FF;color:#EAF4FF;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;letter-spacing:.24em;cursor:pointer;border-radius:0;animation-delay:1.2s">INITIALIZE PROFILE</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

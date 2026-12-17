@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player Creation · Phone crop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#020817}.lu,.lu *{box-sizing:border-box}
+.lu{font-family:'Space Grotesk',system-ui,sans-serif;color:#EAF4FF}
+.lu-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 32px;font:600 16px/24px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#EAF4FF;background:#00D9FF24;border:1px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18);cursor:pointer;transition:background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1),border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-btn:hover,.lu-btn.is-hover{background:#00D9FF38;box-shadow:0 0 34px rgba(0,217,255,0.30)}
+.lu-btn:active,.lu-btn.is-active{transform:translateY(1px);background:#00D9FF4D}
+.lu-btn:focus-visible,.lu-btn.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-btn:disabled,.lu-btn.is-disabled{color:#4D6A8C;background:transparent;border-color:#2A4263;box-shadow:none;cursor:not-allowed;transform:none}
+.lu-btn.is-loading{cursor:progress;pointer-events:none}
+.lu-btn--wide{width:560px;justify-content:space-between;padding:0 12px 0 28px}
+.lu-btn--block{width:100%}
+.lu-btn--secondary{background:transparent;border-color:#4676AB;box-shadow:none}
+.lu-btn--secondary:hover,.lu-btn--secondary.is-hover{background:#00D9FF24;border-color:#00D9FF;color:#00D9FF;box-shadow:none}
+.lu-btn--secondary:active,.lu-btn--secondary.is-active{background:#00D9FF38}
+.lu-btn--secondary:disabled,.lu-btn--secondary.is-disabled{background:transparent;color:#4D6A8C;border-color:#2A4263}
+.lu-btn--sm{height:44px;padding:0 20px;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.18em}
+.lu-prompt{color:#00D9FF}
+.lu-cursor{color:#00D9FF;margin-left:-8px;animation:lu-blink 1s steps(1) infinite}
+.lu-keycap{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #4676AB;background:#020817;font:500 12px/16px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.2em;color:#8FB4DB}
+.lu-meter{display:inline-flex;gap:3px}
+.lu-meter i{display:block;width:10px;height:14px;background:#00D9FF;opacity:.25;animation:lu-seg 1.2s ease-in-out infinite}
+.lu-meter i:nth-child(2){animation-delay:.15s}.lu-meter i:nth-child(3){animation-delay:.3s}.lu-meter i:nth-child(4){animation-delay:.45s}.lu-meter i:nth-child(5){animation-delay:.6s}
+@keyframes lu-seg{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes lu-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.lu-mute{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:#0B2340;color:#EAF4FF;border:1px solid #4676AB;border-radius:0;cursor:pointer;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-mute:hover,.lu-mute.is-hover{border-color:#00D9FF;color:#00D9FF}
+.lu-mute:active,.lu-mute.is-active{background:#00D9FF24}
+.lu-mute:focus-visible,.lu-mute.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-mute[aria-pressed="true"],.lu-mute.is-muted{color:#8FB4DB}
+.lu-field{display:flex;flex-direction:column;gap:8px;width:320px}
+.lu-label{font:500 13px/18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C5DAF0}
+.lu-input,.lu-select{display:block;width:100%;height:52px;padding:0 16px;font:400 16px/24px 'Space Grotesk',system-ui,sans-serif;color:#EAF4FF;background:#061426;border:1px solid #4676AB;border-radius:0;outline:none;color-scheme:dark;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-input::placeholder{color:#6F95BF}
+.lu-input:hover,.lu-input.is-hover,.lu-select:hover,.lu-select.is-hover{border-color:#2F8CFF}
+.lu-input:focus,.lu-input.is-focus,.lu-select:focus,.lu-select.is-focus{border-color:#00D9FF;box-shadow:0 0 0 3px #00D9FF47}
+.lu-input[aria-invalid="true"],.lu-input.is-error,.lu-select.is-error{border-color:#FF6B6B}
+.lu-input[aria-invalid="true"]:focus,.lu-input.is-error.is-focus{box-shadow:0 0 0 3px #FF6B6B24}
+.lu-input:disabled,.lu-input.is-disabled,.lu-select:disabled,.lu-select.is-disabled{color:#4D6A8C;background:#020817;border-color:#2A4263;cursor:not-allowed}
+.lu-help{font:400 12px/16px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.08em;color:#8FB4DB}
+.lu-help--row{display:flex;justify-content:space-between;gap:16px}
+.lu-msg{display:flex;align-items:center;gap:6px;font:500 13px/18px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FF6B6B}
+.lu-affix{display:flex}
+.lu-affix .lu-input{flex:1;min-width:0}
+.lu-unit{display:flex;align-items:center;padding:0 16px;border:1px solid #4676AB;border-left:0;background:#081B33;font:500 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.12em;color:#C5DAF0}
+.lu-affix:focus-within .lu-unit,.lu-affix.is-focus .lu-unit{border-color:#00D9FF}
+.lu-affix.is-error .lu-unit{border-color:#FF6B6B}
+.lu-affix.is-disabled .lu-unit{border-color:#2A4263;color:#4D6A8C}
+.lu-selectwrap{position:relative}
+.lu-select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+.lu-selectwrap svg{position:absolute;right:14px;top:16px;pointer-events:none;color:#C5DAF0}
+.lu-seg{display:inline-flex;border:1px solid #4676AB;background:#061426}
+.lu-seg button{height:50px;padding:0 20px;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C5DAF0;background:transparent;border:0;border-left:1px solid #4676AB;cursor:pointer;transition:background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-seg button:first-child{border-left:0}
+.lu-seg button:hover,.lu-seg button.is-hover{background:#081B33;color:#EAF4FF}
+.lu-seg button[aria-checked="true"],.lu-seg button.is-selected{background:#00D9FF24;color:#EAF4FF;box-shadow:inset 0 -2px 0 #00D9FF}
+.lu-seg button:focus-visible,.lu-seg button.is-focus{outline:2px solid #00D9FF;outline-offset:-4px}
+.lu-seg.is-error{border-color:#FF6B6B}
+.lu-seg.is-disabled button{color:#4D6A8C;cursor:not-allowed}
+.lu-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:132px;height:164px;padding:16px;background:#061426;color:#C5DAF0;border:1px solid #4676AB;border-radius:0;cursor:pointer;font:600 14px/20px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),background 250ms cubic-bezier(0.2, 0.8, 0.2, 1),box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-card:hover,.lu-card.is-hover{border-color:#2F8CFF;background:#081B33}
+.lu-card:focus-visible,.lu-card.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-card[aria-pressed="true"],.lu-card.is-selected{border-color:#00D9FF;background:#00D9FF24;color:#EAF4FF;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-card:disabled,.lu-card.is-disabled{color:#4D6A8C;border-color:#2A4263;background:#020817;cursor:not-allowed}
+.lu-card__art{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#081B33;border:1px solid #2F8CFF47;color:#8FB4DB}
+.lu-card__check{position:absolute;top:8px;right:8px;display:none;align-items:center;justify-content:center;width:20px;height:20px;background:#00D9FF;color:#020817}
+.lu-card[aria-pressed="true"] .lu-card__check,.lu-card.is-selected .lu-card__check{display:flex}
+.lu-step{display:inline-flex;align-items:stretch;height:48px}
+.lu-step button{width:48px;display:flex;align-items:center;justify-content:center;background:#061426;color:#EAF4FF;border:1px solid #4676AB;border-radius:0;cursor:pointer;transition:border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),color 250ms cubic-bezier(0.2, 0.8, 0.2, 1)}
+.lu-step button:hover,.lu-step button.is-hover{border-color:#00D9FF;color:#00D9FF}
+.lu-step button:active{background:#00D9FF24}
+.lu-step button:focus-visible,.lu-step button.is-focus{outline:2px solid #00D9FF;outline-offset:3px}
+.lu-step button:disabled{color:#4D6A8C;border-color:#2A4263;cursor:not-allowed}
+.lu-step output{display:flex;align-items:center;justify-content:center;width:64px;font:700 20px/28px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#EAF4FF;border-top:1px solid #4676AB;border-bottom:1px solid #4676AB;background:#081B33}
+.lu-range{-webkit-appearance:none;appearance:none;width:280px;height:44px;background:transparent;cursor:pointer;--pct:50%}
+.lu-range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#00D9FF var(--pct),#4676AB var(--pct))}
+.lu-range::-moz-range-track{height:4px;background:linear-gradient(90deg,#00D9FF var(--pct),#4676AB var(--pct))}
+.lu-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;background:#020817;border:2px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-range::-moz-range-thumb{width:16px;height:16px;background:#020817;border:2px solid #00D9FF;border-radius:0;box-shadow:0 0 24px rgba(0,217,255,0.18)}
+.lu-range:focus-visible,.lu-range.is-focus{outline:2px solid #00D9FF;outline-offset:2px}
+.lu-range:disabled{opacity:.4;cursor:not-allowed}
+.lu-pips{display:inline-flex;gap:4px}
+.lu-pips button{width:20px;height:32px;padding:0;background:#061426;border:1px solid #4676AB;border-radius:0;cursor:pointer}
+.lu-pips button[aria-pressed="true"],.lu-pips button.is-on{background:#00D9FF;border-color:#00D9FF}
+.lu-pips button:hover{border-color:#00D9FF}
+.lu-pips button:focus-visible{outline:2px solid #00D9FF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+ .lu-cursor,.lu-meter i{animation:none}.lu-meter i{opacity:.7}
+ .lu-btn,.lu-mute,.lu-input,.lu-select,.lu-card,.lu-seg button,.lu-step button{transition-duration:100ms}
+}.lu-mute.off{color:#8FB4DB}.lu-field.fw{width:100%}@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(0,217,255,.5)}50%{box-shadow:0 0 0 6px rgba(0,217,255,0)}}.fu{animation:fu .7s ease-out both}.dot{animation:pd 2.4s ease-out infinite}@media (prefers-reduced-motion:reduce){.fu,.dot{animation:none!important}}.pc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pc .lu-card{width:100%;height:104px;padding:8px;gap:8px;font-size:12px;letter-spacing:.08em}.pc .lu-card__art{width:48px;height:48px;overflow:hidden}@keyframes rp{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1);opacity:0}}.ring{position:absolute;border:1px solid #00D9FF;border-radius:50%;animation:rp 2.4s ease-out infinite}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#020817;font-family:'Space Grotesk',system-ui,sans-serif;color:#EAF4FF"><div style="position:absolute;left:0;top:0"><dc-import name="HexBg" w="390" h="844" r="34" cid="hx-p3" ox="0.8" oy="0.25" hint-size="390px,844px"></dc-import></div><div style="position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(2,8,23,.6) 0%,rgba(2,8,23,.85) 45%,rgba(2,8,23,.92) 100%);pointer-events:none"></div><main style="position:absolute;left:24px;width:calc(100% - 48px);top:84px;bottom:96px;overflow-y:auto;justify-content:flex-start;padding-top:8px;display:flex;flex-direction:column"><div class="fu" style="display:flex;align-items:center;gap:16px"><div style="display:flex;gap:6px"><i style="display:block;width:40px;height:6px;background:#00D9FF;border:1px solid #00D9FF"></i><i style="display:block;width:40px;height:6px;background:#00D9FF;border:1px solid #00D9FF"></i><i style="display:block;width:40px;height:6px;background:#00D9FF;border:1px solid #00D9FF"></i></div><span style="font:500 13px/18px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:#8FB4DB">STEP 3 / 3</span></div><h1 class="fu" style="margin:16px 0 0;font-family:Orbitron,'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1.25;letter-spacing:.08em;color:#EAF4FF">PLAYER CREATION</h1><span class="lu-label" style="margin:20px 0 12px">Choose your avatar</span><div class="pc" role="group" aria-label="Avatar"><sc-for list="{{avatars}}" as="a" hint-placeholder-count="7"><button class="lu-card" aria-pressed="{{a.pressed}}" aria-label="Avatar {{a.label}}" onClick="{{a.pick}}"><span class="lu-card__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="lu-card__art"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>{{a.label}}</button></sc-for><sc-if value="{{notUploaded}}" hint-placeholder-val="{{ true }}"><button class="lu-card" onClick="{{openCrop}}"><span class="lu-card__art"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg></span>Upload</button></sc-if><sc-if value="{{uploaded}}" hint-placeholder-val="{{ false }}"><button class="lu-card" aria-pressed="{{upPressed}}" aria-label="Your photo" onClick="{{openCrop}}"><span class="lu-card__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="lu-card__art" style="{{upShapeStyle}}"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="100" height="100" fill="#0B2340"/><circle cx="50" cy="40" r="17" fill="#4676AB"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z" fill="#4676AB"/></svg></span>You</button></sc-if></div><div class="lu-field fw" style="margin-top:20px"><label class="lu-label" for="nk">Nickname</label><input id="nk" class="lu-input" maxlength="15" value="{{nick}}" onInput="{{onNick}}" placeholder="Enter a nickname" autocomplete="off"><div class="lu-help lu-help--row"><span>This name will represent you inside the system.</span><span>{{count}}/15</span></div></div></main><div style="position:absolute;left:0;right:0;bottom:0;padding:24px 24px 24px;background:linear-gradient(180deg,rgba(2,8,23,0),#020817 38%);display:flex;gap:12px;align-items:center"><button class="lu-btn lu-btn--secondary" style="padding:0 20px">Back</button><button class="lu-btn" style="flex:1;padding:0 8px;font-size:14px;letter-spacing:.14em" disabled="{{enterDisabled}}" onClick="{{enter}}">Enter the system</button></div><sc-if value="{{crop}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;top:0;width:390px;height:844px;background:#020817E6;display:flex;align-items:center;justify-content:center"><div role="dialog" aria-label="Crop your photo" style="width:342px;max-width:calc(100% - 32px);padding:20px;background:#0B2340;border:1px solid #2F8CFF47;box-shadow:0 0 28px rgba(0,217,255,0.22), 0 0 64px rgba(0,217,255,0.10);display:flex;flex-direction:column;gap:20px"><div style="display:flex;align-items:center;justify-content:space-between"><span style="font:700 18px/28px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.1em;color:#EAF4FF">CROP YOUR PHOTO</span><button class="xb2" aria-label="Close" onClick="{{closeCrop}}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:#8FB4DB;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div style="position:relative;width:240px;height:240px;align-self:center;overflow:hidden;background:#061426;border:1px solid #2F8CFF47"><div style="position:absolute;left:0;top:0;width:100%;height:100%;transform:scale({{scale}});transform-origin:50% 60%"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" style="display:block"><rect width="100" height="100" fill="#0B2340"/><circle cx="50" cy="40" r="17" fill="#4676AB"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z" fill="#4676AB"/></svg></div><sc-if value="{{isCircle}}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(2,8,23,0) 0,rgba(2,8,23,0) calc(50% - 23px),rgba(2,8,23,.82) calc(50% - 22px))"></div><div style="position:absolute;left:22px;top:22px;right:22px;bottom:22px;border:1px solid #00D9FF;border-radius:50%"></div></sc-if><sc-if value="{{isSquare}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:22px;top:22px;right:22px;bottom:22px;border:1px solid #00D9FF;box-shadow:0 0 0 400px rgba(2,8,23,.82)"></div></sc-if></div><div class="lu-field fw"><label class="lu-label" for="zm">Zoom</label><input id="zm" class="lu-range" type="range" min="100" max="300" step="10" value="{{zoom}}" style="--pct:{{zoomFill}};width:100%" onInput="{{onZoom}}"></div><div class="lu-field fw"><span class="lu-label">Shape</span><div class="lu-seg" role="radiogroup" aria-label="Crop shape" style="display:flex;width:100%"><sc-for list="{{shapes}}" as="sh" hint-placeholder-count="2"><button role="radio" aria-checked="{{sh.checked}}" onClick="{{sh.pick}}" style="flex:1">{{sh.label}}</button></sc-for></div></div><div style="display:flex;gap:12px"><button class="lu-btn lu-btn--secondary" style="flex:none;padding:0 20px" onClick="{{closeCrop}}">Cancel</button><button class="lu-btn" style="flex:1;padding:0 12px" onClick="{{useCrop}}">Use photo</button></div></div></div></sc-if><sc-if value="{{entered}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;top:0;width:390px;height:844px;background:#020817F2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div style="position:absolute;left:50%;top:50%;width:0;height:0"><div class="ring" style="left:-180px;top:-180px;width:360px;height:360px"></div><div class="ring" style="left:-110px;top:-110px;width:220px;height:220px;animation-delay:.8s"></div></div><div class="fu" style="font:500 14px/20px 'Space Grotesk',sans-serif;letter-spacing:.24em;color:#9CC3EA;animation-delay:.3s">SYSTEM STATUS: ONLINE</div><div class="fu" style="margin-top:20px;font:500 16px/28px Orbitron,'Space Grotesk',sans-serif;letter-spacing:.3em;color:#C5DAF0;animation-delay:.7s">WELCOME,</div><div class="fu" style="margin-top:8px;max-width:342px;font:900 36px/1.1 Orbitron,'Space Grotesk',sans-serif;letter-spacing:.08em;color:#EAF4FF;text-shadow:0 0 36px rgba(0,217,255,.5);text-transform:uppercase;word-break:break-all;animation-delay:1.1s">{{nick}}</div></div></sc-if><button class="mute lu-mute {{muteClass}}" onClick="{{toggleMute}}" aria-pressed="{{pressed}}" aria-label="Mute sound" style="position:absolute;right:20px;top:20px"><sc-if value="{{isOn}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg></sc-if><sc-if value="{{isMuted}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg></sc-if></button></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const P = {"sel": "", "nick": "", "crop": true, "uploaded": false, "entered": false, "shape": "circle", "zoom": 170};
+class Component extends DCLogic {
+  renderVals() {
+    const muted = !!(this.state && this.state.muted);
+    const s = this.state || {};
+    const g = (k) => (s[k] !== undefined ? s[k] : P[k]);
+    const sel = g('sel'), nick = g('nick'), crop = !!g('crop'), uploaded = !!g('uploaded'), entered = !!g('entered'), shape = g('shape'), zoom = g('zoom');
+    const avatars = ['1','2','3','4','5','6','7'].map((id) => ({ label: '0' + id, pressed: sel === id ? 'true' : 'false', pick: () => this.setState({ sel: id }) }));
+    return {
+      isMuted: muted, isOn: !muted, pressed: muted ? 'true' : 'false', muteClass: muted ? 'off' : '', toggleMute: () => this.setState({ muted: !muted }),
+      avatars, crop, uploaded, notUploaded: !uploaded, entered, nick, count: nick.length,
+      upPressed: sel === 'up' ? 'true' : 'false', upShapeStyle: shape === 'circle' ? '' : 'border-radius:0',
+      isCircle: shape === 'circle', isSquare: shape === 'square', zoom, scale: zoom / 100, zoomFill: ((zoom - 100) / 200 * 100) + '%',
+      shapes: [['circle', 'Circle'], ['square', 'Square']].map(([id, l]) => ({ label: l, checked: shape === id ? 'true' : 'false', pick: () => this.setState({ shape: id }) })),
+      onNick: (e) => this.setState({ nick: e.target.value.slice(0, 15) }),
+      openCrop: () => this.setState({ crop: true }), closeCrop: () => this.setState({ crop: false }),
+      onZoom: (e) => this.setState({ zoom: parseInt(e.target.value, 10) }),
+      useCrop: () => this.setState({ crop: false, uploaded: true, sel: 'up' }),
+      enterDisabled: !(sel && nick.trim()), enter: () => this.setState({ entered: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

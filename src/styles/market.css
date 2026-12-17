@@ -1,0 +1,33 @@
+/* Market tab: potion cards (DS lu-potion), rank groups, detail sheet. */
+.mk-chips { margin-bottom: 20px; }
+.mk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.mk-card { position: relative; width: auto; min-height: 196px; padding: 0; }
+.mk-card__open { display: flex; flex-direction: column; gap: 12px; flex: 1; width: 100%; padding: 16px; background: transparent; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.mk-card__open:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
+.mk-card .lu-potion__top { align-items: center; }
+.mk-card .lu-potion__effect { flex: 1; }
+.mk-card__tools { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; padding: 2px; background: var(--bg-navy); opacity: 0; transition: opacity .15s; }
+.mk-card:hover .mk-card__tools, .mk-card:focus-within .mk-card__tools { opacity: 1; }
+.mk-card__tools .lu-icobtn { width: 32px; height: 32px; }
+.mk-card .lu-badge { white-space: nowrap; }
+.mk-card .lu-potion__foot { flex-wrap: wrap; }
+.mk-grants { margin: 0 0 20px; font: 500 14px/20px var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: #C5DAF0; }
+
+.mk-group { margin-top: 28px; }
+.mk-group:first-of-type { margin-top: 8px; }
+.mk-gh { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font: 700 13px/1 var(--font-display); letter-spacing: .2em; }
+.mk-gh i { flex: 1; height: 1px; background: var(--border-subtle); }
+.mk-none { padding: 18px 20px; border: 1px dashed var(--border-disabled); color: var(--text-secondary); font: 500 13px/18px var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+
+.mk-detail { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.mk-detail h2 { margin: 10px 0 0; font: 700 20px/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; overflow-wrap: anywhere; }
+.mk-granted { margin: 20px 0 0; display: flex; align-items: center; gap: 10px; color: var(--success); font: 700 14px/20px var(--font-display); letter-spacing: .14em; }
+.mk-none-left { margin: 20px 0 0; font: 400 15px/22px var(--font-body); color: #C5DAF0; }
+
+@media (max-width: 639px) {
+  .mk-grid { grid-template-columns: 1fr; gap: 10px; }
+  .mk-card { min-height: 0; }
+  .mk-card__tools { opacity: 1; }
+  .mk-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
+  .mk-chips .lu-chip { flex: none; }
+}

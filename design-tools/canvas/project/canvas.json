@@ -1,0 +1,1631 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Approved-1-Boot.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "1 · Boot",
+      "w": 1440,
+      "x": 0,
+      "y": 12740
+    },
+    "Approved-2-Welcome.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "2 · Welcome",
+      "w": 1440,
+      "x": 1520,
+      "y": 12740
+    },
+    "Approved-3-Details.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "3 · Basic Details",
+      "w": 1440,
+      "x": 3040,
+      "y": 12740
+    },
+    "Approved-4-Domains.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "4 · Domain Setup",
+      "w": 1440,
+      "x": 4560,
+      "y": 12740
+    },
+    "Approved-5-Player.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "5 · Player Creation",
+      "w": 1440,
+      "x": 6080,
+      "y": 12740
+    },
+    "Approved-6-Welcome-moment.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "6 · Welcome moment",
+      "w": 1440,
+      "x": 7600,
+      "y": 12740
+    },
+    "B-Core.dc.html": {
+      "h": 900,
+      "title": "B · Core",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "C-Window.dc.html": {
+      "h": 900,
+      "title": "C · Window",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "HexBg.dc.html": {
+      "h": 900,
+      "title": "Shared · Hexagon background (live)",
+      "w": 1440,
+      "x": 0,
+      "y": 50140
+    },
+    "Main.dc.html": {
+      "h": 900,
+      "title": "A · Console · picked",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "R-A-Calm.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "C · Calm (try it: hold a quest)",
+      "w": 1440,
+      "x": 3040,
+      "y": 14020
+    },
+    "R-A-Console.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "A · Console (try it: hold a quest)",
+      "w": 1440,
+      "x": 0,
+      "y": 14020
+    },
+    "R-A-Window.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "B · Window · picked",
+      "w": 1440,
+      "x": 1520,
+      "y": 14020
+    },
+    "R-B-Craft.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "C · Craft (try it: states at the bottom, hold a quest)",
+      "w": 1440,
+      "x": 3040,
+      "y": 15300
+    },
+    "R-B-Hierarchy.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "A · Hierarchy (try it: states at the bottom, hold a quest)",
+      "w": 1440,
+      "x": 0,
+      "y": 15300
+    },
+    "R-B-Signature.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "B · Signature · picked (try it: states at the bottom, hold a quest)",
+      "w": 1440,
+      "x": 1520,
+      "y": 15300
+    },
+    "R-C-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Home · Desktop (fixed, try it)",
+      "w": 1440,
+      "x": 0,
+      "y": 16580
+    },
+    "R-C-P-Amber.dc.html": {
+      "h": 844,
+      "title": "Phone · XP at risk",
+      "w": 390,
+      "x": 940,
+      "y": 17860
+    },
+    "R-C-P-Cleared.dc.html": {
+      "h": 844,
+      "title": "Phone · All cleared",
+      "w": 390,
+      "x": 470,
+      "y": 17860
+    },
+    "R-C-P-First.dc.html": {
+      "h": 844,
+      "title": "Phone · First time",
+      "w": 390,
+      "x": 0,
+      "y": 17860
+    },
+    "R-C-P-Maxed.dc.html": {
+      "h": 844,
+      "title": "Phone · Level 100",
+      "w": 390,
+      "x": 1880,
+      "y": 17860
+    },
+    "R-C-P-Red.dc.html": {
+      "h": 844,
+      "title": "Phone · Level down risk",
+      "w": 390,
+      "x": 1410,
+      "y": 17860
+    },
+    "R-C-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Home · Phone 390 (try it)",
+      "w": 390,
+      "x": 1520,
+      "y": 16580
+    },
+    "R-C-Reduced.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Home · Reduced motion (try it)",
+      "w": 1440,
+      "x": 1990,
+      "y": 16580
+    },
+    "R-E1-Failed-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Daily Report · Failed day · desktop",
+      "w": 1440,
+      "x": 3040,
+      "y": 19420
+    },
+    "R-E1-Failed-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Daily Report · Failed day · phone",
+      "w": 390,
+      "x": 940,
+      "y": 20700
+    },
+    "R-E1-Partial-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Daily Report · Partial day · desktop",
+      "w": 1440,
+      "x": 1520,
+      "y": 19420
+    },
+    "R-E1-Partial-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Daily Report · Partial day · phone",
+      "w": 390,
+      "x": 470,
+      "y": 20700
+    },
+    "R-E1-Perfect-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Daily Report · Perfect day · desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 19420
+    },
+    "R-E1-Perfect-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Daily Report · Perfect day · phone",
+      "w": 390,
+      "x": 0,
+      "y": 20700
+    },
+    "R-E2-Domains.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "B · By domain (try it: states at the bottom, hold a quest)",
+      "w": 1440,
+      "x": 1520,
+      "y": 21980
+    },
+    "R-E2-Split.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "C · List + detail · picked (try it)",
+      "w": 1440,
+      "x": 3040,
+      "y": 21980
+    },
+    "R-E2-Table.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "A · Table (try it: states at the bottom, hold a quest)",
+      "w": 1440,
+      "x": 0,
+      "y": 21980
+    },
+    "R-E3-Daily-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Daily · Desktop (final, try it: New daily quest)",
+      "w": 1440,
+      "x": 0,
+      "y": 23260
+    },
+    "R-E3-Daily-Empty.dc.html": {
+      "h": 900,
+      "title": "Daily · Empty state",
+      "w": 1440,
+      "x": 3040,
+      "y": 23260
+    },
+    "R-E3-Daily-Form.dc.html": {
+      "h": 900,
+      "title": "Daily · New daily quest form",
+      "w": 1440,
+      "x": 1520,
+      "y": 23260
+    },
+    "R-E3-Daily-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Daily · Phone (try it)",
+      "w": 390,
+      "x": 0,
+      "y": 24540
+    },
+    "R-E3-Daily-PhoneDetail.dc.html": {
+      "h": 844,
+      "title": "Daily · Phone · quest detail sheet",
+      "w": 390,
+      "x": 470,
+      "y": 24540
+    },
+    "R-E3-Daily-PhoneEmpty.dc.html": {
+      "h": 844,
+      "title": "Daily · Phone · empty",
+      "w": 390,
+      "x": 1410,
+      "y": 24540
+    },
+    "R-E3-Daily-PhoneForm.dc.html": {
+      "h": 844,
+      "title": "Daily · Phone · new quest form",
+      "w": 390,
+      "x": 940,
+      "y": 24540
+    },
+    "R-E4-Special-Abandon.dc.html": {
+      "h": 900,
+      "title": "Special · abandon confirm",
+      "w": 1440,
+      "x": 1520,
+      "y": 27100
+    },
+    "R-E4-Special-Contract.dc.html": {
+      "h": 900,
+      "title": "Special · contract",
+      "w": 1440,
+      "x": 3040,
+      "y": 25820
+    },
+    "R-E4-Special-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Special · list (try it)",
+      "w": 1440,
+      "x": 0,
+      "y": 25820
+    },
+    "R-E4-Special-Empty.dc.html": {
+      "h": 900,
+      "title": "Special · empty",
+      "w": 1440,
+      "x": 3040,
+      "y": 27100
+    },
+    "R-E4-Special-Form.dc.html": {
+      "h": 900,
+      "title": "Special · create form",
+      "w": 1440,
+      "x": 1520,
+      "y": 25820
+    },
+    "R-E4-Special-Overdue.dc.html": {
+      "h": 900,
+      "title": "Special · overdue",
+      "w": 1440,
+      "x": 0,
+      "y": 27100
+    },
+    "R-E4-Special-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Special · phone (try it)",
+      "w": 390,
+      "x": 0,
+      "y": 28380
+    },
+    "R-E4-Special-PhoneContract.dc.html": {
+      "h": 844,
+      "title": "Special · phone contract",
+      "w": 390,
+      "x": 940,
+      "y": 28380
+    },
+    "R-E4-Special-PhoneForm.dc.html": {
+      "h": 844,
+      "title": "Special · phone form",
+      "w": 390,
+      "x": 470,
+      "y": 28380
+    },
+    "R-E4-Special-PhoneOverdue.dc.html": {
+      "h": 844,
+      "title": "Special · phone overdue",
+      "w": 390,
+      "x": 1410,
+      "y": 28380
+    },
+    "R-E5-Cards.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "A · Cards · picked (try it: states at the bottom, click a potion)",
+      "w": 1440,
+      "x": 0,
+      "y": 29660
+    },
+    "R-E5-Shelves.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "B · Rank shelves (try it: states at the bottom, click a potion)",
+      "w": 1440,
+      "x": 1520,
+      "y": 29660
+    },
+    "R-E5-Showcase.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "C · Showcase (try it: states at the bottom, click a potion)",
+      "w": 1440,
+      "x": 3040,
+      "y": 29660
+    },
+    "R-E6-Inv-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Inventory · Desktop (try it: open a potion)",
+      "w": 1440,
+      "x": 0,
+      "y": 33500
+    },
+    "R-E6-Inv-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Inventory · Phone (try it)",
+      "w": 390,
+      "x": 1880,
+      "y": 34780
+    },
+    "R-E6-Inv-PhoneSheet.dc.html": {
+      "h": 844,
+      "title": "Inventory · Phone · potion detail",
+      "w": 390,
+      "x": 2350,
+      "y": 34780
+    },
+    "R-E6-Inv-Sheet.dc.html": {
+      "h": 900,
+      "title": "Inventory · Potion detail sheet",
+      "w": 1440,
+      "x": 1520,
+      "y": 33500
+    },
+    "R-E6-Inv-Zero.dc.html": {
+      "h": 900,
+      "title": "Inventory · Quantity 0 (after the last use)",
+      "w": 1440,
+      "x": 3040,
+      "y": 33500
+    },
+    "R-E6-Market-Contract.dc.html": {
+      "h": 900,
+      "title": "Reward contract",
+      "w": 1440,
+      "x": 3040,
+      "y": 30940
+    },
+    "R-E6-Market-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Marketplace · Desktop (final, try it)",
+      "w": 1440,
+      "x": 0,
+      "y": 30940
+    },
+    "R-E6-Market-Empty.dc.html": {
+      "h": 900,
+      "title": "Marketplace · Empty state",
+      "w": 1440,
+      "x": 1520,
+      "y": 32220
+    },
+    "R-E6-Market-Form.dc.html": {
+      "h": 900,
+      "title": "Create potion form",
+      "w": 1440,
+      "x": 1520,
+      "y": 30940
+    },
+    "R-E6-Market-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Marketplace · Phone (try it)",
+      "w": 390,
+      "x": 0,
+      "y": 34780
+    },
+    "R-E6-Market-PhoneContract.dc.html": {
+      "h": 844,
+      "title": "Marketplace · Phone · can't afford",
+      "w": 390,
+      "x": 470,
+      "y": 34780
+    },
+    "R-E6-Market-PhoneEmpty.dc.html": {
+      "h": 844,
+      "title": "Marketplace · Phone · empty",
+      "w": 390,
+      "x": 1410,
+      "y": 34780
+    },
+    "R-E6-Market-PhoneForm.dc.html": {
+      "h": 844,
+      "title": "Marketplace · Phone · create potion",
+      "w": 390,
+      "x": 940,
+      "y": 34780
+    },
+    "R-E6-Market-Poor.dc.html": {
+      "h": 900,
+      "title": "Can't afford · contract with Buy disabled",
+      "w": 1440,
+      "x": 0,
+      "y": 32220
+    },
+    "R2-Craft.dc.html": {
+      "h": 900,
+      "title": "C · Craft",
+      "w": 1440,
+      "x": 3040,
+      "y": 1380
+    },
+    "R2-Hierarchy.dc.html": {
+      "h": 900,
+      "title": "A · Hierarchy",
+      "w": 1440,
+      "x": 0,
+      "y": 1380
+    },
+    "R2-Signature.dc.html": {
+      "h": 900,
+      "title": "B · Signature · picked",
+      "w": 1440,
+      "x": 1520,
+      "y": 1380
+    },
+    "R3-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Welcome · Desktop (fixed)",
+      "w": 1440,
+      "x": 0,
+      "y": 2660
+    },
+    "R3-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Welcome · Phone 390",
+      "w": 390,
+      "x": 1520,
+      "y": 2660
+    },
+    "R3-Reduced.dc.html": {
+      "h": 900,
+      "title": "Welcome · Reduced motion",
+      "w": 1440,
+      "x": 1990,
+      "y": 2660
+    },
+    "R5-1-Boot-Desktop.dc.html": {
+      "h": 900,
+      "title": "Boot · Desktop (loops 5s)",
+      "w": 1440,
+      "x": 0,
+      "y": 3940
+    },
+    "R5-1-Boot-Phone.dc.html": {
+      "h": 844,
+      "title": "Boot · Phone",
+      "w": 390,
+      "x": 1520,
+      "y": 3940
+    },
+    "R5-1-Boot-Reduced.dc.html": {
+      "h": 900,
+      "title": "Boot · Reduced motion",
+      "w": 1440,
+      "x": 1990,
+      "y": 3940
+    },
+    "R5-2-Details-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Basic Details · Desktop (try it)",
+      "w": 1440,
+      "x": 0,
+      "y": 5220
+    },
+    "R5-2-Details-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Basic Details · Phone (try it)",
+      "w": 390,
+      "x": 1520,
+      "y": 5220
+    },
+    "R5-2-State-Empty.dc.html": {
+      "h": 844,
+      "title": "Basic Details · 1 · Empty",
+      "w": 390,
+      "x": 0,
+      "y": 6500
+    },
+    "R5-2-State-Error.dc.html": {
+      "h": 844,
+      "title": "Basic Details · 4 · Inline error",
+      "w": 390,
+      "x": 1410,
+      "y": 6500
+    },
+    "R5-2-State-Filled.dc.html": {
+      "h": 844,
+      "title": "Basic Details · 3 · Filled",
+      "w": 390,
+      "x": 940,
+      "y": 6500
+    },
+    "R5-2-State-Focused.dc.html": {
+      "h": 844,
+      "title": "Basic Details · 2 · Focused",
+      "w": 390,
+      "x": 470,
+      "y": 6500
+    },
+    "R5-2-State-Valid.dc.html": {
+      "h": 844,
+      "title": "Basic Details · 5 · All valid",
+      "w": 390,
+      "x": 1880,
+      "y": 6500
+    },
+    "R5-3-A-Stepper.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "A · Stepper list",
+      "w": 1440,
+      "x": 0,
+      "y": 7620
+    },
+    "R5-3-B-Pips.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "B · Energy pips · picked",
+      "w": 1440,
+      "x": 1520,
+      "y": 7620
+    },
+    "R5-3-C-Influence.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "C · Live influence",
+      "w": 1440,
+      "x": 3040,
+      "y": 7620
+    },
+    "R5-3-P-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Domain Setup · Phone (try it)",
+      "w": 390,
+      "x": 0,
+      "y": 8900
+    },
+    "R5-3-S-Adding.dc.html": {
+      "h": 844,
+      "title": "Domain Setup · 2 · Adding a domain",
+      "w": 390,
+      "x": 940,
+      "y": 8900
+    },
+    "R5-3-S-Custom.dc.html": {
+      "h": 844,
+      "title": "Domain Setup · 3 · Custom added",
+      "w": 390,
+      "x": 1410,
+      "y": 8900
+    },
+    "R5-3-S-Default.dc.html": {
+      "h": 844,
+      "title": "Domain Setup · 1 · Default",
+      "w": 390,
+      "x": 470,
+      "y": 8900
+    },
+    "R5-3-S-Empty.dc.html": {
+      "h": 844,
+      "title": "Domain Setup · 4 · All removed",
+      "w": 390,
+      "x": 1880,
+      "y": 8900
+    },
+    "R5-4-Phone-Crop.dc.html": {
+      "h": 844,
+      "title": "Player Creation · Phone · crop",
+      "w": 390,
+      "x": 1990,
+      "y": 10180
+    },
+    "R5-4-Phone-Welcome.dc.html": {
+      "h": 844,
+      "title": "Player Creation · Phone · welcome",
+      "w": 390,
+      "x": 2460,
+      "y": 10180
+    },
+    "R5-4-Player-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Player Creation · Desktop (try it)",
+      "w": 1440,
+      "x": 0,
+      "y": 10180
+    },
+    "R5-4-Player-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Player Creation · Phone (try it)",
+      "w": 390,
+      "x": 1520,
+      "y": 10180
+    },
+    "R5-4-S-Crop.dc.html": {
+      "h": 900,
+      "title": "Player Creation · Crop step",
+      "w": 1440,
+      "x": 0,
+      "y": 11460
+    },
+    "R5-4-S-Uploaded.dc.html": {
+      "h": 900,
+      "title": "Player Creation · Uploaded, selected",
+      "w": 1440,
+      "x": 1520,
+      "y": 11460
+    },
+    "R5-4-S-Welcome.dc.html": {
+      "h": 900,
+      "title": "Player Creation · System online moment",
+      "w": 1440,
+      "x": 3040,
+      "y": 11460
+    },
+    "R-E7-Stack.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "A · Single column · not picked",
+      "w": 1440,
+      "x": 0,
+      "y": 36060
+    },
+    "R-E7-Rows.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "B · Dashboard rows · picked",
+      "w": 1440,
+      "x": 1520,
+      "y": 36060
+    },
+    "R-E7-Rail.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "C · Left rail · not picked",
+      "w": 1440,
+      "x": 3040,
+      "y": 36060
+    },
+    "R-E7-Stats-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Stats · Desktop (final, try it: states at the bottom)",
+      "w": 1440,
+      "x": 0,
+      "y": 37340
+    },
+    "R-E7-Stats-New.dc.html": {
+      "h": 900,
+      "title": "Stats · New player (no data yet)",
+      "w": 1440,
+      "x": 1520,
+      "y": 37340
+    },
+    "R-E7-Stats-Domain.dc.html": {
+      "h": 900,
+      "title": "Stats · Domain details sheet",
+      "w": 1440,
+      "x": 3040,
+      "y": 37340
+    },
+    "R-E7-Stats-Day.dc.html": {
+      "h": 900,
+      "title": "Stats · Day details sheet",
+      "w": 1440,
+      "x": 4560,
+      "y": 37340
+    },
+    "R-E7-Stats-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Stats · Phone (try it)",
+      "w": 390,
+      "x": 0,
+      "y": 38620
+    },
+    "R-E7-Stats-PhoneNew.dc.html": {
+      "h": 844,
+      "title": "Stats · Phone · new player",
+      "w": 390,
+      "x": 470,
+      "y": 38620
+    },
+    "R-E7-Stats-PhoneDomain.dc.html": {
+      "h": 844,
+      "title": "Stats · Phone · domain details",
+      "w": 390,
+      "x": 940,
+      "y": 38620
+    },
+    "R-E7-Stats-PhoneDay.dc.html": {
+      "h": 844,
+      "title": "Stats · Phone · day details",
+      "w": 390,
+      "x": 1410,
+      "y": 38620
+    },
+    "R-E8-Profile-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Profile · Desktop (try it: states at the bottom, change a weight, delete a domain)",
+      "w": 1440,
+      "x": 0,
+      "y": 39900
+    },
+    "R-E8-Profile-DelDomain.dc.html": {
+      "h": 900,
+      "title": "Delete domain · dialog",
+      "w": 1440,
+      "x": 1520,
+      "y": 39900
+    },
+    "R-E8-Profile-DelAccount.dc.html": {
+      "h": 900,
+      "title": "Delete account · dialog (type DELETE)",
+      "w": 1440,
+      "x": 3040,
+      "y": 39900
+    },
+    "R-E8-Profile-Errors.dc.html": {
+      "h": 900,
+      "title": "Profile · Validation errors",
+      "w": 1440,
+      "x": 4560,
+      "y": 39900
+    },
+    "R-E8-Profile-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Profile · Phone (try it)",
+      "w": 390,
+      "x": 0,
+      "y": 41180
+    },
+    "R-E8-Profile-PhoneDelDomain.dc.html": {
+      "h": 844,
+      "title": "Profile · Phone · delete domain",
+      "w": 390,
+      "x": 470,
+      "y": 41180
+    },
+    "R-E8-Profile-PhoneDelAccount.dc.html": {
+      "h": 844,
+      "title": "Profile · Phone · delete account",
+      "w": 390,
+      "x": 940,
+      "y": 41180
+    },
+    "R-E9-Quest-Complete-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Quest complete · Desktop (try it, click once for sound)",
+      "w": 1440,
+      "x": 0,
+      "y": 42460
+    },
+    "R-E9-Quest-Complete-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Quest complete · Phone (try it, click once for sound)",
+      "w": 390,
+      "x": 0,
+      "y": 45020
+    },
+    "R-E9-Level-Up-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Level up · Desktop (try it, click once for sound)",
+      "w": 1440,
+      "x": 1520,
+      "y": 42460
+    },
+    "R-E9-Level-Up-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Level up · Phone (try it, click once for sound)",
+      "w": 390,
+      "x": 470,
+      "y": 45020
+    },
+    "R-E9-Level-Down-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Level down · Desktop (try it, click once for sound)",
+      "w": 1440,
+      "x": 3040,
+      "y": 42460
+    },
+    "R-E9-Level-Down-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Level down · Phone (try it, click once for sound)",
+      "w": 390,
+      "x": 940,
+      "y": 45020
+    },
+    "R-E9-Rank-Up-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Rank up · Desktop (try it, click once for sound)",
+      "w": 1440,
+      "x": 4560,
+      "y": 42460
+    },
+    "R-E9-Rank-Up-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Rank up · Phone (try it, click once for sound)",
+      "w": 390,
+      "x": 1410,
+      "y": 45020
+    },
+    "R-E9-Rank-Down-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Rank down · Desktop (try it, click once for sound)",
+      "w": 1440,
+      "x": 0,
+      "y": 43740
+    },
+    "R-E9-Rank-Down-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Rank down · Phone (try it, click once for sound)",
+      "w": 390,
+      "x": 1880,
+      "y": 45020
+    },
+    "R-E9-Chest-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Chest reveal · Desktop (try it, click once for sound)",
+      "w": 1440,
+      "x": 1520,
+      "y": 43740
+    },
+    "R-E9-Chest-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Chest reveal · Phone (try it, click once for sound)",
+      "w": 390,
+      "x": 2350,
+      "y": 45020
+    },
+    "R-E9-Potion-Buy-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Potion purchase · Desktop (try it, click once for sound)",
+      "w": 1440,
+      "x": 3040,
+      "y": 43740
+    },
+    "R-E9-Potion-Buy-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Potion purchase · Phone (try it, click once for sound)",
+      "w": 390,
+      "x": 2820,
+      "y": 45020
+    },
+    "R-E9-Potion-Use-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Potion use · Desktop (try it, click once for sound)",
+      "w": 1440,
+      "x": 4560,
+      "y": 43740
+    },
+    "R-E9-Potion-Use-Phone.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Potion use · Phone (try it, click once for sound)",
+      "w": 390,
+      "x": 3290,
+      "y": 45020
+    },
+    "R-E10-LevelUp-A.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "A · System Notice (try it, click once for sound)",
+      "w": 1440,
+      "x": 0,
+      "y": 46300
+    },
+    "R-E10-LevelUp-B.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "B · Ascension (try it, click once for sound)",
+      "w": 1440,
+      "x": 1520,
+      "y": 46300
+    },
+    "R-E10-LevelUp-C.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "C · Hex Gate (try it, click once for sound)",
+      "w": 1440,
+      "x": 3040,
+      "y": 46300
+    },
+    "App-Market-Desktop.dc.html": {
+      "x": 0,
+      "y": 47580,
+      "w": 1440,
+      "h": 900,
+      "title": "Market · Desktop (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Stats-Desktop.dc.html": {
+      "x": 1520,
+      "y": 47580,
+      "w": 1440,
+      "h": 900,
+      "title": "Stats · Desktop (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Home-Desktop.dc.html": {
+      "x": 3040,
+      "y": 47580,
+      "w": 1440,
+      "h": 900,
+      "title": "Home · Desktop (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Quests-Desktop.dc.html": {
+      "x": 4560,
+      "y": 47580,
+      "w": 1440,
+      "h": 900,
+      "title": "Quests · Desktop (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Profile-Desktop.dc.html": {
+      "x": 6080,
+      "y": 47580,
+      "w": 1440,
+      "h": 900,
+      "title": "Profile · Desktop (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Market-Phone.dc.html": {
+      "x": 0,
+      "y": 48860,
+      "w": 390,
+      "h": 844,
+      "title": "Market · Phone (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Stats-Phone.dc.html": {
+      "x": 470,
+      "y": 48860,
+      "w": 390,
+      "h": 844,
+      "title": "Stats · Phone (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Home-Phone.dc.html": {
+      "x": 940,
+      "y": 48860,
+      "w": 390,
+      "h": 844,
+      "title": "Home · Phone (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Quests-Phone.dc.html": {
+      "x": 1410,
+      "y": 48860,
+      "w": 390,
+      "h": 844,
+      "title": "Quests · Phone (play it: tap the tabs)",
+      "is_interactive": true
+    },
+    "App-Profile-Phone.dc.html": {
+      "x": 1880,
+      "y": 48860,
+      "w": 390,
+      "h": 844,
+      "title": "Profile · Phone (play it: tap the tabs)",
+      "is_interactive": true
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-16T08:00:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/Uqhs7VDzrtXQdDPWbdGHxi",
+      "copiedAt": "2026-12-16T12:42:00Z",
+      "namespace": "level-up",
+      "title": "Level Up design system",
+      "version": "1797433792-232c"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "r1",
+    "r2",
+    "r3",
+    "sh",
+    "r51",
+    "r52",
+    "r52s",
+    "r53",
+    "r53p",
+    "r54",
+    "r54s",
+    "appr",
+    "rA",
+    "rB",
+    "rC",
+    "rCs",
+    "rE1",
+    "rE1p",
+    "rE2",
+    "rE3",
+    "rE3p",
+    "rE4",
+    "rE4b",
+    "rE4p",
+    "rE5",
+    "rE6a",
+    "rE6b",
+    "rE6c",
+    "rE6d",
+    "rE7",
+    "rE8",
+    "rE8b",
+    "rE9",
+    "rE9b",
+    "rE10",
+    "rE10b",
+    "rE10c",
+    "rE11",
+    "rApp",
+    "rAppP"
+  ],
+  "notes": {
+    "appr": {
+      "kind": "title1",
+      "maxW": 8960,
+      "text": "Approved screens · Boot → Welcome → Basic Details → Domain Setup → Player Creation (click the main button to follow the flow)",
+      "w": 240,
+      "x": 0,
+      "y": 12480
+    },
+    "r1": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 1 · Directions",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "r2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 2 · Variations of Console",
+      "w": 240,
+      "x": 0,
+      "y": 1120
+    },
+    "r3": {
+      "kind": "title1",
+      "maxW": 3430,
+      "text": "Round 3 · Critique fixes applied",
+      "w": 240,
+      "x": 0,
+      "y": 2400
+    },
+    "r51": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 5.1 · Boot animation",
+      "w": 240,
+      "x": 0,
+      "y": 3680
+    },
+    "r52": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 5.2 · Basic Details",
+      "w": 240,
+      "x": 0,
+      "y": 4960
+    },
+    "r52s": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 5.2 · Basic Details states (phone)",
+      "w": 240,
+      "x": 0,
+      "y": 6240
+    },
+    "r53": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 5.3 · Domain Setup · Variations",
+      "w": 240,
+      "x": 0,
+      "y": 7360
+    },
+    "r53p": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 5.3 · Domain Setup (picked: B) · phone and states",
+      "w": 240,
+      "x": 0,
+      "y": 8640
+    },
+    "r54": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 5.4 · Player Creation · desktop and phone",
+      "w": 240,
+      "x": 0,
+      "y": 9920
+    },
+    "r54s": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round 5.4 · Player Creation · states (desktop)",
+      "w": 240,
+      "x": 0,
+      "y": 11200
+    },
+    "rA": {
+      "kind": "title1",
+      "maxW": 4400,
+      "text": "Round A · Home · three directions",
+      "w": 240,
+      "x": 0,
+      "y": 13760
+    },
+    "rB": {
+      "kind": "title1",
+      "maxW": 4400,
+      "text": "Round B · Home · variations of Window",
+      "w": 240,
+      "x": 0,
+      "y": 15040
+    },
+    "rC": {
+      "kind": "title1",
+      "maxW": 3430,
+      "text": "Round C · Home · fixes applied (desktop, phone, reduced motion)",
+      "w": 240,
+      "x": 0,
+      "y": 16320
+    },
+    "rCs": {
+      "kind": "title1",
+      "maxW": 2300,
+      "text": "Round C · Home · phone states",
+      "w": 240,
+      "x": 0,
+      "y": 17600
+    },
+    "rE1": {
+      "kind": "title1",
+      "maxW": 4400,
+      "text": "Round E.1 · Daily Report · perfect, partial and failed day (desktop)",
+      "w": 240,
+      "x": 0,
+      "y": 19160
+    },
+    "rE1p": {
+      "kind": "title1",
+      "maxW": 2300,
+      "text": "Round E.1 · Daily Report · phone",
+      "w": 240,
+      "x": 0,
+      "y": 20440
+    },
+    "rE2": {
+      "kind": "title1",
+      "maxW": 4400,
+      "text": "Round E.2 · Quests: Daily · three variations of the list",
+      "w": 240,
+      "x": 0,
+      "y": 21720
+    },
+    "rE3": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.2 · Quests: Daily (picked C) · desktop, form, empty",
+      "w": 240,
+      "x": 0,
+      "y": 23000
+    },
+    "rE3p": {
+      "kind": "title1",
+      "maxW": 2300,
+      "text": "Round E.2 · Quests: Daily · phone",
+      "w": 240,
+      "x": 0,
+      "y": 24280
+    },
+    "rE4": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.3 · Quests: Special · list, create form, contract",
+      "w": 240,
+      "x": 0,
+      "y": 25560
+    },
+    "rE4b": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.3 · Quests: Special · overdue, abandon confirm, empty",
+      "w": 240,
+      "x": 0,
+      "y": 26840
+    },
+    "rE4p": {
+      "kind": "title1",
+      "maxW": 2300,
+      "text": "Round E.3 · Quests: Special · phone",
+      "w": 240,
+      "x": 0,
+      "y": 28120
+    },
+    "rE5": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.4 · Market: Marketplace · three variations of the potion grid",
+      "w": 240,
+      "x": 0,
+      "y": 29400
+    },
+    "rE6a": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.4 · Marketplace (picked A) · desktop, create potion, reward contract",
+      "w": 240,
+      "x": 0,
+      "y": 30680
+    },
+    "rE6b": {
+      "kind": "title1",
+      "maxW": 3000,
+      "text": "Round E.4 · Marketplace · can't afford and empty state",
+      "w": 240,
+      "x": 0,
+      "y": 31960
+    },
+    "rE6c": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.5 · Inventory · desktop, potion detail sheet, quantity 0",
+      "w": 240,
+      "x": 0,
+      "y": 33240
+    },
+    "rE6d": {
+      "kind": "title1",
+      "maxW": 3000,
+      "text": "Round E.4 and E.5 · Market · phone",
+      "w": 240,
+      "x": 0,
+      "y": 34520
+    },
+    "sh": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Shared · Live background",
+      "w": 240,
+      "x": 0,
+      "y": 49880
+    },
+    "rE7": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.6 · Stats · 3 page layouts (master XP, radar, domains, 90-day grid, special log, rank history)",
+      "w": 240,
+      "x": 0,
+      "y": 35800
+    },
+    "rE8": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.6b · Stats (picked B) · desktop, new player, domain details, day details",
+      "w": 240,
+      "x": 0,
+      "y": 37080
+    },
+    "rE8b": {
+      "kind": "title1",
+      "maxW": 1860,
+      "text": "Stats · Phone",
+      "w": 240,
+      "x": 0,
+      "y": 38360
+    },
+    "rE9": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Round E.7 · Profile · desktop, delete domain, delete account, validation",
+      "w": 240,
+      "x": 0,
+      "y": 39640
+    },
+    "rE9b": {
+      "kind": "title1",
+      "maxW": 1860,
+      "text": "Profile · Phone",
+      "w": 240,
+      "x": 0,
+      "y": 40920
+    },
+    "rE10": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Round E.8 · Event overlays · Ascension style, with sound · quest complete, level up, level down, rank up, rank down, chest, potion purchase, potion use",
+      "w": 240,
+      "x": 0,
+      "y": 42200
+    },
+    "rE10b": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Event overlays · rank down, chest reveal, potion purchase, potion use",
+      "w": 240,
+      "x": 0,
+      "y": 43480
+    },
+    "rE10c": {
+      "kind": "title1",
+      "maxW": 3680,
+      "text": "Event overlays · Phone",
+      "w": 240,
+      "x": 0,
+      "y": 44760
+    },
+    "rE11": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Round E.8b · Level Up · 3 directions tried · B Ascension picked and rolled out above",
+      "w": 240,
+      "x": 0,
+      "y": 46040
+    },
+    "rApp": {
+      "x": 0,
+      "y": 47320,
+      "text": "Approved screens · App · desktop · play it, tap the top-bar tabs to walk between screens",
+      "kind": "title1",
+      "maxW": 7600,
+      "w": 240
+    },
+    "rAppP": {
+      "x": 0,
+      "y": 48600,
+      "text": "Approved screens · App · phone · play it, tap the tabs",
+      "kind": "title1",
+      "maxW": 2300,
+      "w": 240
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "B-Core.dc.html",
+    "C-Window.dc.html",
+    "R2-Hierarchy.dc.html",
+    "R2-Signature.dc.html",
+    "R2-Craft.dc.html",
+    "R3-Desktop.dc.html",
+    "R3-Phone.dc.html",
+    "R3-Reduced.dc.html",
+    "R5-1-Boot-Desktop.dc.html",
+    "R5-1-Boot-Phone.dc.html",
+    "R5-1-Boot-Reduced.dc.html",
+    "R5-2-Details-Desktop.dc.html",
+    "R5-2-Details-Phone.dc.html",
+    "R5-2-State-Empty.dc.html",
+    "R5-2-State-Focused.dc.html",
+    "R5-2-State-Filled.dc.html",
+    "R5-2-State-Error.dc.html",
+    "R5-2-State-Valid.dc.html",
+    "R5-3-A-Stepper.dc.html",
+    "R5-3-B-Pips.dc.html",
+    "R5-3-C-Influence.dc.html",
+    "R5-3-P-Phone.dc.html",
+    "R5-3-S-Default.dc.html",
+    "R5-3-S-Adding.dc.html",
+    "R5-3-S-Custom.dc.html",
+    "R5-3-S-Empty.dc.html",
+    "R5-4-Player-Desktop.dc.html",
+    "R5-4-Player-Phone.dc.html",
+    "R5-4-Phone-Crop.dc.html",
+    "R5-4-Phone-Welcome.dc.html",
+    "R5-4-S-Crop.dc.html",
+    "R5-4-S-Uploaded.dc.html",
+    "R5-4-S-Welcome.dc.html",
+    "Approved-1-Boot.dc.html",
+    "Approved-2-Welcome.dc.html",
+    "Approved-3-Details.dc.html",
+    "Approved-4-Domains.dc.html",
+    "Approved-5-Player.dc.html",
+    "Approved-6-Welcome-moment.dc.html",
+    "R-A-Console.dc.html",
+    "R-A-Window.dc.html",
+    "R-A-Calm.dc.html",
+    "R-B-Hierarchy.dc.html",
+    "R-B-Signature.dc.html",
+    "R-B-Craft.dc.html",
+    "R-C-Desktop.dc.html",
+    "R-C-Phone.dc.html",
+    "R-C-Reduced.dc.html",
+    "R-C-P-First.dc.html",
+    "R-C-P-Cleared.dc.html",
+    "R-C-P-Amber.dc.html",
+    "R-C-P-Red.dc.html",
+    "R-C-P-Maxed.dc.html",
+    "R-E1-Perfect-Desktop.dc.html",
+    "R-E1-Partial-Desktop.dc.html",
+    "R-E1-Failed-Desktop.dc.html",
+    "R-E1-Perfect-Phone.dc.html",
+    "R-E1-Partial-Phone.dc.html",
+    "R-E1-Failed-Phone.dc.html",
+    "R-E2-Table.dc.html",
+    "R-E2-Domains.dc.html",
+    "R-E2-Split.dc.html",
+    "R-E3-Daily-Desktop.dc.html",
+    "R-E3-Daily-Form.dc.html",
+    "R-E3-Daily-Empty.dc.html",
+    "R-E3-Daily-Phone.dc.html",
+    "R-E3-Daily-PhoneDetail.dc.html",
+    "R-E3-Daily-PhoneForm.dc.html",
+    "R-E3-Daily-PhoneEmpty.dc.html",
+    "R-E4-Special-Desktop.dc.html",
+    "R-E4-Special-Form.dc.html",
+    "R-E4-Special-Contract.dc.html",
+    "R-E4-Special-Overdue.dc.html",
+    "R-E4-Special-Abandon.dc.html",
+    "R-E4-Special-Empty.dc.html",
+    "R-E4-Special-Phone.dc.html",
+    "R-E4-Special-PhoneForm.dc.html",
+    "R-E4-Special-PhoneContract.dc.html",
+    "R-E4-Special-PhoneOverdue.dc.html",
+    "R-E5-Cards.dc.html",
+    "R-E5-Shelves.dc.html",
+    "R-E5-Showcase.dc.html",
+    "R-E6-Market-Desktop.dc.html",
+    "R-E6-Market-Form.dc.html",
+    "R-E6-Market-Contract.dc.html",
+    "R-E6-Market-Poor.dc.html",
+    "R-E6-Market-Empty.dc.html",
+    "R-E6-Inv-Desktop.dc.html",
+    "R-E6-Inv-Sheet.dc.html",
+    "R-E6-Inv-Zero.dc.html",
+    "R-E6-Market-Phone.dc.html",
+    "R-E6-Market-PhoneContract.dc.html",
+    "R-E6-Market-PhoneForm.dc.html",
+    "R-E6-Market-PhoneEmpty.dc.html",
+    "R-E6-Inv-Phone.dc.html",
+    "R-E6-Inv-PhoneSheet.dc.html",
+    "R-E7-Stack.dc.html",
+    "R-E7-Rows.dc.html",
+    "R-E7-Rail.dc.html",
+    "R-E7-Stats-Desktop.dc.html",
+    "R-E7-Stats-New.dc.html",
+    "R-E7-Stats-Domain.dc.html",
+    "R-E7-Stats-Day.dc.html",
+    "R-E7-Stats-Phone.dc.html",
+    "R-E7-Stats-PhoneNew.dc.html",
+    "R-E7-Stats-PhoneDomain.dc.html",
+    "R-E7-Stats-PhoneDay.dc.html",
+    "R-E8-Profile-Desktop.dc.html",
+    "R-E8-Profile-DelDomain.dc.html",
+    "R-E8-Profile-DelAccount.dc.html",
+    "R-E8-Profile-Errors.dc.html",
+    "R-E8-Profile-Phone.dc.html",
+    "R-E8-Profile-PhoneDelDomain.dc.html",
+    "R-E8-Profile-PhoneDelAccount.dc.html",
+    "R-E9-Quest-Complete-Desktop.dc.html",
+    "R-E9-Level-Up-Desktop.dc.html",
+    "R-E9-Level-Down-Desktop.dc.html",
+    "R-E9-Rank-Up-Desktop.dc.html",
+    "R-E9-Rank-Down-Desktop.dc.html",
+    "R-E9-Chest-Desktop.dc.html",
+    "R-E9-Potion-Buy-Desktop.dc.html",
+    "R-E9-Potion-Use-Desktop.dc.html",
+    "R-E9-Quest-Complete-Phone.dc.html",
+    "R-E9-Level-Up-Phone.dc.html",
+    "R-E9-Level-Down-Phone.dc.html",
+    "R-E9-Rank-Up-Phone.dc.html",
+    "R-E9-Rank-Down-Phone.dc.html",
+    "R-E9-Chest-Phone.dc.html",
+    "R-E9-Potion-Buy-Phone.dc.html",
+    "R-E9-Potion-Use-Phone.dc.html",
+    "R-E10-LevelUp-A.dc.html",
+    "R-E10-LevelUp-B.dc.html",
+    "R-E10-LevelUp-C.dc.html",
+    "App-Market-Desktop.dc.html",
+    "App-Stats-Desktop.dc.html",
+    "App-Home-Desktop.dc.html",
+    "App-Quests-Desktop.dc.html",
+    "App-Profile-Desktop.dc.html",
+    "App-Market-Phone.dc.html",
+    "App-Stats-Phone.dc.html",
+    "App-Home-Phone.dc.html",
+    "App-Quests-Phone.dc.html",
+    "App-Profile-Phone.dc.html",
+    "HexBg.dc.html"
+  ],
+  "pages": [],
+  "title": "Level Up"
+}

@@ -1,0 +1,22 @@
+/* Boot timeline (5 s). Copied from the approved canvas boards. */
+@keyframes bk{0.0%{opacity:1}12.0%{opacity:0}94.0%{opacity:0}100.0%{opacity:1}}
+@keyframes cp{0.0%{opacity:0}3.0%{opacity:1}10.0%{opacity:1}12.4%{opacity:0}100.0%{opacity:0}}
+@keyframes ti{0.0%{opacity:0}12.0%{opacity:0}18.0%{opacity:1}54.0%{opacity:1}62.0%{opacity:0}100.0%{opacity:0}}
+@keyframes on{0.0%{opacity:0;letter-spacing:.5em}75.0%{opacity:0;letter-spacing:.5em}84.0%{opacity:1;letter-spacing:.2em}93.0%{opacity:1;letter-spacing:.2em}100.0%{opacity:1;letter-spacing:.2em}}
+@keyframes fl{0.0%{opacity:0}76.0%{opacity:0}79.0%{opacity:.9}90.0%{opacity:0}100.0%{opacity:0}}
+@keyframes sg0{0.0%{background:#0B2340}17.133%{background:#0B2340}17.333%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg1{0.0%{background:#0B2340}20.467%{background:#0B2340}20.667%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg2{0.0%{background:#0B2340}23.8%{background:#0B2340}24.0%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg3{0.0%{background:#0B2340}27.133%{background:#0B2340}27.333%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg4{0.0%{background:#0B2340}30.467%{background:#0B2340}30.667%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg5{0.0%{background:#0B2340}33.8%{background:#0B2340}34.0%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg6{0.0%{background:#0B2340}37.133%{background:#0B2340}37.333%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg7{0.0%{background:#0B2340}40.467%{background:#0B2340}40.667%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg8{0.0%{background:#0B2340}43.8%{background:#0B2340}44.0%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg9{0.0%{background:#0B2340}47.133%{background:#0B2340}47.333%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg10{0.0%{background:#0B2340}50.467%{background:#0B2340}50.667%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes sg11{0.0%{background:#0B2340}53.8%{background:#0B2340}54.0%{background:#00D9FF}100.0%{background:#00D9FF}}
+@keyframes lg0{0.0%{opacity:0}19.8%{opacity:0}20.0%{opacity:1}100.0%{opacity:1}}
+@keyframes lg1{0.0%{opacity:0}31.8%{opacity:0}32.0%{opacity:1}100.0%{opacity:1}}
+@keyframes lg2{0.0%{opacity:0}43.8%{opacity:0}44.0%{opacity:1}100.0%{opacity:1}}
+

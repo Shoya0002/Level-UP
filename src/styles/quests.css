@@ -1,0 +1,78 @@
+/* Quests tab. Desktop: Daily = list (left) + detail window (right). Special = one list window. Phone: stacked rows, sheets from the bottom. */
+.qs { max-width: 1280px; margin: 0 auto; }
+.qs .cap, .layer .cap { font: 500 12px/1 var(--font-body); letter-spacing: .2em; color: var(--text-muted); text-transform: uppercase; }
+.qs-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
+.qs-head .lu-sub { margin-right: 8px; }
+.qs-time { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.qs-time + .lu-btn, .qs-new { margin-left: 0; }
+.qs-new { margin-left: auto; }
+@media (max-width: 639px) { .qs-head .cap { flex: 1 1 100%; } .qs-time { margin-left: 0; } .qs-head .lu-btn { margin-left: auto; } }
+.qs-grid { display: grid; gap: 16px; }
+.qs-foot { margin-top: 16px; letter-spacing: .14em !important; line-height: 18px !important; }
+.qd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* Daily rows */
+.qd { padding: 0; min-height: 68px; gap: 0; background: rgba(11,35,64,.5); border-color: rgba(47,140,255,.28); flex-wrap: wrap; }
+.qd.sel { background: rgba(0,217,255,.14); border-color: var(--accent); }
+.qd__main { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: transparent; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.qd__main:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
+.qd__txt { flex: 1; min-width: 0; display: block; }
+.qd .lu-quest__name { display: block; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qd__meta { display: block; margin-top: 4px; font: 500 12px/16px var(--font-body); letter-spacing: .1em; color: var(--text-secondary); }
+.qd .lu-quest__xp { width: auto; min-width: 76px; }
+.qd .lu-hold { width: 200px; margin: 0 16px 0 0; }
+.qd__done { width: 200px; margin-right: 16px; }
+.lu-quest__rk.lg { width: 56px; height: 56px; font-size: 24px; }
+
+/* Detail */
+.qd-detail { padding: 8px 4px; }
+.qd-detail__head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.qd-detail h2 { margin: 6px 0 0; font: 700 20px/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; overflow-wrap: anywhere; }
+.qd-facts { margin: 20px 0 0; border-top: 1px solid var(--border-subtle); }
+.qd-facts > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 48px; border-bottom: 1px solid var(--border-subtle); }
+.qd-facts dd { margin: 0; font: 700 17px/1 var(--font-display); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.qd-detail p { margin: 20px 0 0; font: 400 15px/22px var(--font-body); color: #C5DAF0; }
+
+/* Special rows */
+.gt { margin: 18px 0 10px; font: 700 12px/1 var(--font-body); letter-spacing: .24em; color: var(--text-secondary); }
+.gt.r { color: #FF8E8E; }
+section:first-of-type > .gt { margin-top: 0; }
+.sp { padding: 12px 20px; min-height: 84px; flex-wrap: wrap; gap: 16px; }
+.sp__main { flex: 1 1 260px; min-width: 0; }
+.sp .lu-quest__name { font-size: 17px; }
+.qd__meta2 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 6px; font: 500 12px/16px var(--font-body); letter-spacing: .1em; color: var(--text-secondary); }
+.sp__num { width: 200px; }
+.sp__xp { display: flex; gap: 14px; font: 700 15px/1 var(--font-display); }
+.sp__num .qd__meta { margin-top: 8px; }
+.sp__acts { display: flex; gap: 8px; width: 250px; justify-content: flex-end; }
+.qs-abandon { border-color: var(--danger) !important; color: #FF8E8E !important; }
+.qs-abandon:hover { background: rgba(255,107,107,.14) !important; }
+
+/* Layers: sheets and modals sit above the page, below full-screen overlays (z 55 report, 60 events) */
+.layer { position: fixed; inset: 0; z-index: 50; }
+.layer--center { display: flex; align-items: center; justify-content: center; padding: 16px; }
+.layer--center .lu-scrim { z-index: 0; }
+.layer--center .lu-modal { z-index: 1; width: 520px; }
+.qsheet { width: 480px; }
+.qf { display: flex; flex-direction: column; gap: 20px; }
+.qf .fw { width: 100%; }
+.qf-sys { padding: 14px 16px; border: 1px solid rgba(47,140,255,.28); background: rgba(11,35,64,.5); }
+.qf-sys .cap { margin-bottom: 8px; display: block; }
+.qf-sys__row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font: 700 13px/1.3 var(--font-display); letter-spacing: .04em; }
+.qf-note { line-height: 18px !important; letter-spacing: .14em !important; }
+
+@media (min-width: 1024px) {
+  .qs-grid { grid-template-columns: minmax(0, 1.6fr) minmax(360px, 1fr); gap: 40px; align-items: start; }
+  .qd { flex-wrap: nowrap; }
+}
+@media (max-width: 1023px) {
+  .qd .lu-hold, .qd__done { width: calc(100% - 28px); margin: 0 14px 12px; }
+  .sp__num, .sp__acts { width: 100%; }
+  .sp__acts .lu-btn { flex: 1; }
+}
+@media (max-width: 639px) {
+  .qsheet { left: 0; right: 0; top: auto; width: auto; max-height: 85%; border-left: 0; border-top: 1px solid var(--border-window); }
+  .qd__main { gap: 12px; padding: 12px 14px; }
+}
+
+.lu-modal__actions .lu-btn { white-space: nowrap; padding-left: 12px; padding-right: 12px; }

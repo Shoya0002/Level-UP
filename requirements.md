@@ -65,8 +65,9 @@ Short daily check-ins (morning and evening), mostly in a desktop browser, someti
 - **Daily quests:**
   - Active automatically every day.
   - Ranks C, D or E only.
-  - Can't be paused or deleted.
+  - Can't be paused or deleted, ever. A newly created daily quest starts the next day.
   - The day ends at a time the player sets (default 12 AM).
+- **Daily Report:** after a day ends, the next app open shows a short summary (quests completed, XP gained or lost, penalties, level-down risk).
 - **Special quests:**
   - Created by the player.
   - Have a rank, duration, XP reward or penalty, a chest (a range of Drachmae) and an optional note.
@@ -182,3 +183,5 @@ Short daily check-ins (morning and evening), mostly in a desktop browser, someti
 | Rewards | Preset / player-made | Player-made potions | Personal rewards |
 | Boot animation | Skippable / not | Can't be skipped, 5 seconds, every open | Immersion |
 | Platform | Desktop / phone / both | Desktop first, usable on phones | Daily check-ins often happen on phones |
+| Removing daily quests | Never / retire with a cost | Never; new dailies start tomorrow | Commitments are permanent |
+| Daily Report | No / yes | Yes, on the first open after a day ends | Failure is shown once, clearly |
