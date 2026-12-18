@@ -2,6 +2,8 @@
 
 FastAPI + PostgreSQL (SQLAlchemy, Alembic) + Supabase Auth. Game rules and numbers: [../backend-logic.md](../backend-logic.md).
 
+Live at https://levelup-api-g6o2.onrender.com ([health](https://levelup-api-g6o2.onrender.com/health), [docs](https://levelup-api-g6o2.onrender.com/docs)). Project overview: [../README.md](../README.md). Deploying: [../DEPLOY.md](../DEPLOY.md).
+
 ## Run locally
 Needs Python 3.12+, [uv](https://docs.astral.sh/uv/) and Docker Desktop (running).
 
