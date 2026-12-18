@@ -5,6 +5,7 @@ services:
     name: levelup-api
     runtime: python
     plan: free            # sleeps when idle; the 5-minute scheduler keeps it awake. "starter" avoids cold starts.
+    region: frankfurt     # closest to the Supabase database (eu-west-1, Ireland)
     rootDir: backend
     buildCommand: pip install uv && uv sync --frozen --no-dev
     # Migrations run on every start (safe to repeat), then the server.
