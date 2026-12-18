@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Check, Upload, User } from "lucide-react";
+import { Check, Upload } from "lucide-react";
 import { Steps } from "@/components/onboarding/bits";
 import { CropDialog, type CropShape } from "@/components/onboarding/CropDialog";
 import { playSound } from "@/lib/fx/audio";
@@ -69,7 +69,10 @@ export default function Player() {
         {AVATARS.map((id) => (
           <button key={id} type="button" className="lu-card" aria-pressed={d.avatarId === id} aria-label={`Avatar 0${id}`} onClick={() => { playSound("tick"); patch({ avatarId: id }); }}>
             <span className="lu-card__check" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>
-            <span className="lu-card__art"><User size={28} strokeWidth={1.5} aria-hidden /></span>
+            <span className="lu-card__art">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/avatars/${id}.webp`} alt="" />
+            </span>
             0{id}
           </button>
         ))}

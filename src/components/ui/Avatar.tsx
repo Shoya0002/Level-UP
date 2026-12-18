@@ -1,9 +1,12 @@
 import { User } from "lucide-react";
 import type { Player } from "@/lib/game/types";
 
-/** Hexagon avatar: the preset (a person glyph for now) or the player's own cropped photo. */
+/** Hexagon avatar: one of the 7 preset pictures (public/avatars/1..7.webp) or the player's own cropped photo. */
+const PRESETS = ["1", "2", "3", "4", "5", "6", "7"];
+
 export function Avatar({ player, size }: { player: Pick<Player, "avatarId" | "avatarUrl">; size: number }) {
-  const photo = player.avatarId === "up" && player.avatarUrl;
+  const preset = PRESETS.includes(player.avatarId) ? `/avatars/${player.avatarId}.webp` : "";
+  const photo = preset || (player.avatarId === "up" && player.avatarUrl);
   const id = `hxc-${size}`;
   return (
     <span className="hm-avatar" style={{ width: size, height: size, display: "inline-flex", position: "relative" }} role="img" aria-label="Player avatar">

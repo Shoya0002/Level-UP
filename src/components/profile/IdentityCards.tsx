@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Upload, User } from "lucide-react";
+import { Check, Upload } from "lucide-react";
 import { CropDialog, type CropShape } from "@/components/onboarding/CropDialog";
 import { Avatar } from "@/components/ui/Avatar";
 import { Sheet } from "@/components/ui/Layer";
@@ -56,7 +56,10 @@ function AvatarPicker({ value, onPick, onClose }: { value: Pick<Identity, "avata
           {AVATARS.map((id) => (
             <button key={id} type="button" className="lu-card" aria-pressed={value.avatarId === id} aria-label={`Avatar 0${id}`} onClick={() => { playSound("tick"); onPick(id, value.avatarUrl); }}>
               <span className="lu-card__check" aria-hidden="true"><Check size={14} strokeWidth={3} /></span>
-              <span className="lu-card__art"><User size={28} strokeWidth={1.5} aria-hidden /></span>
+              <span className="lu-card__art">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/avatars/${id}.webp`} alt="" />
+              </span>
               0{id}
             </button>
           ))}
