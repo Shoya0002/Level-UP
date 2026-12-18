@@ -1,7 +1,8 @@
 import type { GameEvent } from "./events";
 import { dateKey, logRanks, logXp } from "./history";
 import { overallProgress } from "./levels";
-import { activeDailies, dailyXp, gainXp, standingEvents, xpAtStake, type ActionResult } from "./quests";
+import { applyDomainChanges } from "./profile";
+import { activeDailies, dailyXp, gainXp, pendingDailies, standingEvents, xpAtStake, type ActionResult } from "./quests";
 import { AMBER_WINDOW_MS, DAILY_DRACHMAE, DAY_END_LOCK_MS } from "./rules";
 import type { DailyReport, GameState } from "./types";
 
@@ -26,14 +27,17 @@ export interface Risk {
   lowerLevel: number;
 }
 
-/** amber: under 2 h left and XP at stake. red: failing the pending quests would cost more XP than the player has this level. */
+/** amber: under 2 h left and XP at stake. red: failing every pending daily would drop the overall level. */
 export function riskState(g: GameState, now: number): Risk {
   const riskXp = xpAtStake(g);
   const overall = overallProgress(g.domains);
-  const lowerLevel = Math.max(1, overall.level - 1);
-  if (riskXp === 0 || g.dayEndsAt - now > AMBER_WINDOW_MS) return { tone: "none", riskXp, lowerLevel };
-  if (overall.level > 1 && riskXp > overall.xp) return { tone: "red", riskXp, lowerLevel };
-  return { tone: "amber", riskXp, lowerLevel };
+  if (riskXp === 0 || g.dayEndsAt - now > AMBER_WINDOW_MS) return { tone: "none", riskXp, lowerLevel: Math.max(1, overall.level - 1) };
+  // Play the penalties on a copy, so the warning is exact: it is red only when the overall level really would fall.
+  let after = g.domains;
+  for (const q of pendingDailies(g)) after = gainXp(after, q.domainId, -dailyXp(q));
+  const lowerLevel = overallProgress(after).level;
+  if (lowerLevel < overall.level) return { tone: "red", riskXp, lowerLevel };
+  return { tone: "amber", riskXp, lowerLevel: overall.level };
 }
 
 /** The day-end setting is locked during the last hour of the day. */
@@ -59,26 +63,28 @@ export function endDay(g: GameState): ActionResult {
     }
   }
   const done = quests.filter((q) => q.done).length;
-  const after = overallProgress(domains);
-  const events: GameEvent[] = standingEvents(g.domains, domains, lost);
+  // Scheduled weight changes and deletions land after the day's penalties, so they can not dodge a demotion.
+  const changed = applyDomainChanges({ ...g, domains, xpLog });
+  const finalDomains = changed.domains;
+  const after = overallProgress(finalDomains);
+  // Report the penalties first, then whatever the scheduled changes did on top (a reweight can not hide a demotion).
+  const events: GameEvent[] = [...standingEvents(g.domains, domains, lost), ...standingEvents(domains, finalDomains)];
   // A day-end time chosen today starts now: it sets the end of the new day, and then it is the normal time.
   const nextEnd = g.settings.nextDayEnd ? nextDayEndAt(g.dayEndsAt, g.settings.nextDayEnd) : g.dayEndsAt + DAY_MS;
   const settings = g.settings.nextDayEnd ? { ...g.settings, dayEnd: g.settings.nextDayEnd, nextDayEnd: undefined } : g.settings;
+  const record = quests.filter((q) => finalDomains.some((d) => d.id === q.domainId));
   const next: GameState = {
-    ...g,
-    domains,
+    ...changed,
     settings,
-    xpLog,
-    days: quests.length === 0 ? g.days : [...g.days, { date: dateKey(g.dayEndsAt - 1), quests: quests.map((q) => ({ name: q.name, rank: q.rank, domainId: q.domainId, done: q.done, xp: dailyXp(q) })) }],
+    days: record.length === 0 ? changed.days : [...changed.days, { date: dateKey(g.dayEndsAt - 1), quests: record.map((q) => ({ name: q.name, rank: q.rank, domainId: q.domainId, done: q.done, xp: dailyXp(q) })) }],
     rankHistory: logRanks(g, events, g.dayEndsAt),
     dayStart: after,
     dayEndsAt: nextEnd,
-    dailyQuests: g.dailyQuests.map((q) => ({ ...q, done: false, startsTomorrow: false })),
-    pendingReport: null,
+    dailyQuests: changed.dailyQuests.map((q) => ({ ...q, done: false, startsTomorrow: false })),
     // expired special quests move to history at the next day end
-    specialQuests: g.specialQuests.map((q) => (q.status === "overdue" ? { ...q, status: "failed" as const } : q)),
+    specialQuests: changed.specialQuests.map((q) => (q.status === "overdue" ? { ...q, status: "failed" as const } : q)),
   };
-  if (quests.length === 0) return { state: next, events: [] };
+  if (quests.length === 0) return { state: next, events };
   const report: DailyReport = {
     kind: done === quests.length ? "perfect" : done === 0 ? "failed" : "partial",
     endedAt: g.dayEndsAt,
@@ -91,5 +97,5 @@ export function endDay(g: GameState): ActionResult {
     after,
     dayStake: quests.reduce((a, q) => a + dailyXp(q), 0),
   };
-  return { state: { ...next, pendingReport: report }, events };
+  return { state: { ...next, pendingReports: [...next.pendingReports, report] }, events };
 }

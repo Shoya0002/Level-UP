@@ -12,6 +12,7 @@ import { useGame } from "@/store/game";
 export function BootGuard({ children }: { children: React.ReactNode }) {
   const booted = useGame((s) => s.booted);
   const setBooted = useGame((s) => s.setBooted);
+  const bootstrap = useGame((s) => s.bootstrap);
   const router = useRouter();
   const path = usePathname();
 
@@ -19,10 +20,11 @@ export function BootGuard({ children }: { children: React.ReactNode }) {
     if (booted) return;
     if (process.env.NODE_ENV !== "production" && new URLSearchParams(window.location.search).has("noboot")) {
       setBooted();
+      void bootstrap();
       return;
     }
     router.replace(`/?next=${encodeURIComponent(path)}`);
-  }, [booted, path, router, setBooted]);
+  }, [booted, path, router, setBooted, bootstrap]);
 
   return booted ? <>{children}</> : null;
 }
@@ -30,10 +32,14 @@ export function BootGuard({ children }: { children: React.ReactNode }) {
 /** Players who have not finished onboarding go to Welcome; finished players cannot re-enter it. */
 export function OnboardingGuard({ children, need }: { children: React.ReactNode; need: "onboarded" | "not-onboarded" }) {
   const onboarded = useGame((s) => s.game.onboarded);
+  const auth = useGame((s) => s.auth);
+  const loaded = useGame((s) => s.loaded);
   const router = useRouter();
   const ok = need === "onboarded" ? onboarded : !onboarded;
   useEffect(() => {
-    if (!ok) router.replace(need === "onboarded" ? "/welcome" : "/home");
-  }, [ok, need, router]);
-  return ok ? <>{children}</> : null;
+    if (auth === "signedOut") router.replace("/login");
+    else if (loaded && !ok) router.replace(need === "onboarded" ? "/welcome" : "/home");
+  }, [ok, need, router, auth, loaded]);
+  // Nothing shows until the player's data is in (the API build) and the sign-in is valid.
+  return loaded && auth !== "signedOut" && ok ? <>{children}</> : null;
 }

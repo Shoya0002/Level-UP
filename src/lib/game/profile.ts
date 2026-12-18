@@ -1,7 +1,6 @@
-import { dayEndLocked } from "./day";
 import { wipeDomainHistory } from "./history";
-import { WEIGHT_MAX, WEIGHT_MIN } from "./rules";
-import type { Domain, GameState, Player } from "./types";
+import { DAY_END_LOCK_MS, WEIGHT_MAX, WEIGHT_MIN } from "./rules";
+import type { Domain, GameState, PendingDomainChange, Player } from "./types";
 
 export const MAX_NICKNAME = 15;
 export const MAX_DOMAIN_NAME = 20;
@@ -34,12 +33,54 @@ export function addDomain(g: GameState, name: string): Result {
   return { state: { ...g, domains: [...g.domains, { id, name: n, weight: NEW_DOMAIN_WEIGHT, level: 1, xp: 0 }] } };
 }
 
+const clampWeight = (w: number): number => Math.max(WEIGHT_MIN, Math.min(WEIGHT_MAX, Math.round(w)));
+
+/** The scheduled change for a domain, if any. */
+export const pendingChange = (g: GameState, id: string): PendingDomainChange | undefined => g.pendingDomainChanges.find((c) => c.domainId === id);
+
+const withChange = (g: GameState, c: PendingDomainChange): GameState => ({ ...g, pendingDomainChanges: [...g.pendingDomainChanges.filter((x) => x.domainId !== c.domainId), c] });
+
+/** A weight change is scheduled for the next day end (after that day's penalties), so it can not be used to dodge a demotion.
+ * Choosing the current weight again cancels the scheduled change. A domain that is scheduled for deletion keeps its schedule. */
 export function setDomainWeight(g: GameState, id: string, weight: number): GameState {
-  const w = Math.max(WEIGHT_MIN, Math.min(WEIGHT_MAX, Math.round(weight)));
-  return { ...g, domains: g.domains.map((d) => (d.id === id ? { ...d, weight: w } : d)) };
+  const d = g.domains.find((x) => x.id === id);
+  if (!d || pendingChange(g, id)?.kind === "delete") return g;
+  const w = clampWeight(weight);
+  if (w === d.weight) return cancelDomainChange(g, id);
+  return withChange(g, { domainId: id, kind: "weight", weight: w });
 }
 
-/** Deleting a domain wipes its quests, XP history, day records and special-quest log entries. At least one domain must stay. */
+/** Schedule a domain for deletion at the next day end. At least one domain must stay. */
+export function scheduleDeleteDomain(g: GameState, id: string): Result {
+  if (!g.domains.some((d) => d.id === id)) return { state: g };
+  const staying = g.domains.filter((d) => d.id !== id && pendingChange(g, d.id)?.kind !== "delete").length;
+  if (staying < 1) return { state: g, error: "At least one domain is required" };
+  return { state: withChange(g, { domainId: id, kind: "delete" }) };
+}
+
+export const cancelDomainChange = (g: GameState, id: string): GameState => ({ ...g, pendingDomainChanges: g.pendingDomainChanges.filter((c) => c.domainId !== id) });
+
+/** The domains as they will be once the scheduled changes apply (for the "at day end" preview). */
+export function domainsAfterChanges(g: GameState): Domain[] {
+  return applyDomainChanges(g).domains;
+}
+
+/** Apply every scheduled change now (called at the day end) and clear the schedule. */
+export function applyDomainChanges(g: GameState): GameState {
+  let s: GameState = { ...g, pendingDomainChanges: [] };
+  for (const c of g.pendingDomainChanges) {
+    if (!s.domains.some((d) => d.id === c.domainId)) continue;
+    if (c.kind === "weight") {
+      s = { ...s, domains: s.domains.map((d) => (d.id === c.domainId ? { ...d, weight: clampWeight(c.weight ?? d.weight) } : d)) };
+    } else {
+      const r = deleteDomain(s, c.domainId);
+      if (!r.error) s = r.state;
+    }
+  }
+  return s;
+}
+
+/** Deleting a domain right now (used at the day end) wipes its quests, XP history, day records and special-quest log entries. At least one domain must stay. */
 export function deleteDomain(g: GameState, id: string): Result {
   if (!g.domains.some((d) => d.id === id)) return { state: g };
   if (g.domains.length <= 1) return { state: g, error: "At least one domain is required" };
@@ -97,7 +138,7 @@ export function updatePlayer(g: GameState, i: IdentityInput, avatar?: Pick<Playe
 /** Choose a new day-end time. It is refused in the last hour of the day and starts with the next day. */
 export function setDayEnd(g: GameState, hhmm: string, now: number): Result {
   if (!DAY_END_OPTIONS.includes(hhmm)) return { state: g, error: "Choose a time from the list" };
-  if (dayEndLocked(g, now)) return { state: g, error: "Locked in the last hour of the day" };
+  if (g.dayEndsAt - now <= DAY_END_LOCK_MS) return { state: g, error: "Locked in the last hour of the day" };
   const same = hhmm === g.settings.dayEnd;
   return { state: { ...g, settings: { ...g.settings, nextDayEnd: same ? undefined : hhmm } } };
 }
@@ -112,6 +153,7 @@ export function buildBackup(g: GameState, now: number) {
     settings: g.settings,
     drachmae: g.drachmae,
     domains: g.domains,
+    pendingDomainChanges: g.pendingDomainChanges,
     dailyQuests: g.dailyQuests,
     specialQuests: g.specialQuests,
     potions: g.potions,

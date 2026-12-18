@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertTriangle, Clock, ScrollText } from "lucide-react";
-import { SPECIAL_WARN_MS, CHEST_RANGE } from "@/lib/game/rules";
+import { SPECIAL_WARN_MS, chestRangeFor } from "@/lib/game/rules";
 import { formatCountdown, specialRanks, specialXp } from "@/lib/game/special";
 import type { GameState, SpecialQuest } from "@/lib/game/types";
 import { Modal } from "@/components/ui/Layer";
@@ -50,7 +50,6 @@ export function SpecialTab({ now, newOpen, onNew, onCloseNew }: { now: number; n
   const [aband, setAband] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [live, setLive] = useState("");
-  const ranks = specialRanks(game);
   const all = listed(game);
   const groups = [
     { title: "EXPIRED  ·  PENALTY APPLIED", cls: "r", items: all.filter((q) => q.status === "overdue") },
@@ -58,7 +57,7 @@ export function SpecialTab({ now, newOpen, onNew, onCloseNew }: { now: number; n
     { title: "INACTIVE", cls: "", items: all.filter((q) => q.status === "inactive") },
   ].filter((g) => g.items.length);
   const domain = (q: SpecialQuest) => game.domains.find((d) => d.id === q.domainId)?.name ?? "";
-  const isChallenge = (q: SpecialQuest) => ranks.find((r) => r.rank === q.rank)?.challenge ?? false;
+  const isChallenge = (q: SpecialQuest) => specialRanks(game, q.domainId).find((r) => r.rank === q.rank)?.challenge ?? false;
   const target = game.specialQuests.find((q) => q.id === (contract ?? aband));
   const editQ = game.specialQuests.find((q) => q.id === editing);
 
@@ -86,8 +85,8 @@ export function SpecialTab({ now, newOpen, onNew, onCloseNew }: { now: number; n
                         <Meta q={q} domain={domain(q)} challenge={isChallenge(q)} now={now} />
                       </div>
                       <div className="sp__num">
-                        <div className="sp__xp"><span>+{specialXp(q.rank)} XP</span><span style={{ color: "var(--danger)" }}>−{specialXp(q.rank)} XP</span></div>
-                        <div className="qd__meta" style={{ color: "var(--special)" }}>CHEST {fmtRange(...CHEST_RANGE[q.rank])} DR</div>
+                        <div className="sp__xp"><span>+{specialXp(q.rank, q.durationDays)} XP</span><span style={{ color: "var(--danger)" }}>−{specialXp(q.rank, q.durationDays)} XP</span></div>
+                        <div className="qd__meta" style={{ color: "var(--special)" }}>CHEST {fmtRange(...chestRangeFor(q.rank, q.durationDays))} DR</div>
                       </div>
                       <div className="sp__acts">
                         {q.status === "active" && (
@@ -122,9 +121,9 @@ export function SpecialTab({ now, newOpen, onNew, onCloseNew }: { now: number; n
             <dt>Quest</dt><dd>{target.name}</dd>
             <dt>Rank</dt><dd>{target.rank}{isChallenge(target) ? " · CHALLENGE" : ""}</dd>
             <dt>Duration</dt><dd>{target.durationDays} {target.durationDays === 1 ? "day" : "days"}</dd>
-            <dt>Reward</dt><dd>+{specialXp(target.rank)} XP</dd>
-            <dt>Penalty</dt><dd style={{ color: "var(--danger)" }}>−{specialXp(target.rank)} XP</dd>
-            <dt>Chest</dt><dd style={{ color: "var(--special)" }}>{fmtRange(...CHEST_RANGE[target.rank])} DR</dd>
+            <dt>Reward</dt><dd>+{specialXp(target.rank, target.durationDays)} XP</dd>
+            <dt>Penalty</dt><dd style={{ color: "var(--danger)" }}>−{specialXp(target.rank, target.durationDays)} XP</dd>
+            <dt>Chest</dt><dd style={{ color: "var(--special)" }}>{fmtRange(...chestRangeFor(target.rank, target.durationDays))} DR</dd>
           </dl>
           <p className="lu-modal__warn"><AlertTriangle size={18} aria-hidden />Failure will damage progression.</p>
           <div className="lu-modal__actions">
@@ -137,12 +136,12 @@ export function SpecialTab({ now, newOpen, onNew, onCloseNew }: { now: number; n
         <Modal title="Abandon quest?" role="alertdialog" onClose={() => setAband(null)}>
           <dl className="lu-modal__rows">
             <dt>Quest</dt><dd>{target.name}</dd>
-            <dt>Penalty</dt><dd style={{ color: "var(--danger)" }}>−{specialXp(target.rank)} XP</dd>
+            <dt>Penalty</dt><dd style={{ color: "var(--danger)" }}>−{specialXp(target.rank, target.durationDays)} XP</dd>
           </dl>
           <p className="lu-modal__warn"><AlertTriangle size={18} aria-hidden />This counts as failure. It can not be undone.</p>
           <div className="lu-modal__actions">
             <button type="button" data-autofocus className="lu-btn lu-btn--sm" style={{ flex: 1 }} onClick={() => setAband(null)}>Keep quest</button>
-            <button type="button" className="lu-btn lu-btn--sm lu-btn--secondary qs-abandon" style={{ flex: 1 }} onClick={() => { abandon(target.id); setAband(null); setLive(`${target.name} abandoned. A penalty of ${specialXp(target.rank)} XP was applied.`); }}>Abandon quest</button>
+            <button type="button" className="lu-btn lu-btn--sm lu-btn--secondary qs-abandon" style={{ flex: 1 }} onClick={() => { abandon(target.id); setAband(null); setLive(`${target.name} abandoned. A penalty of ${specialXp(target.rank, target.durationDays)} XP was applied.`); }}>Abandon quest</button>
           </div>
         </Modal>
       )}

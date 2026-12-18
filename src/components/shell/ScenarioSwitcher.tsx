@@ -1,5 +1,6 @@
 "use client";
 
+import { USE_API } from "@/lib/data";
 import { SCENARIOS } from "@/mocks/scenarios";
 import { useGame } from "@/store/game";
 
@@ -7,7 +8,7 @@ import { useGame } from "@/store/game";
 export function ScenarioSwitcher() {
   const scenario = useGame((s) => s.scenario);
   const setScenario = useGame((s) => s.setScenario);
-  if (process.env.NODE_ENV === "production") return null;
+  if (process.env.NODE_ENV === "production" || USE_API) return null;
   return (
     <div className="dev-strip" role="group" aria-label="Preview state (dev only)">
       <span className="dev-strip__label">PREVIEW STATE</span>

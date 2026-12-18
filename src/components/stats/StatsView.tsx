@@ -8,7 +8,7 @@ import { XpBar } from "@/components/ui/XpBar";
 import { dateKey, dayStatus, type DayStatus } from "@/lib/game/history";
 import { overallProgress } from "@/lib/game/levels";
 import { rankForLevel, rankTitle } from "@/lib/game/ranks";
-import { MAX_LEVEL, RANK_ORDER, SPECIAL_XP, xpToNextLevel, type RankId } from "@/lib/game/rules";
+import { MAX_LEVEL, RANK_ORDER, specialXpFor, xpToNextLevel, type RankId } from "@/lib/game/rules";
 import type { GameState, SpecialQuest } from "@/lib/game/types";
 import { useNow } from "@/lib/useNow";
 import { useGame } from "@/store/game";
@@ -158,7 +158,7 @@ function Log({ game, fresh }: { game: GameState; fresh: boolean }) {
 
 function LogRow({ q, domain }: { q: SpecialQuest; domain: string }) {
   const ok = q.status === "completed";
-  const xp = SPECIAL_XP[q.rank];
+  const xp = specialXpFor(q.rank, q.durationDays);
   return (
     <li className="st-lr">
       <span className="lu-quest__rk st-rk">{q.rank}</span>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { validateIdentity } from "@/lib/game/profile";
 import { useGame } from "@/store/game";
 import { DomainsCard } from "./DomainsCard";
+import { TitlesCard } from "./TitlesCard";
 import { DetailsCard, identityOf, PlayerCard, type Identity } from "./IdentityCards";
 import { AboutCard, DangerCard, DataCard, PrefsCard } from "./SettingsCards";
 
@@ -17,17 +18,20 @@ function ProfileInner() {
   const stored = identityOf(game);
   const dirty = (Object.keys(id) as (keyof Identity)[]).some((k) => id[k] !== stored[k]);
   const change = (p: Partial<Identity>) => { setId((x) => ({ ...x, ...p })); setSaved(false); };
-  const onSave = () => {
-    const err = save(id, { avatarId: id.avatarId, avatarUrl: id.avatarId === "up" ? id.avatarUrl : undefined });
+  const [saveError, setSaveError] = useState("");
+  const onSave = async () => {
+    const err = await save(id, { avatarId: id.avatarId, avatarUrl: id.avatarId === "up" ? id.avatarUrl : undefined });
+    setSaveError(err ?? "");
     if (!err) setSaved(true);
   };
   return (
     <div className="pf">
       <div className="pf-row2">
         <PlayerCard game={game} id={id} errors={errors} onChange={change} />
-        <DetailsCard id={id} errors={errors} canSave={dirty && valid} saved={saved && !dirty} onChange={change} onSave={onSave} />
+        <DetailsCard id={id} errors={errors} canSave={dirty && valid} saved={saved && !dirty} error={saveError} onChange={change} onSave={() => void onSave()} />
       </div>
       <DomainsCard />
+      <TitlesCard game={game} />
       <div className="pf-row3">
         <PrefsCard game={game} />
         <DataCard game={game} />

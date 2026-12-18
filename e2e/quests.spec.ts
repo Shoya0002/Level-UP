@@ -46,11 +46,12 @@ test.describe("quests desktop", () => {
     await page.getByLabel("Quest name").fill("M");
     await expect(page.getByText("NAME IS TOO SHORT")).toBeVisible();
     await page.getByLabel("Quest name").fill("Meditate 10 minutes");
-    await page.getByRole("radio", { name: "E" }).click();
+    // each domain has its own rank, so the domain comes first: Mindfulness is level 12 (Warrior), which opens E, D and C
     await page.getByLabel("Domain").selectOption({ label: "Mindfulness" });
+    await page.getByRole("radio", { name: "E" }).click();
     const dlg = page.getByRole("dialog");
-    await expect(dlg.getByText("+10 XP")).toBeVisible();
-    await expect(dlg.getByText("−10 XP IF FAILED")).toBeVisible();
+    await expect(dlg.getByText("+15 XP")).toBeVisible();
+    await expect(dlg.getByText("−15 XP IF FAILED")).toBeVisible();
     await page.waitForTimeout(400);
     await page.screenshot({ path: `${SHOTS}/quests-daily-form-1440.png` });
     await expect(save).toBeEnabled();
@@ -108,12 +109,16 @@ test.describe("quests desktop", () => {
   test("special: form locks B, A, S and marks C as a challenge", async ({ page }) => {
     await open(page, "/quests?tab=special", "Default");
     await page.getByRole("button", { name: "New special quest" }).first().click();
+    // nothing is open until a domain is chosen: each domain has its own rank
+    for (const r of ["E", "C", "B"]) await expect(page.getByRole("button", { name: `Rank ${r}, locked` })).toBeDisabled();
+    // Fitness is level 15 (Warrior): E, D open, C is the challenge, B, A, S locked
+    await page.getByLabel("Domain").selectOption({ label: "Fitness" });
     for (const r of ["B", "A", "S"]) await expect(page.getByRole("button", { name: `Rank ${r}, locked` })).toBeDisabled();
     await page.getByRole("button", { name: "Rank C", exact: true }).click();
     await expect(page.getByText("Challenge · one above your rank")).toBeVisible();
-    await expect(page.getByRole("dialog").getByText("+200 XP")).toBeVisible();
+    await expect(page.getByRole("dialog").getByText("+500 XP")).toBeVisible();
     await page.getByLabel("Quest name").fill("Ship the app");
-    await page.getByLabel("Domain").selectOption({ label: "Career" });
+    await page.getByLabel("Domain").selectOption({ label: "Career" }); // level 18 (Knight): C is open to it, so it stays chosen
     await page.getByLabel("Duration").selectOption({ label: "14 days" });
     await page.waitForTimeout(400);
     await page.screenshot({ path: `${SHOTS}/quests-special-form-1440.png` });

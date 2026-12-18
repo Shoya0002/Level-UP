@@ -1,0 +1,29 @@
+# Render Blueprint for the Level UP API. Create it from the Render dashboard: New > Blueprint > pick this repo.
+# The frontend goes to Vercel (see DEPLOY.md). Secrets are left empty here and set in the Render dashboard.
+services:
+  - type: web
+    name: levelup-api
+    runtime: python
+    plan: free            # sleeps when idle; the 5-minute scheduler keeps it awake. "starter" avoids cold starts.
+    rootDir: backend
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    # Migrations run on every start (safe to repeat), then the server.
+    startCommand: uv run --frozen --no-dev alembic upgrade head && uv run --frozen --no-dev uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DATABASE_URL        # Supabase "Session pooler" string, with the postgresql+psycopg:// prefix
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: CORS_ORIGINS        # your Vercel address, e.g. https://levelup.vercel.app
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: TICK_SECRET
+        sync: false

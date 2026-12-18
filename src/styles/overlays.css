@@ -63,6 +63,7 @@
 @keyframes sway{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
 @keyframes breatheR{0%,100%{filter:drop-shadow(0 0 22px rgba(255,90,90,.4))}50%{filter:drop-shadow(0 0 44px rgba(255,90,90,.8))}}
 @keyframes breatheP{0%,100%{filter:drop-shadow(0 0 22px rgba(183,148,246,.45))}50%{filter:drop-shadow(0 0 46px rgba(183,148,246,.85))}}
+@keyframes breatheA{0%,100%{filter:drop-shadow(0 0 22px rgba(251,191,36,.45))}50%{filter:drop-shadow(0 0 46px rgba(251,191,36,.85))}}
 @keyframes breatheG{0%,100%{filter:drop-shadow(0 0 20px rgba(52,211,153,.4))}50%{filter:drop-shadow(0 0 42px rgba(52,211,153,.8))}}
 .xpb{display:flex;gap:3px}.xpb i{flex:1;height:14px;background:#16314f;border:1px solid #2A4263}.xpb i.on{background:#00D9FF;border-color:#00D9FF;box-shadow:0 0 8px rgba(0,217,255,.55)}
 .gl-r{--gr:linear-gradient(180deg,#ffffff 0%,#ffd6d6 42%,#ff5a5a 100%)}

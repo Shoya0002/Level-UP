@@ -14,7 +14,16 @@ class Settings(BaseSettings):
     supabase_jwt_secret: str = ""
     # Supabase signs user access tokens with this audience.
     jwt_audience: str = "authenticated"
+    # Needed only to delete the Supabase auth user when a player deletes their account (server-side secret).
+    supabase_service_key: str = ""
     cors_origins: str = "http://localhost:3000"
+    # Web Push (see README "Push notifications"). Generate a pair with `uv run python -m app.vapid_keys`.
+    vapid_public_key: str = ""
+    vapid_private_key: str = ""
+    # Push services want a contact for the sender; a generic one is fine.
+    vapid_subject: str = "mailto:noreply@levelup.invalid"
+    # Shared secret of POST /internal/tick (the scheduler sends it in the X-Tick-Secret header).
+    tick_secret: str = ""
 
     @property
     def jwks_url(self) -> str:

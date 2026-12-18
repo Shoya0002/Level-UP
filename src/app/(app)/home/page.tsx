@@ -19,7 +19,7 @@ export default function Home() {
         <PlayerStatus game={game} risk={risk} />
         <DailyQuests game={game} risk={risk} now={now} />
       </div>
-      {game.pendingReport && <DailyReportView report={game.pendingReport} />}
+      {game.pendingReports[0] && <DailyReportView key={game.pendingReports[0].endedAt} report={game.pendingReports[0]} />}
     </>
   );
 }

@@ -88,7 +88,15 @@ test.describe("profile desktop", () => {
     await dlg.getByRole("button", { name: "Cancel" }).click();
     await expect(page.getByRole("radiogroup", { name: /^Finance weight/ })).toBeVisible();
     await page.getByRole("button", { name: "Delete Finance" }).click();
-    await page.getByRole("alertdialog").getByRole("button", { name: "Delete domain" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Schedule deletion" }).click();
+    // deleting is scheduled for the day end: the row stays, marked, with a way back
+    await expect(page.getByText("DELETES AT THE NEXT DAY END")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Cancel the scheduled change for Finance" })).toBeVisible();
+    await page.evaluate(() => {
+      const lu = (window as unknown as { __lu: { getState: () => { runEndDay: () => void }; setState: (s: object) => void } }).__lu;
+      lu.getState().runEndDay(); // the day ends: the scheduled deletion lands
+      lu.setState({ queue: [] }); // skip the overlays this day end would play
+    });
     await expect(page.getByRole("radiogroup", { name: /^Finance weight/ })).toHaveCount(0);
     await page.getByRole("link", { name: "Stats", exact: true }).click();
     await expect(page.getByRole("button", { name: /^Finance level/i })).toHaveCount(0);

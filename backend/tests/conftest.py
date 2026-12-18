@@ -38,7 +38,7 @@ def alembic_config() -> Config:
     return cfg
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(scope="session")
 def migrated_db():
     cfg = alembic_config()
     command.downgrade(cfg, "base")
@@ -47,8 +47,9 @@ def migrated_db():
     engine.dispose()
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture
 def clean_tables(migrated_db):
+    """Only tests that touch the database use this (via `client` or `db`), so the pure rules tests need no Docker."""
     yield
     with engine.begin() as conn:
         conn.execute(text("TRUNCATE players CASCADE"))
@@ -94,14 +95,14 @@ def make_token(
 
 
 @pytest.fixture
-def client():
+def client(clean_tables):
     get_settings.cache_clear()
     with TestClient(app) as c:
         yield c
 
 
 @pytest.fixture
-def db():
+def db(clean_tables):
     s = SessionLocal()
     yield s
     s.close()

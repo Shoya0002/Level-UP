@@ -56,6 +56,8 @@ export function buildOverlay(e: GameEvent): Built {
       return { kind: "buy", label: "Purchase complete", params: { name: e.name.toUpperCase(), label: `${e.category.toUpperCase()} · ${e.rule.toUpperCase().replace(/\.$/, "")}`, rankLetter: e.rank, cost: e.cost, balFrom: e.balFrom, balTo: e.balTo } };
     case "potionUse":
       return { kind: "use", label: "Permission granted", params: { name: e.name.toUpperCase(), cat: e.category.toUpperCase(), rankLetter: e.rank, rule: e.rule.toUpperCase().replace(/\.$/, ""), qFrom: e.qFrom, qTo: e.qTo } };
+    case "titleAcquired":
+      return { kind: "title", label: "Title acquired", params: { name: e.name.toUpperCase(), line: e.line.toUpperCase().replace(/\.$/, "") } };
     case "chest":
       return { kind: "chest", label: "Special quest complete", params: { amt: e.drachmae, lo: e.lo, hi: e.hi, xp: e.xp } };
   }
@@ -64,7 +66,7 @@ export function buildOverlay(e: GameEvent): Built {
 /** Plays queued events one after the other. Waits while the Daily Report is on screen. */
 export function OverlayHost() {
   const queue = useGame((s) => s.queue);
-  const reportOpen = useGame((s) => s.game.pendingReport !== null);
+  const reportOpen = useGame((s) => s.game.pendingReports.length > 0);
   const shift = useGame((s) => s.shiftEvent);
   const head = queue[0];
   const built = useMemo(() => (head ? buildOverlay(head) : null), [head]);

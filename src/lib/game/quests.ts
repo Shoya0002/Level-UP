@@ -2,7 +2,7 @@ import type { GameEvent } from "./events";
 import { logRanks, logXp } from "./history";
 import { applyXp, overallProgress } from "./levels";
 import { rankForLevel } from "./ranks";
-import { DAILY_DRACHMAE, DAILY_XP, RANK_ORDER, xpToNextLevel } from "./rules";
+import { DAILY_DRACHMAE, DAILY_XP, RANK_ORDER } from "./rules";
 import type { DailyQuest, Domain, GameState } from "./types";
 
 export interface ActionResult {
@@ -32,19 +32,10 @@ export function standingEvents(before: Domain[], after: Domain[], lost = 0): Gam
   return events;
 }
 
-/**
- * Move the player's overall XP by `masterDelta` (the number shown on screen, e.g. +40 for a rank C quest).
- * The overall level is a weighted average of domain levels, so a domain has to move more than the overall bar does:
- * the domain gets masterDelta x (total weight / its weight) x (its level need / the overall level need).
- * That way the bar on Home moves by exactly the quest's XP, and a heavier domain needs less XP per overall point.
- */
-export function gainXp(domains: Domain[], domainId: string, masterDelta: number): Domain[] {
-  const d = domains.find((x) => x.id === domainId);
-  if (!d) return domains;
-  const totalWeight = domains.reduce((a, x) => a + x.weight, 0);
-  const needMaster = overallProgress(domains).need;
-  const factor = (totalWeight / d.weight) * (xpToNextLevel(d.level) / needMaster);
-  const delta = Math.round(masterDelta * factor);
+/** Add (or, when negative, take away) XP in one domain. A card that says +50 gives that domain exactly +50;
+ * the overall level then follows from the weighted average of the domains. */
+export function gainXp(domains: Domain[], domainId: string, delta: number): Domain[] {
+  if (!domains.some((x) => x.id === domainId)) return domains;
   return domains.map((x) => (x.id === domainId ? { ...x, ...applyXp({ level: x.level, xp: x.xp }, delta).next } : x));
 }
 

@@ -356,4 +356,50 @@ export const OVERLAYS: Record<string, { desktop: OverlayDef; phone: OverlayDef }
       cam: (t) => { const k = t - TI; const e = k > 0 ? Math.exp(-k * 6.5) : 0; return { x: Math.sin(t * 95) * 11 * e * K, y: Math.cos(t * 83) * 7 * e * K, s: 1 + 0.06 * e }; } };
     } },
   },
+  title: {
+    desktop: { html: "<div id=\"stage\" class=\"stage {{rm}}\" style=\"\"><div class=\"big\" style=\"font-size:30px;letter-spacing:0.55em;padding-left:0.55em;color:#FFD36B;text-shadow:0 0 24px rgba(251,191,36,.8);animation:spacing 1.3s cubic-bezier(.1,.8,.2,1) 1.85s both;\">TITLE ACQUIRED</div><div style=\"margin:18px 0 16px;filter:drop-shadow(0 0 34px rgba(251,191,36,.55))\"><svg width=\"150\" height=\"150\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Title medal\" style=\"overflow:visible;animation:stampIn .7s cubic-bezier(.2,.9,.2,1) 1.8s both,breatheA 3.4s ease-in-out 2.8s infinite\"><polygon points=\"12.00,1.50 21.50,7.00 21.50,17.00 12.00,22.50 2.50,17.00 2.50,7.00\" fill=\"#0B2340\" stroke=\"#FBBF24\" stroke-width=\".7\" stroke-linejoin=\"round\"/><polygon points=\"12.00,3.39 19.79,7.90 19.79,16.10 12.00,20.61 4.21,16.10 4.21,7.90\" fill=\"none\" stroke=\"#FFE08A\" stroke-width=\".25\" stroke-linejoin=\"round\" opacity=\".6\"/><path d=\"M12 6.6l1.6 3.4 3.7.5-2.7 2.6.7 3.7L12 15l-3.3 1.8.7-3.7L6.7 10.5l3.7-.5z\" fill=\"#FBBF24\" stroke=\"#FFF3C4\" stroke-width=\".25\" stroke-linejoin=\"round\"/></svg></div><div class=\"big sheen2 gl-a\" style=\"font-size:64px;line-height:1.12;letter-spacing:.07em;padding:0 .07em;max-width:1100px;margin:0 auto;overflow-wrap:anywhere;filter:drop-shadow(0 0 40px rgba(251,191,36,.6));animation:slamIn .7s cubic-bezier(.1,.9,.2,1) 2.2s both,breatheA 3.4s ease-in-out 3.0s infinite,sheen 3.6s ease-in-out 3.4s infinite\">{{name}}</div><div style=\"font:600 15px/1.3 var(--font-body);letter-spacing:.16em;color:#C5DAF0;animation:fadeUp .6s ease-out 2.9s both;margin-top:16px;font-weight:500;max-width:620px;margin-left:auto;margin-right:auto\">{{line}}</div><div style=\"font:600 12px/1.3 var(--font-body);letter-spacing:.24em;color:#8FB4DB;animation:fadeUp .6s ease-out 3.15s both;margin-top:10px;font-weight:500\">EQUIP IT FROM YOUR PROFILE.</div><div style=\"margin-top:30px\"><button class=\"evbtn2\" data-continue style=\"animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) 3.5s both\">Continue</button></div></div>", scrim: "rgba(14,8,2,.78)", w: 1440, h: 900, scene: (W, H, PRM) => { const motes = (t, dt, a) => { if (a.rand() < dt * 22) a.mote(a.rand() * a.W, a.H + 12, { v: [28, 80], life: [5, 9], size: [2, 5], rgb: '0,217,255' }); };
+    const K = W < 800 ? 0.45 : 1, P = K < 1 ? 0.78 : 1, CX = W / 2, NY = 345, TI = 1.8, AMP = 0.9;
+    return { still: { x: CX, y: NY, r: 360 * K, rgb: '250,180,30' },
+      counts: [],
+      events: [
+        { t: 0, s: 'rise' },
+        { t: TI, s: 'impact', fn: (a) => {
+          a.flash(0.7 * Math.min(AMP, 1.1), 0.7, '210,245,255', CX, NY);
+          a.ring(CX, NY, { r0: 40 * K, r1: 820 * K, dur: 1.5, w: 7 * P, rgb: '251,191,36', hex: true }); a.ring(CX, NY, { r0: 20 * K, r1: 520 * K, dur: 1.0, w: 3, rgb: '200,245,255' }); a.ring(CX, NY, { r0: 10, r1: 300 * K, dur: 0.7, w: 2, rgb: '255,255,255' });
+          a.spark(CX, NY, Math.round(170 * AMP * (K < 1 ? 0.7 : 1)), { speed: [220 * K, 980 * K], life: [0.9, 2.0], size: [4 * P, 11 * P], g: 420 * K, drag: 0.9, rgb: '255,226,140', trail: 1 });
+          a.spark(CX, NY, Math.round(60 * AMP), { speed: [100 * K, 420 * K], life: [1.2, 2.4], size: [3 * P, 7 * P], g: -40, drag: 1.4, rgb: '255,255,255' });
+          a.rays({ x: CX, y: NY, n: 18, len: 1100 * K, w: 0.028, rot: 0.11, rgb: '255,200,60', a: (t) => (t < TI ? 0 : 0.085 * Math.min(1, (t - TI) / 0.7) * (0.85 + 0.15 * Math.sin(t * 2.2))) }); } },
+        { t: TI + 0.15, s: 'shimmer' },{ t: TI + 0.35, s: 'bell' },{ t: 1.82, s: 'stamp' }
+      ],
+      frame: (t, dt, a) => {
+        motes(t, dt, a);
+        if (t < TI - 0.05) { const k = t / TI; if (a.rand() < dt * (50 + k * 260) * 1.0) a.seek(CX, NY, 1 + (a.rand() * 3 | 0), { r: [260 * K, 640 * K], w: [2.2, 4.8], life: [0.9, 1.5], size: [2.5 * P, 6.5 * P], rgb: a.rand() < 0.3 ? '255,255,255' : '251,191,36' }); }
+        if (t > TI + 0.1 && a.rand() < dt * 34) a.mote(CX + (a.rand() - 0.5) * 520 * K, NY + 150 * K + a.rand() * 120 * K, { v: [60, 170], life: [1.6, 3.2], size: [2 * P, 6 * P], rgb: '255,226,140' });
+         },
+      draw: (t, g, a) => { if (t < TI) { const p = t / TI; a.orb(CX, NY, (30 + 240 * p * p) * K, '251,191,36', 0.1 + 0.6 * p); } else { a.orb(CX, NY, 440 * K, '250,180,30', 0.16 * (0.9 + 0.1 * Math.sin(t * 2.4))); } },
+      cam: (t) => { const k = t - TI; const e = k > 0 ? Math.exp(-k * 6.5) : 0; return { x: Math.sin(t * 95) * 11 * e * K, y: Math.cos(t * 83) * 7 * e * K, s: 1 + 0.085 * e }; } };
+    } },
+    phone: { html: "<div id=\"stage\" class=\"stage {{rm}}\" style=\"\"><div class=\"big\" style=\"font-size:20px;letter-spacing:0.36em;padding-left:0.36em;color:#FFD36B;text-shadow:0 0 24px rgba(251,191,36,.8);animation:spacing 1.3s cubic-bezier(.1,.8,.2,1) 1.85s both;\">TITLE ACQUIRED</div><div style=\"margin:12px 0 12px;filter:drop-shadow(0 0 34px rgba(251,191,36,.55))\"><svg width=\"112\" height=\"112\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Title medal\" style=\"overflow:visible;animation:stampIn .7s cubic-bezier(.2,.9,.2,1) 1.8s both,breatheA 3.4s ease-in-out 2.8s infinite\"><polygon points=\"12.00,1.50 21.50,7.00 21.50,17.00 12.00,22.50 2.50,17.00 2.50,7.00\" fill=\"#0B2340\" stroke=\"#FBBF24\" stroke-width=\".7\" stroke-linejoin=\"round\"/><polygon points=\"12.00,3.39 19.79,7.90 19.79,16.10 12.00,20.61 4.21,16.10 4.21,7.90\" fill=\"none\" stroke=\"#FFE08A\" stroke-width=\".25\" stroke-linejoin=\"round\" opacity=\".6\"/><path d=\"M12 6.6l1.6 3.4 3.7.5-2.7 2.6.7 3.7L12 15l-3.3 1.8.7-3.7L6.7 10.5l3.7-.5z\" fill=\"#FBBF24\" stroke=\"#FFF3C4\" stroke-width=\".25\" stroke-linejoin=\"round\"/></svg></div><div class=\"big sheen2 gl-a\" style=\"font-size:32px;line-height:1.12;letter-spacing:.07em;padding:0 .07em;max-width:340px;margin:0 auto;overflow-wrap:anywhere;filter:drop-shadow(0 0 40px rgba(251,191,36,.6));animation:slamIn .7s cubic-bezier(.1,.9,.2,1) 2.2s both,breatheA 3.4s ease-in-out 3.0s infinite,sheen 3.6s ease-in-out 3.4s infinite\">{{name}}</div><div style=\"font:600 12px/1.3 var(--font-body);letter-spacing:.16em;color:#C5DAF0;animation:fadeUp .6s ease-out 2.9s both;margin-top:16px;font-weight:500;max-width:320px;margin-left:auto;margin-right:auto\">{{line}}</div><div style=\"font:600 11px/1.3 var(--font-body);letter-spacing:.24em;color:#8FB4DB;animation:fadeUp .6s ease-out 3.15s both;margin-top:10px;font-weight:500\">EQUIP IT FROM YOUR PROFILE.</div><div style=\"margin-top:24px\"><button class=\"evbtn2\" data-continue style=\"animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) 3.5s both\">Continue</button></div></div>", scrim: "rgba(14,8,2,.78)", w: 390, h: 844, scene: (W, H, PRM) => { const motes = (t, dt, a) => { if (a.rand() < dt * 22) a.mote(a.rand() * a.W, a.H + 12, { v: [28, 80], life: [5, 9], size: [2, 5], rgb: '0,217,255' }); };
+    const K = W < 800 ? 0.45 : 1, P = K < 1 ? 0.78 : 1, CX = W / 2, NY = 295, TI = 1.8, AMP = 0.9;
+    return { still: { x: CX, y: NY, r: 360 * K, rgb: '250,180,30' },
+      counts: [],
+      events: [
+        { t: 0, s: 'rise' },
+        { t: TI, s: 'impact', fn: (a) => {
+          a.flash(0.7 * Math.min(AMP, 1.1), 0.7, '210,245,255', CX, NY);
+          a.ring(CX, NY, { r0: 40 * K, r1: 820 * K, dur: 1.5, w: 7 * P, rgb: '251,191,36', hex: true }); a.ring(CX, NY, { r0: 20 * K, r1: 520 * K, dur: 1.0, w: 3, rgb: '200,245,255' }); a.ring(CX, NY, { r0: 10, r1: 300 * K, dur: 0.7, w: 2, rgb: '255,255,255' });
+          a.spark(CX, NY, Math.round(170 * AMP * (K < 1 ? 0.7 : 1)), { speed: [220 * K, 980 * K], life: [0.9, 2.0], size: [4 * P, 11 * P], g: 420 * K, drag: 0.9, rgb: '255,226,140', trail: 1 });
+          a.spark(CX, NY, Math.round(60 * AMP), { speed: [100 * K, 420 * K], life: [1.2, 2.4], size: [3 * P, 7 * P], g: -40, drag: 1.4, rgb: '255,255,255' });
+          a.rays({ x: CX, y: NY, n: 18, len: 1100 * K, w: 0.028, rot: 0.11, rgb: '255,200,60', a: (t) => (t < TI ? 0 : 0.085 * Math.min(1, (t - TI) / 0.7) * (0.85 + 0.15 * Math.sin(t * 2.2))) }); } },
+        { t: TI + 0.15, s: 'shimmer' },{ t: TI + 0.35, s: 'bell' },{ t: 1.82, s: 'stamp' }
+      ],
+      frame: (t, dt, a) => {
+        motes(t, dt, a);
+        if (t < TI - 0.05) { const k = t / TI; if (a.rand() < dt * (50 + k * 260) * 1.0) a.seek(CX, NY, 1 + (a.rand() * 3 | 0), { r: [260 * K, 640 * K], w: [2.2, 4.8], life: [0.9, 1.5], size: [2.5 * P, 6.5 * P], rgb: a.rand() < 0.3 ? '255,255,255' : '251,191,36' }); }
+        if (t > TI + 0.1 && a.rand() < dt * 34) a.mote(CX + (a.rand() - 0.5) * 520 * K, NY + 150 * K + a.rand() * 120 * K, { v: [60, 170], life: [1.6, 3.2], size: [2 * P, 6 * P], rgb: '255,226,140' });
+         },
+      draw: (t, g, a) => { if (t < TI) { const p = t / TI; a.orb(CX, NY, (30 + 240 * p * p) * K, '251,191,36', 0.1 + 0.6 * p); } else { a.orb(CX, NY, 440 * K, '250,180,30', 0.16 * (0.9 + 0.1 * Math.sin(t * 2.4))); } },
+      cam: (t) => { const k = t - TI; const e = k > 0 ? Math.exp(-k * 6.5) : 0; return { x: Math.sin(t * 95) * 11 * e * K, y: Math.cos(t * 83) * 7 * e * K, s: 1 + 0.085 * e }; } };
+    } },
+  },
 };

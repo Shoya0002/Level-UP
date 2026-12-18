@@ -1,8 +1,12 @@
 node_modules
 .next
+.next-api
 out
 next-env.d.ts
 *.tsbuildinfo
 test-results
+test-results-api
 playwright-report
 .env*.local
+
+.next-build

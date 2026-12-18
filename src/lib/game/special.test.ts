@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildScenario } from "@/mocks/scenarios";
 import { overallProgress } from "./levels";
-import { abandonSpecial, acceptSpecial, completeSpecial, createDaily, createSpecial, expireSpecials, formatCountdown, specialRanks } from "./special";
+import { abandonSpecial, acceptSpecial, completeSpecial, createDaily, createSpecial, dailyRanks, expireSpecials, formatCountdown, specialRanks } from "./special";
 import { rankGeometry as rankGeometryTest } from "@/lib/fx/overlay-html";
 
 const NOW = 1_700_000_000_000;
@@ -19,14 +19,30 @@ describe("daily quests", () => {
     expect(createDaily(g0(), { name: "Big one", domainId: "d-fit", rank: "B" }).error).toBeTruthy();
     expect(createDaily(g0(), { name: "Big one", domainId: "nope", rank: "C" }).error).toBeTruthy();
   });
+  it("the domain's own rank decides which dailies it can take (own rank and below, plus one above)", () => {
+    const g = { ...g0(), domains: g0().domains.map((d) => (d.id === "d-cre" ? { ...d, level: 3 } : d)) }; // a Peasant (E) domain
+    expect(dailyRanks(g, "d-cre").filter((r) => r.open).map((r) => r.rank)).toEqual(["E", "D"]);
+    expect(createDaily(g, { name: "Doodle daily", domainId: "d-cre", rank: "D" }).error).toBeUndefined();
+    expect(createDaily(g, { name: "Doodle daily", domainId: "d-cre", rank: "C" }).error).toMatch(/locked/);
+    expect(createDaily(g, { name: "Doodle daily", domainId: "d-fit", rank: "C" }).error).toBeUndefined(); // Fitness is a Warrior domain
+  });
 });
 
 describe("special quests", () => {
-  it("a Warrior (D) can take E, D and C (challenge); B, A, S are locked", () => {
-    const r = specialRanks(g0());
+  it("a Warrior (D) domain can take E, D and C (challenge); B, A, S are locked", () => {
+    const r = specialRanks(g0(), "d-fit");
     expect(r.filter((x) => x.open).map((x) => x.rank)).toEqual(["E", "D", "C"]);
     expect(r.find((x) => x.challenge)?.rank).toBe("C");
     expect(createSpecial(g0(), { name: "Too big", domainId: "d-fit", rank: "B", days: 7 }).error).toMatch(/locked/);
+  });
+  it("each domain has its own rank: a Knight (C) domain opens B, and no domain means nothing is open", () => {
+    expect(specialRanks(g0(), "d-car").filter((x) => x.open).map((x) => x.rank)).toEqual(["E", "D", "C", "B"]); // Career is level 18
+    expect(createSpecial(g0(), { name: "Big launch", domainId: "d-car", rank: "B", days: 14 }).error).toBeUndefined();
+    expect(specialRanks(g0(), "").some((x) => x.open)).toBe(false);
+  });
+  it("only 1, 3, 7, 14 and 30 day contracts exist", () => {
+    for (const days of [60, 90, 2]) expect(createSpecial(g0(), { name: "Too long", domainId: "d-fit", rank: "D", days }).error).toBeTruthy();
+    expect(createSpecial(g0(), { name: "A month", domainId: "d-fit", rank: "D", days: 30 }).error).toBeUndefined();
   });
   it("is saved inactive; the timer starts only on accept", () => {
     const c = createSpecial(g0(), { name: "Read a book", domainId: "d-stu", rank: "D", days: 7 });
@@ -41,8 +57,10 @@ describe("special quests", () => {
     const g = g0();
     const r = completeSpecial(g, "s2", NOW, () => 0); // rank D, lowest roll
     expect(r.state.specialQuests.find((q) => q.id === "s2")!.status).toBe("completed");
-    expect(r.events[0]).toMatchObject({ type: "chest", rank: "D", drachmae: 20, xp: 100, lo: 20, hi: 50 });
-    expect(r.state.drachmae).toBe(g.drachmae + 20);
+    // s2 is a 30-day rank D quest: x1.3 on 250 XP and on the 30-70 chest
+    expect(r.events[0]).toMatchObject({ type: "chest", rank: "D", drachmae: 39, xp: 325, lo: 39, hi: 91 });
+    expect(r.state.drachmae).toBe(g.drachmae + 39);
+    expect(r.state.domains.find((d) => d.id === "d-fit")!.xp).toBe(70 + 325 - 240); // level 15 -> 16 (240 XP), 155 left
     expect(overallProgress(r.state.domains).xp).toBeGreaterThan(overallProgress(g.domains).xp - 1);
     expect(completeSpecial(r.state, "s2", NOW).events).toEqual([]); // only once
   });
@@ -66,7 +84,7 @@ describe("special quests", () => {
   });
   it("a big penalty at low XP can drop the level", () => {
     const g = buildScenario("red", NOW);
-    const s = { ...g, specialQuests: [{ id: "x", name: "Risky", domainId: "d-fit", rank: "C" as const, status: "active" as const, durationDays: 1, deadlineAt: NOW + 1000 }] };
+    const s = { ...g, specialQuests: [{ id: "x", name: "Risky", domainId: "d-fit", rank: "C" as const, status: "active" as const, durationDays: 1, deadlineAt: NOW + 1000 }] }; // -500 XP
     const r = abandonSpecial(s, "x");
     expect(r.events.some((e) => e.type === "levelDown")).toBe(true);
   });

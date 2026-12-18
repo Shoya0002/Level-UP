@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import { riskState } from "@/lib/game/day";
 import { pendingDailies } from "@/lib/game/quests";
 import { AMBER_WINDOW_MS } from "@/lib/game/rules";
+import { USE_API } from "@/lib/data";
+import { pushOn } from "@/lib/push";
 import { useGame } from "@/store/game";
 
 /** Browser notifications (only while the app is open in a tab: there is no background service in v0.1). Each fires once per day. */
@@ -25,21 +27,39 @@ function notify(sent: Set<string>, now: number) {
   }
 }
 
-/** When the clock passes the day-end time while the app is open, the day ends (penalties, report, fresh quest list). */
+/**
+ * When the clock passes the day-end time (or a special quest's deadline) while the app is open, the day ends.
+ * Mock: the rules run here. API: the server does it, so this asks it for the state again (also when the tab comes
+ * back into view, since a phone may have slept through a day end).
+ */
 export function DayWatcher() {
   const runEndDay = useGame((s) => s.runEndDay);
   const expireQuests = useGame((s) => s.expireQuests);
+  const refresh = useGame((s) => s.refresh);
   useEffect(() => {
     const sent = new Set<string>();
+    let lastAsk = 0;
     const id = window.setInterval(() => {
-      const { game } = useGame.getState();
-      if (game.onboarded && Date.now() >= game.dayEndsAt && !game.pendingReport) runEndDay();
-      if (game.onboarded) {
-        expireQuests();
-        notify(sent, Date.now());
+      const { game, skew, loaded } = useGame.getState();
+      if (!game.onboarded || !loaded) return;
+      if (USE_API) {
+        const t = Date.now() + skew;
+        const deadlines = game.specialQuests.filter((q) => q.status === "active" && q.deadlineAt > 0).map((q) => q.deadlineAt);
+        const due = Math.min(game.dayEndsAt, ...deadlines);
+        // A small margin for clock differences; if the server does not think it is due yet, ask again in 5 s.
+        if (t > due + 500 && Date.now() - lastAsk > 5000) { lastAsk = Date.now(); void refresh(); }
+      } else {
+        if (Date.now() >= game.dayEndsAt && game.pendingReports.length === 0) void runEndDay();
+        void expireQuests();
       }
+      // With push on, the server sends these (they also arrive when the app is closed), so the tab stays quiet.
+      if (!(USE_API && pushOn())) notify(sent, Date.now());
     }, 1000);
-    return () => window.clearInterval(id);
-  }, [runEndDay, expireQuests]);
+    const onVisible = () => {
+      if (USE_API && document.visibilityState === "visible" && useGame.getState().game.onboarded) void refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { window.clearInterval(id); document.removeEventListener("visibilitychange", onVisible); };
+  }, [runEndDay, expireQuests, refresh]);
   return null;
 }

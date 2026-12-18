@@ -26,7 +26,8 @@ def test_state_new_user_is_not_onboarded(client):
     uid = uuid.uuid4()
     r = client.get("/state", headers=bearer(make_token(uid)))
     assert r.status_code == 200
-    assert r.json() == {"userId": str(uid), "onboarded": False}
+    assert r.json()["state"]["onboarded"] is False
+    assert r.json()["events"] == []
 
 
 def test_state_onboarded_player(client, db):
@@ -34,7 +35,8 @@ def test_state_onboarded_player(client, db):
     db.add(Player(id=uid, onboarded=True, nickname="Shadow"))
     db.commit()
     r = client.get("/state", headers=bearer(make_token(uid)))
-    assert r.json()["onboarded"] is True
+    assert r.json()["state"]["onboarded"] is True
+    assert r.json()["state"]["player"]["nickname"] == "Shadow"
 
 
 def test_expired_token(client):

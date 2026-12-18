@@ -127,3 +127,14 @@
   .pc .lu-card { height: 164px; padding: 16px; gap: 12px; font-size: 14px; letter-spacing: .16em; }
   .pc .lu-card__art { width: 72px; height: 72px; }
 }
+
+/* Sign in / create account / new password */
+.au { align-items: center; max-width: none; justify-content: center; gap: 28px; }
+.au__wm { margin: 0; text-align: center; }
+.au__card { width: min(440px, 100%); }
+.au__tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.au__tab { flex: 1; min-height: 44px; background: var(--bg-navy); border: 1px solid var(--border-control); color: var(--text-secondary); font: 500 13px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.au__tab.on { border-color: var(--accent); color: var(--text-primary); }
+.au__form { display: flex; flex-direction: column; gap: 18px; }
+.au__links { display: flex; justify-content: center; margin-top: 16px; }
+.au__info { margin: 0; line-height: 1.5; }

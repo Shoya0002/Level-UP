@@ -13,7 +13,6 @@ All numbers live in one place in code: `backend/app/game/rules.py` (server, the 
 | API | Python **FastAPI** on **Render** |
 | Database | **PostgreSQL** on **Supabase**, accessed with SQLAlchemy 2.x + Alembic migrations |
 | Sign-in | **Supabase Auth**, email + password (with email confirmation and password reset) |
-| Files | Supabase Storage (avatars) |
 | Scheduler | Supabase `pg_cron` calls the API every 5 minutes |
 
 **The server decides, the client shows.** Every game rule runs in Python. The browser never changes XP, levels, Drachmae or history itself.
@@ -23,7 +22,9 @@ All numbers live in one place in code: `backend/app/game/rules.py` (server, the 
 2. The server verifies the token (Supabase JWKS) and locks the player's row, so two devices can't act at the same time.
 3. The server runs **catch-up**: it ends any day-ends that have passed and expires overdue special quests (§7).
 4. The server applies the action, then checks titles.
-5. The server returns `{ state, events }`: the full game state, and the events the browser plays as overlays (quest complete, chest, level up/down, rank up/down, title acquired…).
+5. The server saves what changed, then returns `{ state, events }`: the full game state (read back from the database, so it is exactly what a reload would show), and the events the browser plays as overlays (quest complete, chest, level up/down, rank up/down, title acquired…). `events` also includes one level / rank overlay for any days that ended while the player was away; the Daily Reports themselves are in `state.pendingReports`.
+
+An action that is refused saves nothing, not even the catch-up (it is simply redone on the next request). Refusals are `422` (a rule: the message is in `detail`), `404` (unknown id, or one that belongs to someone else) and `409` (it no longer applies: already completed, not enough Drachmae, none left).
 
 ---
 
@@ -203,7 +204,7 @@ Weekly income: **~330 Dr as a Peasant → ~800 as a Knight → ~1,750 as Shadow 
 ## 6. Domains
 
 - **Defaults:** Career, Health, Studies (deletable). Weight 1–10.
-- **Adding a domain** is instant. **It starts at level 1 and counts immediately**, so it can lower the overall level and rank. A drop is logged as a demotion.
+- **Adding a domain** is instant. **It starts at level 1 and counts immediately**, so it can lower the overall level and rank. A drop is logged as a demotion and returns the level / rank overlays.
 - **Weight changes and deletions are scheduled for the next day end.** They apply after that day's penalties, so they can't be used to dodge a demotion. The UI shows them as "scheduled" and they can be cancelled until then.
 - **Deleting a domain wipes it completely:** its quests, XP history, special-quest history and any titles tied to it. A confirmation lists what will be wiped.
 
@@ -212,6 +213,7 @@ Weekly income: **~330 Dr as a Peasant → ~800 as a Knight → ~1,750 as Shadow 
 ## 7. Day end
 
 - **Timezone:** taken from the browser automatically (`Intl.DateTimeFormat().resolvedOptions().timeZone`) and sent with every request. There's no setting. If it changes (travel), the new zone applies from the next day.
+- **Level-down warning is exact:** the Home bar turns red only when failing every pending daily would really lower the overall level (the penalties are played on a copy); otherwise it is amber. Weight changes and deletions count only once they have landed at the day end.
 - **Day-end time:** set by the player, default 12:00 AM. A change takes effect **from the next day**, and the setting is **locked during the last hour** of the day.
 - **What a day end does**, in order:
   1. Each unfinished daily quest loses its XP (§3).
@@ -230,10 +232,12 @@ Weekly income: **~330 Dr as a Peasant → ~800 as a Knight → ~1,750 as Shadow 
 ## 8. Titles
 
 - You earn titles by playing and **equip one**, which shows under your nickname on Home and Profile. All earned titles are listed on Profile.
-- Earning a title plays a full **"TITLE ACQUIRED"** event overlay.
-- The server checks titles after every action and every day end. Titles tied to a domain are wiped if that domain is deleted.
+- Earning a title plays a full **"TITLE ACQUIRED"** event overlay (gold medal, the title in large sheened type, the way it was earned, "Equip it from your Profile"). It is the 9th overlay, made in `design-tools/gen_p3b_events3.py` (`ev_title`) and exported with `export_overlays.py`.
+- The server checks titles after **every action and every day end** (`app/game/titles.py`, called from `Runner.run`, so the 5-minute tick and catch-up count too). Each title is earned **once** and kept. Several earned at once (for example after a long absence) play one overlay after another. Titles tied to a domain are wiped if that domain is deleted, and an equipped title that disappears is unequipped.
+- The state carries `titles` (`key`, `name`, `line`, `earnedAt`, optional `domainId`) and `equippedTitle`. `PUT /title {key}` equips one (409 if it is not earned; `null` shows none). Titles exist only on the server: the browser mock has sample titles but never awards any.
+- Exact rules: a "perfect" day is one with dailies, all done; a "failed" day has dailies and none done. A rank title is awarded for every rank up to the current overall rank, so a jump gives all of them. *Risen* needs an earlier demotion from rank X followed by a later promotion back to X. *Phoenix* needs 7 perfect days in a row starting right after a failed day.
 
-**Draft list (names can still change):**
+**List (names are a draft until you approve them):**
 
 | Group | Title | Condition |
 |---|---|---|
@@ -263,13 +267,15 @@ Streak rule: a day with no daily quests neither counts toward a streak nor break
 
 ## 9. Push notifications (Android, Chrome)
 
-- Web Push through a service worker. It works in Chrome on Android without installing the app, and an "Install app" prompt is offered.
-- Turned on from Profile (quest reminders and warnings toggles, plus browser permission).
+- Web Push through a service worker (`public/sw.js`, which caches nothing). It works in Chrome on Android without installing the app, and an "Install app" button appears on Profile when Chrome offers it (there is a web manifest and icons).
+- Turned on **per device** from Profile ("Turn on" asks for browser permission and subscribes). The quest reminders and warnings switches choose what is sent. A device that signs in as someone else takes its subscription with it.
 - **What's sent**, each **at most once per day**:
   - **Quest reminder:** 2 hours before day end, if dailies are still pending ("3 daily quests still pending. The day ends soon.").
   - **Amber warning:** XP is at stake in the last 2 hours.
   - **Red warning:** failing the pending dailies would cost a level ("Failing today would drop you to level 23.").
-- Sent by the 5-minute cron tick. When push is allowed, it replaces the old in-tab notifications.
+- Sent by the 5-minute cron tick (`app/tick.py`). Once a kind is sent for a day, `push_log` remembers it. If nothing got through (the device is offline), the log entry is removed so the next tick tries again; a dead subscription (404/410 from the push service) is deleted. When push is on for this device, the old in-tab notifications are switched off.
+- **Tick:** `POST /internal/tick` with the header `X-Tick-Secret` (`TICK_SECRET`; 503 if not configured, 401 if wrong). It runs the normal catch-up for every player whose day end or special-quest deadline has passed (which also awards titles), then sends the due pushes. One failing player never stops the rest.
+- Setup (VAPID keys, the Supabase `pg_cron` job) is in `backend/README.md`.
 
 ---
 
@@ -278,9 +284,9 @@ Streak rule: a day with no daily quests neither counts toward a streak nor break
 - **Sign-in:** Supabase email + password, with email confirmation and password reset.
 - **First visit:** boot → sign up / sign in → onboarding (Welcome → Basic Details → Domain Setup → Player Creation). **Returning:** boot → Home.
 - **Security:** the API verifies the Supabase token on every request. Database tables have row-level security on with no policies, so only the API can read and write. Secret keys live only on the server.
-- **Avatar uploads:** at most 5 MB, re-encoded on the server, stored privately (`avatars/{user_id}`) and shown through signed links.
+- **Avatar uploads:** at most 5 MB (`413` above that, `422` if it is not an image). The server re-encodes the photo to a 256 × 256 WebP (a few KB) and stores it **in the database** with the player, so deleting the account deletes it too. The browser sends it as a data URL in JSON and gets it back as `player.avatarUrl`. (This replaces the earlier plan of a Supabase Storage bucket: one place less to keep private and to clean up.)
 - **Backup data:** downloads a JSON copy of everything (`GET /export`). There's no restore in v1, because the server already keeps everything. "Export data" stays "Coming soon".
-- **Delete account:** after a confirmation warning, wipes all game data, the avatar file and the sign-in account itself.
+- **Delete account:** after a confirmation warning (the browser sends `{"confirm": "DELETE"}`), the server wipes all game data (the avatar included), then deletes the sign-in account through Supabase's admin API with the service key. If that last step fails the answer is `502`: the data is already gone, and repeating the request finishes the job. If the server has no service key it refuses (`503`) before deleting anything.
 - **Privacy:** the Terms sheet gets a short note saying personal details are stored in the cloud and deleted along with the account.
 
 ---
@@ -305,19 +311,20 @@ Failures and missed days slow this down, since every failure costs as much as th
 
 ## 12. API summary
 
-All routes need a signed-in user, except `/health` and `/internal/tick` (which uses a secret header). Every action returns `{ state, events }`.
+All routes need a signed-in user, except `/health` and `/internal/tick` (which uses a secret header). Every action returns `{ state, events }` (creations also return `created`). All routes are built (Milestone 5 added titles, push and the tick).
 
 | Area | Routes |
 |---|---|
-| System | `GET /health` · `GET /state` · `POST /reports/ack` |
+| System | `GET /health` · `GET /state` · `POST /reports/ack` (body `{endedAt}` closes that report, so a double tap is harmless; no body closes the oldest) |
 | Onboarding | `POST /onboarding` |
 | Daily quests | `POST /dailies` · `POST /dailies/{id}/complete` |
 | Special quests | `POST /specials` · `PATCH /specials/{id}` · `POST /specials/{id}/accept` · `/abandon` · `/complete` |
 | Potions | `POST /potions` · `PATCH /potions/{id}` · `DELETE /potions/{id}` · `POST /potions/{id}/buy` · `POST /potions/{id}/use` |
-| Profile | `PATCH /profile` · `POST /avatar` · `POST /domains` · `PATCH /domains/{id}` · `DELETE /domains/{id}` · `PUT /settings` · `PUT /settings/day-end` · `PUT /title` |
-| Push | `POST /push/subscribe` · `DELETE /push/subscribe` |
-| Data | `GET /export` · `DELETE /account` |
-| Cron | `POST /internal/tick` |
+| Profile | `PATCH /profile` · `POST /avatar` · `PUT /settings` · `PUT /settings/day-end` · `PUT /title` |
+| Domains | `POST /domains` · `PATCH /domains/{id}` (schedules a weight change) · `DELETE /domains/{id}` (schedules the deletion) · `DELETE /domains/{id}/schedule` (cancels either) |
+| Push | `GET /push/key` (the public key the browser subscribes with) · `POST /push/subscribe` · `DELETE /push/subscribe` (body `{endpoint}`) |
+| Data | `GET /export` (a JSON download; records the backup time) · `DELETE /account` |
+| Cron | `POST /internal/tick` (header `X-Tick-Secret`) |
 
 ---
 

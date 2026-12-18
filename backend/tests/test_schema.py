@@ -11,12 +11,12 @@ from app.models import ALL_TABLES, DailyQuest, Domain, Player, XpEntry
 from tests.conftest import alembic_config
 
 
-def test_all_tables_exist():
+def test_all_tables_exist(migrated_db):
     names = set(inspect(engine).get_table_names())
     assert set(ALL_TABLES) <= names
 
 
-def test_rls_enabled_on_every_table():
+def test_rls_enabled_on_every_table(migrated_db):
     # Blocks Supabase's public Data API: only the backend's own DB role can read or write.
     with engine.connect() as conn:
         rows = conn.execute(
@@ -27,7 +27,7 @@ def test_rls_enabled_on_every_table():
     assert all(r[1] for r in rows), [r[0] for r in rows if not r[1]]
 
 
-def test_migration_down_and_up_again():
+def test_migration_down_and_up_again(migrated_db):
     cfg = alembic_config()
     command.downgrade(cfg, "base")
     assert not set(ALL_TABLES) & set(inspect(engine).get_table_names())

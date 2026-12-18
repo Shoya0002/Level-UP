@@ -22,6 +22,7 @@ export default function Player() {
   const [cropSrc, setCropSrc] = useState("");
   const [shape, setShape] = useState<CropShape>("circle");
   const [entering, setEntering] = useState(false);
+  const [error, setError] = useState("");
 
   // Free the object URL of a photo that is no longer being cropped.
   useEffect(() => () => { if (cropSrc) URL.revokeObjectURL(cropSrc); }, [cropSrc]);
@@ -37,18 +38,28 @@ export default function Player() {
   const enter = () => {
     if (!canEnter) return;
     playSound("bell");
+    setError("");
     setEntering(true);
   };
 
+  // At the end of the welcome moment the player is created (on the server, in the API build). If that fails, the
+  // moment ends and the error shows here so the player can try again.
   useEffect(() => {
     if (!entering) return;
+    let live = true;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timers = [
       window.setTimeout(() => playSound("chime"), 700),
-      window.setTimeout(() => { finish(); router.replace("/home"); }, reduce ? 2200 : MOMENT_MS),
+      window.setTimeout(async () => {
+        const err = await finish();
+        if (!live) return;
+        if (err) { setError(err); setEntering(false); return; }
+        router.replace("/home");
+      }, reduce ? 2200 : MOMENT_MS),
     ];
-    return () => timers.forEach(window.clearTimeout);
-  }, [entering, finish, router]);
+    return () => { live = false; timers.forEach(window.clearTimeout); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- starts once per press of "Enter the system"
+  }, [entering]);
 
   return (
     <main className="ob ob--top">
@@ -96,6 +107,7 @@ export default function Player() {
         <Link href="/onboarding/domains" className="lu-btn lu-btn--secondary" style={{ textDecoration: "none" }}>Back</Link>
         <button type="button" className="lu-btn" disabled={!canEnter} onClick={enter}>Enter the system</button>
       </div>
+      {error && <div className="lu-msg" role="alert" style={{ marginTop: 12 }}>{error.toUpperCase()}</div>}
 
       {cropSrc && (
         <CropDialog

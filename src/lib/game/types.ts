@@ -104,6 +104,18 @@ export interface Settings {
   lastBackupAt?: number;
 }
 
+/** An earned title (the server awards them; see backend-logic.md section 8). */
+export interface TitleEntry {
+  key: string;
+  name: string;
+  /** how it was earned */
+  line: string;
+  /** epoch ms */
+  earnedAt: number;
+  /** set for "Adept of ..." / "Master of ..." titles; they go with the domain */
+  domainId?: string;
+}
+
 export interface GameState {
   /** false until onboarding finishes */
   onboarded: boolean;
@@ -128,8 +140,20 @@ export interface GameState {
   dayEndsAt: number;
   /** Overall standing at the start of today (the Daily Report compares it with the end of the day). */
   dayStart: { level: number; xp: number; need: number };
-  /** A day ended and the player has not seen the report yet: Home shows it first. */
-  pendingReport: DailyReport | null;
+  /** Days that ended and whose report the player has not seen yet, oldest first. Several queue up after missed days. */
+  pendingReports: DailyReport[];
+  /** Weight changes and deletions that take effect at the next day end, after that day's penalties. */
+  pendingDomainChanges: PendingDomainChange[];
+  /** Earned titles, oldest first, and the one shown under the nickname (a key) or null. */
+  titles: TitleEntry[];
+  equippedTitle: string | null;
+}
+
+export interface PendingDomainChange {
+  domainId: string;
+  kind: "weight" | "delete";
+  /** the new weight, for kind "weight" */
+  weight?: number;
 }
 
 export interface DailyReport {

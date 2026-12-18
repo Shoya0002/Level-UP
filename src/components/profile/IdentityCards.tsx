@@ -13,6 +13,7 @@ import { overallProgress } from "@/lib/game/levels";
 import { rankForLevel, rankTitle } from "@/lib/game/ranks";
 import type { GameState } from "@/lib/game/types";
 import { GENDERS } from "@/lib/validation/details";
+import { EquippedTitle } from "./EquippedTitle";
 
 export interface Identity {
   nickname: string;
@@ -110,6 +111,7 @@ export function PlayerCard({ game, id, errors, onChange }: { game: GameState; id
           <div>
             <div className="cap">RANK</div>
             <div className="pf-rank__v">{rankTitle(rank).toUpperCase()} · LEVEL {o.level}</div>
+            <EquippedTitle game={game} />
             <div className="cap" style={{ letterSpacing: ".1em", marginTop: 6 }}>COMES FROM YOUR LEVEL. NOT EDITABLE.</div>
           </div>
         </div>
@@ -119,7 +121,7 @@ export function PlayerCard({ game, id, errors, onChange }: { game: GameState; id
   );
 }
 
-export function DetailsCard({ id, errors, canSave, saved, onChange, onSave }: { id: Identity; errors: IdentityErrors; canSave: boolean; saved: boolean; onChange: (p: Partial<Identity>) => void; onSave: () => void }) {
+export function DetailsCard({ id, errors, canSave, saved, error, onChange, onSave }: { id: Identity; errors: IdentityErrors; canSave: boolean; saved: boolean; error?: string; onChange: (p: Partial<Identity>) => void; onSave: () => void }) {
   return (
     <SystemWindow title="PERSONAL DETAILS">
       <form className="pf-grid" noValidate onSubmit={(e) => { e.preventDefault(); if (canSave) onSave(); }}>
@@ -159,6 +161,7 @@ export function DetailsCard({ id, errors, canSave, saved, onChange, onSave }: { 
         <div className="pf-save pf-full">
           <button type="submit" className="lu-btn lu-btn--sm" disabled={!canSave}>Save changes</button>
           {saved && <span role="status" className="pf-ok"><Check size={16} strokeWidth={2.25} aria-hidden />SAVED</span>}
+          {error && <span className="lu-msg" role="alert">{error.toUpperCase()}</span>}
         </div>
       </form>
     </SystemWindow>

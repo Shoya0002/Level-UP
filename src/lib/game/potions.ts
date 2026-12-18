@@ -1,5 +1,5 @@
 import type { ActionResult } from "./quests";
-import { POTION_CATEGORIES, POTION_PRICE_MAX, POTION_PRICE_MIN, RANK_ORDER, type RankId } from "./rules";
+import { POTION_CATEGORIES, POTION_PRICE_BAND, RANK_ORDER, type RankId } from "./rules";
 import type { GameState, Potion } from "./types";
 
 export const MIN_POTION_NAME = 2;
@@ -15,19 +15,22 @@ const nextId = (ids: string[]): string => {
   return `p${n}`;
 };
 
-/** Whole-number price inside the allowed range. */
-export const validPrice = (n: number): boolean => Number.isInteger(n) && n >= POTION_PRICE_MIN && n <= POTION_PRICE_MAX;
+/** Whole-number price inside the rank's band (E 20-60 ... S 2,000-5,000). */
+export const validPrice = (n: number, rank: RankId): boolean => {
+  const [lo, hi] = POTION_PRICE_BAND[rank];
+  return Number.isInteger(n) && n >= lo && n <= hi;
+};
 
 function check(input: PotionInput): string | null {
   if (input.name.trim().length < MIN_POTION_NAME) return "Name is too short";
   if (!RANK_ORDER.includes(input.rank)) return "Choose a rank";
-  if (!validPrice(input.price)) return "Invalid cost";
+  if (!validPrice(input.price, input.rank)) return "Cost is outside the band for this rank";
   if (!POTION_CATEGORIES.includes(input.category)) return "Choose a category";
   if (input.rule.trim().length < 2) return "Add a usage rule";
   return null;
 }
 
-/** Creating a potion is free. Every rank is open (rank gating is a backend rule, later). */
+/** Creating a potion is free. Every rank is open (no rank gating). */
 export function createPotion(g: GameState, input: PotionInput): PotionResult {
   const error = check(input);
   if (error) return { state: g, error };

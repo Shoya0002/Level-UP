@@ -15,6 +15,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    LargeBinary,
     Numeric,
     SmallInteger,
     String,
@@ -68,8 +69,8 @@ class Player(Base):
     weight_kg: Mapped[float | None] = mapped_column(Numeric(5, 1))
     height_cm: Mapped[float | None] = mapped_column(Numeric(5, 1))
     avatar_id: Mapped[str] = mapped_column(Text, default="", server_default="")
-    # Storage path of an uploaded avatar (avatars/{user_id}/...), when avatar_id is "up"
-    avatar_path: Mapped[str | None] = mapped_column(Text)
+    # The uploaded avatar (re-encoded 256x256 WebP, a few KB), when avatar_id is "up"
+    avatar_image: Mapped[bytes | None] = mapped_column(LargeBinary)
     equipped_title: Mapped[str | None] = mapped_column(Text)
 
     drachmae: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
@@ -188,14 +189,14 @@ class InventoryItem(Base):
 
 
 class DayRecord(Base):
-    """One ended day (Stats grid + day sheet). `date` is the player's local day."""
+    """One ended day (Stats grid + day sheet). `date` is the player's local day. Switching the day-end time (say
+    04:00 to 21:00) can end two days on the same local date, so the date is not unique."""
 
     __tablename__ = "day_records"
-    __table_args__ = (UniqueConstraint("player_id", "date", name="one_record_per_day"),)
 
-    id: Mapped[uuid.UUID] = _uuid_pk()
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     player_id: Mapped[uuid.UUID] = _player_fk()
-    date: Mapped[date] = mapped_column(Date)
+    date: Mapped[date] = mapped_column(Date, index=True)
 
     quests: Mapped[list["DayRecordQuest"]] = relationship(cascade="all, delete-orphan", passive_deletes=True)
 
@@ -204,10 +205,8 @@ class DayRecordQuest(Base):
     __tablename__ = "day_record_quests"
     __table_args__ = (CheckConstraint(f"rank IN {DAILY_RANKS}", name="day_quest_rank"),)
 
-    id: Mapped[uuid.UUID] = _uuid_pk()
-    day_record_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("day_records.id", ondelete="CASCADE"), index=True
-    )
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    day_record_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("day_records.id", ondelete="CASCADE"), index=True)
     domain_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("domains.id", ondelete="CASCADE"))
     name: Mapped[str] = mapped_column(Text)
     rank: Mapped[str] = mapped_column(String(1))

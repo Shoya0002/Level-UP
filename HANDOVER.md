@@ -9,13 +9,16 @@ What this build is: the full frontend, running on in-memory sample data. A reloa
 - Dev-only helpers (all absent in a production build, checked by `e2e/prod.spec.ts`): the preview strip at the bottom, `?noboot=1`, `/?scenario=<id>`, and `window.__lu` (the store, for tests).
 
 ## What is a placeholder
-- **Game numbers**, all in `src/lib/game/rules.ts`: XP curve (`150 + 25 x level`), ranks and level bands, daily XP and Drachmae, special-quest XP, chest ranges, durations, risk windows, potion price limits.
-- **How quest XP moves a domain** (`gainXp` in `quests.ts`): scaled so the Home bar moves by exactly the quest's XP.
+- **Game numbers are now the agreed ones** (2026-12-17, see `backend-logic.md`), all in `src/lib/game/rules.ts` and mirrored in `backend/app/game/rules.py`: XP curve, rank bands, daily and special XP, duration bonus, chest ranges, potion price bands. Change both files together; `npm test` and `uv run pytest` fail if they differ (see Parity below). Still placeholder: risk windows (`AMBER_WINDOW_MS`, `DAY_END_LOCK_MS`).
+- **Quest XP goes straight into the quest's domain** (`gainXp`). The Home bar moves by that domain's weighted share.
 - **SYSTEM SUGGESTS** hints on Stats (`suggest.ts`) and the "total XP" figure on Stats.
 - **Mock data**: `src/mocks/scenarios/index.ts` (default player, about 90 days of history, 10 potions, and the preview states).
 - **Terms and conditions**: a placeholder sheet. **Avatars**: seven placeholder glyphs (the real ones were not supplied).
 - **Notifications**: real browser notifications, but only while the app is open in a tab (no service worker).
 - **Export data**: disabled "Coming soon". **Back up data** downloads a JSON of the session.
+
+## Parity between the browser rules and the server rules
+The rules exist twice: TypeScript in `src/lib/game/` (used by the mock repository) and Python in `backend/app/game/` (the source of truth). `src/lib/game/parity.test.ts` runs about 650 cases through the TypeScript rules and stores them in `backend/tests/vectors/parity.json`; `backend/tests/test_parity.py` must reproduce every result. After an intended rules change run `npm run parity:write`, then `uv run pytest` in `backend/`. The vectors record the timezone they were made in (Node on Windows ignores `TZ`); on a machine in another zone the TypeScript check is skipped with a warning.
 
 ## What the backend must implement
 The app talks to one interface, `src/lib/data/repository.ts` (`GameRepository`). Today only `load(scenario)` exists, served by `mockRepository.ts`.
@@ -40,3 +43,18 @@ Things the server has to own:
 - Sound and the Level up / Level down overlays were checked by tests, not by ear or eye on every device.
 - Lighthouse can only audit the boot page (state is not kept between loads): 90 performance, 100 accessibility, 100 best practices on the default mobile profile.
 - Tablet (768 to 1023) is a simple in-between layout without its own boards: icon-only top bar, desktop windows stacked.
+
+## Backend status (2026-12-18)
+Milestones 1 to 5 of the backend plan are built: `backend/` has the database, the game rules in Python (parity-tested against the TypeScript rules), the full API, titles and push, and the frontend can talk to it.
+
+**Two data modes** (`src/lib/data/index.ts`):
+- **API:** when `NEXT_PUBLIC_API_URL` is set (and `NEXT_PUBLIC_DATA` is not `mock`). Sign-in through Supabase (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`); every action goes to the server, which decides. See `.env.local.example`.
+- **Mock:** otherwise. The rules run in the browser on sample data, as in v0.1. The scenario switcher, `?noboot=1` and the Playwright suite (`npm run e2e`) use this.
+
+**How the frontend is wired:** `src/store/game.ts` actions are async and run one at a time through a queue; each calls `repository.act(action, state)` (`src/lib/data/mockRepository.ts` or `api.ts`) and puts the returned `{state, events}` on screen. Forms get the error text back (`Promise<string | null>`); other actions show a banner (`StatusBanner`). Offline: banner plus a retry every 5 s. Sign-in screens: `/login` (sign in, create account, forgot password) and `/reset` (outside the boot sequence on purpose: the email link carries the session). `DayWatcher` asks the server for the state when the day end or a quest deadline passes, and when the tab becomes visible.
+
+**Tests:** `npm test` (includes `src/lib/data/api.test.ts`), `npm run e2e` (mock), and `npm run e2e:api`: the browser against the real FastAPI and Postgres (database `levelup_e2e`; Docker must be running; only Supabase sign-in is faked at the network edge). Still to do: deploy (Milestone 6). See `backend/README.md` and `backend-logic.md` section 12.
+
+**Titles and push (Milestone 5):** the server awards titles after every action and day end (`backend/app/game/titles.py`; list and rules in `backend-logic.md` section 8). The TITLE ACQUIRED overlay is `ev_title` in `design-tools/gen_p3b_events3.py`, exported with `python export_overlays.py`. Profile has a Titles window (equip one, shown under the nickname on Home and Profile), a Push notifications switch and an Install app button (API mode only). The service worker is `public/sw.js`, the manifest `src/app/manifest.ts`, the push client `src/lib/push.ts`. The mock never awards titles (it has three sample ones). Push setup (VAPID keys, tick secret, Supabase `pg_cron`) is in `backend/README.md`.
+
+**Deploy (Milestone 6, prepared):** `render.yaml` (API blueprint) and `DEPLOY.md` (step-by-step for Supabase, Render, Vercel, the scheduler and a smoke test). Nothing has been deployed yet: it needs your accounts.

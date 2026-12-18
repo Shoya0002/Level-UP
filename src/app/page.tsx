@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useCallback, useEffect } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { BootScreen } from "@/components/shell/BootScreen";
+import { enterGame } from "@/lib/enter";
 import { SCENARIOS } from "@/mocks/scenarios";
 import { useGame } from "@/store/game";
 
@@ -23,13 +24,22 @@ function Gate() {
     if (scenarioId) void setScenario(scenarioId);
   }, [scenarioId, setScenario]);
 
+  // The player's data loads while the boot sequence plays (the API build); the boot waits for it if it is slow.
+  const bootstrap = useGame((s) => s.bootstrap);
+  useEffect(() => { void bootstrap(); }, [bootstrap]);
+
+  const [syncing, setSyncing] = useState(false);
   const done = useCallback(() => {
     setBooted();
-    const { onboarded } = useGame.getState().game;
-    router.replace(onboarded ? (next ?? "/home") : "/welcome");
+    void enterGame(router, next, () => setSyncing(true));
   }, [next, router, setBooted]);
 
-  return <BootScreen onDone={done} />;
+  return (
+    <>
+      <BootScreen onDone={done} />
+      {syncing && <div className="boot-sync" role="status">SYNCING… THE SERVER IS WAKING UP.</div>}
+    </>
+  );
 }
 
 export default function Root() {

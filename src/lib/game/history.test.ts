@@ -31,7 +31,7 @@ describe("history is written by actions", () => {
     const g = g0();
     const r = completeDaily(g, "q1", NOW);
     const e = r.state.xpLog[r.state.xpLog.length - 1];
-    expect(e).toMatchObject({ domainId: "d-fit", source: "daily", name: "Morning workout", amount: 40, at: NOW });
+    expect(e).toMatchObject({ domainId: "d-fit", source: "daily", name: "Morning workout", amount: 50, at: NOW });
   });
   it("ending the day adds a day record and logs penalties for failed quests", () => {
     const g = g0();
@@ -41,19 +41,19 @@ describe("history is written by actions", () => {
     expect(rec.date).toBe(dateKey(g.dayEndsAt - 1));
     expect(rec.quests.map((q) => q.done)).toEqual([false, false, false, true]);
     const pen = r.xpLog.filter((e) => e.source === "penalty" && e.at === g.dayEndsAt);
-    expect(pen.map((e) => e.amount)).toEqual([-40, -25, -25]);
+    expect(pen.map((e) => e.amount)).toEqual([-50, -30, -30]);
     expect(dayStatus(rec)).toBe("part");
-    expect(summariseDay(rec)).toEqual({ completed: 1, failed: 3, net: 10 - 90, penalty: 90 });
+    expect(summariseDay(rec)).toEqual({ completed: 1, failed: 3, net: 15 - 110, penalty: 110 });
   });
   it("an empty day writes no record", () => {
     const g = buildScenario("emptyQuests", NOW);
     expect(endDay(g).state.days).toHaveLength(g.days.length);
   });
   it("a rank change is written to the rank history", () => {
-    // push the player over the D to E line with a failed day on a level-10 player
+    // push the player over the D to E line (level 6 to 5) with a failed day on a level-6 player
     let g = g0();
-    g = { ...g, domains: g.domains.map((d) => ({ ...d, level: 10, xp: 0 })) };
-    g = { ...g, dayStart: { level: 10, xp: 0, need: 400 } };
+    g = { ...g, domains: g.domains.map((d) => ({ ...d, level: 6, xp: 0 })) };
+    g = { ...g, dayStart: { level: 6, xp: 0, need: 102 } };
     const r = endDay(g).state;
     expect(r.rankHistory.at(-1)).toMatchObject({ kind: "down", from: "D", to: "E", at: g.dayEndsAt });
   });
@@ -63,10 +63,10 @@ describe("history is written by actions", () => {
     const done = completeSpecial(g, "s3", NOW + 1000, () => 0.5).state;
     const q = done.specialQuests.find((x) => x.id === "s3");
     expect(q).toMatchObject({ status: "completed", endedAt: NOW + 1000 });
-    expect(done.xpLog.at(-1)).toMatchObject({ source: "special", amount: 50, domainId: "d-fin" });
+    expect(done.xpLog.at(-1)).toMatchObject({ source: "special", amount: 130, domainId: "d-fin" }); // a 30-day rank E quest: 100 x 1.3
     const gone = abandonSpecial(g, "s3", NOW + 2000).state;
     expect(gone.specialQuests.find((x) => x.id === "s3")).toMatchObject({ status: "abandoned", endedAt: NOW + 2000 });
-    expect(gone.xpLog.at(-1)).toMatchObject({ source: "penalty", amount: -50 });
+    expect(gone.xpLog.at(-1)).toMatchObject({ source: "penalty", amount: -130 });
   });
 });
 
@@ -133,7 +133,7 @@ describe("day-end time", () => {
 describe("backup", () => {
   it("contains the whole session and nothing from the dev tools", () => {
     const b = buildBackup(g0(), NOW);
-    expect(Object.keys(b).sort()).toEqual(["app", "dailyQuests", "domains", "drachmae", "exportedAt", "history", "inventory", "player", "potions", "retired", "settings", "specialQuests", "version"]);
+    expect(Object.keys(b).sort()).toEqual(["app", "dailyQuests", "domains", "drachmae", "exportedAt", "history", "inventory", "pendingDomainChanges", "player", "potions", "retired", "settings", "specialQuests", "version"]);
     expect(Object.keys(b.history)).toEqual(["days", "xpLog", "rankHistory"]);
     expect(b.exportedAt).toBe(new Date(NOW).toISOString());
     expect(() => JSON.stringify(b)).not.toThrow();

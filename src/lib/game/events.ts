@@ -21,4 +21,5 @@ export type GameEvent =
   | { type: "levelUp"; from: number; to: number; nextAt: number }
   | { type: "levelDown"; from: number; to: number; lost: number }
   | { type: "rankUp"; from: RankId; to: RankId }
-  | { type: "rankDown"; from: RankId; to: RankId };
+  | { type: "rankDown"; from: RankId; to: RankId }
+  | { type: "titleAcquired"; key: string; name: string; line: string };

@@ -1,5 +1,6 @@
 import { summariseDomain } from "./history";
 import { overallProgress } from "./levels";
+import { rankForLevel } from "./ranks";
 import { xpToNextLevel } from "./rules";
 import type { GameState } from "./types";
 
@@ -17,7 +18,7 @@ export function suggestionsFor(g: GameState, domainId: string, now: number): str
   const toNext = xpToNextLevel(d.level) - d.xp;
   if (d.level < 100 && d.xp > 0 && toNext <= xpToNextLevel(d.level) / 4) out.push(`${d.name} is close to level ${d.level + 1}. Only ${toNext} XP to go.`);
   if (s.lost > 0 && s.lost * 4 >= s.gained) out.push(`You lost ${s.lost} XP here in the last 30 days. A lighter rank E quest may be easier to keep.`);
-  if (!specials) out.push(`A special quest in ${d.name} would pay well. Rank ${d.level < 10 ? "E" : d.level < 25 ? "D" : "C"} fits your level.`);
+  if (!specials) out.push(`A special quest in ${d.name} would pay well. Rank ${rankForLevel(d.level)} fits this domain's level.`);
   if (out.length === 0) out.push(`${d.name} is steady. Keep your daily quests going.`);
   return out.slice(0, 3);
 }

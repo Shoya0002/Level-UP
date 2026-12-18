@@ -11,11 +11,13 @@ dependencies = [
     "alembic>=1.13",
     "pydantic-settings>=2.4",
     "pyjwt[crypto]>=2.9",
+    "pillow>=10.4",
+    "httpx2>=2.18.1",
+    "pywebpush>=2.5.0",
 ]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.18.1",
     "pytest>=8.3",
     "ruff>=0.6",
 ]
@@ -35,3 +37,7 @@ known-third-party = ["alembic"]
 [tool.ruff.lint.flake8-bugbear]
 # FastAPI's dependency markers are meant to be used as parameter defaults.
 extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header", "fastapi.Body"]
+
+[tool.ruff.lint.per-file-ignores]
+# This file reuses the fixtures defined in test_api.py by importing them (pytest finds them by name).
+"tests/test_titles_push.py" = ["F401", "F811"]

@@ -9,6 +9,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { SystemWindow } from "@/components/ui/SystemWindow";
 import { XpBar } from "@/components/ui/XpBar";
+import { EquippedTitle } from "@/components/profile/EquippedTitle";
 
 export function PlayerStatus({ game, risk }: { game: GameState; risk: Risk }) {
   const o = overallProgress(game.domains);
@@ -23,6 +24,7 @@ export function PlayerStatus({ game, risk }: { game: GameState; risk: Risk }) {
         <span className="hm-av-d"><Avatar player={game.player} size={88} /></span>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h1 className="hm-name">{game.player.nickname}</h1>
+          <EquippedTitle game={game} />
           <div className="hm-title-row" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
             <RankBadge rank={rank} size={20} />
             <span className="hm-title">{title}</span>

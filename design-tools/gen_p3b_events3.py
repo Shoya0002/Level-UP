@@ -39,6 +39,7 @@ X3 = r"""
 @keyframes sway{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
 @keyframes breatheR{0%,100%{filter:drop-shadow(0 0 22px rgba(255,90,90,.4))}50%{filter:drop-shadow(0 0 44px rgba(255,90,90,.8))}}
 @keyframes breatheP{0%,100%{filter:drop-shadow(0 0 22px rgba(183,148,246,.45))}50%{filter:drop-shadow(0 0 46px rgba(183,148,246,.85))}}
+@keyframes breatheA{0%,100%{filter:drop-shadow(0 0 22px rgba(251,191,36,.45))}50%{filter:drop-shadow(0 0 46px rgba(251,191,36,.85))}}
 @keyframes breatheG{0%,100%{filter:drop-shadow(0 0 20px rgba(52,211,153,.4))}50%{filter:drop-shadow(0 0 42px rgba(52,211,153,.8))}}
 .xpb{display:flex;gap:3px}.xpb i{flex:1;height:14px;background:#16314f;border:1px solid #2A4263}.xpb i.on{background:#00D9FF;border-color:#00D9FF;box-shadow:0 0 8px rgba(0,217,255,.55)}
 .gl-r{--gr:linear-gradient(180deg,#ffffff 0%,#ffd6d6 42%,#ff5a5a 100%)}
@@ -298,6 +299,26 @@ def ev_use(ph):
     scene = scene.replace("{ t: -99, s: 'rise' },", "")
     return stage_html(flask + top + grant + cont, extra="display:block"), scene, css, "SOUND: glass clink · liquid drain · rising swirl as the vapour turns to energy · single clean confirm tone and stamp on PERMISSION GRANTED", "rgba(2,8,23,.78)"
 
+# ================================================================= 9 - TITLE ACQUIRED
+def hexs(k):
+    return " ".join("%.2f,%.2f" % (12 + (x - 12) * k, 12 + (y - 12) * k) for x, y in PTS)
+
+def ev_title(ph):
+    """A new title was earned: a gold medallion stamps in, the title name slams in as large sheened type."""
+    S = sz(ph, 150, 112)
+    medal = ('<svg width="%d" height="%d" viewBox="0 0 24 24" role="img" aria-label="Title medal" style="overflow:visible;animation:stampIn .7s cubic-bezier(.2,.9,.2,1) 1.8s both,breatheA 3.4s ease-in-out 2.8s infinite">' % (S, S) +
+             '<polygon points="%s" fill="#0B2340" stroke="#FBBF24" stroke-width=".7" stroke-linejoin="round"/>' % hexs(1) +
+             '<polygon points="%s" fill="none" stroke="#FFE08A" stroke-width=".25" stroke-linejoin="round" opacity=".6"/>' % hexs(0.82) +
+             '<path d="M12 6.6l1.6 3.4 3.7.5-2.7 2.6.7 3.7L12 15l-3.3 1.8.7-3.7L6.7 10.5l3.7-.5z" fill="#FBBF24" stroke="#FFF3C4" stroke-width=".25" stroke-linejoin="round"/></svg>')
+    inner = (ttl("TITLE ACQUIRED", "#FFD36B", sz(ph, 30, 20), sz(ph, .55, .36), 1.85, "rgba(251,191,36,.8)") +
+             '<div style="margin:%dpx 0 %dpx;filter:drop-shadow(0 0 34px rgba(251,191,36,.55))">%s</div>' % (sz(ph, 18, 12), sz(ph, 16, 12), medal) +
+             T2('<div class="big sheen2 gl-a" style="font-size:@@F@@px;line-height:1.12;letter-spacing:.07em;padding:0 .07em;max-width:@@MW@@px;margin:0 auto;overflow-wrap:anywhere;filter:drop-shadow(0 0 40px rgba(251,191,36,.6));animation:slamIn .7s cubic-bezier(.1,.9,.2,1) 2.2s both,breatheA 3.4s ease-in-out 3.0s infinite,sheen 3.6s ease-in-out 3.4s infinite">@@NM@@</div>', F=sz(ph, 64, 32), MW=sz(ph, 1100, 340), NM=PH("name", "UNBROKEN")) +
+             sub(PH("line", "FINISH EVERY DAILY QUEST 7 DAYS IN A ROW."), "#C5DAF0", sz(ph, 15, 12), 2.9, ".16em", "margin-top:16px;font-weight:500;max-width:%dpx;margin-left:auto;margin-right:auto" % sz(ph, 620, 320)) +
+             sub("EQUIP IT FROM YOUR PROFILE.", "#8FB4DB", sz(ph, 12, 11), 3.15, ".24em", "margin-top:10px;font-weight:500") +
+             '<div style="margin-top:%dpx">' % sz(ph, 30, 24) + btn("3.5") + '</div>')
+    scene = ascend(sz(ph, 345, 295), ti=1.8, rgb='251,191,36', lite='255,226,140', still='250,180,30', ring='251,191,36', rays_rgb='255,200,60', amp=0.9, snd_after=(("shimmer", .15), ("bell", .35)), extra_ev="{ t: 1.82, s: 'stamp' }")
+    return stage_html(inner), scene, "", "SOUND: rising whoosh while energy gathers · stamp and deep hit as the medal lands · shimmer · bell", "rgba(14,8,2,.78)"
+
 BUILDERS = [
     ("R-E9-Quest-Complete", "Quest complete", ev_quest),
     ("R-E9-Level-Up", "Level up", ev_levelup),
@@ -307,6 +328,7 @@ BUILDERS = [
     ("R-E9-Chest", "Chest reveal", ev_chest),
     ("R-E9-Potion-Buy", "Potion purchase", ev_buy),
     ("R-E9-Potion-Use", "Potion use", ev_use),
+    ("R-E9-Title-Acquired", "Title acquired", ev_title),
 ]
 
 def build_one(name, fun, ph, cid):

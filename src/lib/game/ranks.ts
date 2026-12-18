@@ -1,4 +1,4 @@
-import { CHEST_RANGE, RANKS, RANK_ORDER, type RankId } from "./rules";
+import { chestRangeFor, RANKS, RANK_ORDER, type RankId } from "./rules";
 
 export function rankForLevel(level: number): RankId {
   for (const id of RANK_ORDER) {
@@ -28,8 +28,8 @@ export function eligibility(playerRank: RankId): Eligibility {
   };
 }
 
-/** Roll a chest. `rand` must return a number in [0, 1); injectable for tests. */
-export function rollChest(rank: RankId, rand: () => number = Math.random): number {
-  const [lo, hi] = CHEST_RANGE[rank];
+/** Roll a chest for a quest of this rank and duration. `rand` must return a number in [0, 1); injectable for tests. */
+export function rollChest(rank: RankId, days: number, rand: () => number = Math.random): number {
+  const [lo, hi] = chestRangeFor(rank, days);
   return lo + Math.floor(rand() * (hi - lo + 1));
 }

@@ -1,25 +1,30 @@
 import { describe, expect, it } from "vitest";
 import { buildScenario } from "@/mocks/scenarios";
 import { buyPotion, createPotion, deletePotion, editPotion, findPotion, consumePotion, validPrice } from "./potions";
+import { POTION_PRICE_BAND, RANK_ORDER } from "./rules";
 
 const g0 = () => buildScenario("default", 1_700_000_000_000);
-const input = { name: "Long bath", rank: "D" as const, price: 150, category: "Rest", rule: "Use anytime." };
+const input = { name: "Long bath", rank: "D" as const, price: 150, category: "Rest", rule: "Use anytime." }; // 150 is the top of the D band
 
 describe("create and edit", () => {
   it("is free, listed at once, and every rank is open", () => {
     const g = g0();
     for (const rank of ["S", "A", "B", "C", "D", "E"] as const) {
-      expect(createPotion(g, { ...input, rank }).error).toBeUndefined();
+      expect(createPotion(g, { ...input, rank, price: POTION_PRICE_BAND[rank][0] }).error).toBeUndefined();
     }
     const r = createPotion(g, input);
     expect(r.state.potions).toHaveLength(g.potions.length + 1);
     expect(r.state.drachmae).toBe(g.drachmae);
     expect(r.potion).toMatchObject({ name: "Long bath", price: 150, effect: "Use anytime." });
   });
-  it("limits the price to 1..9,999 whole numbers and the name to 2+ letters", () => {
-    expect([0, 10000, 1.5, -3].map(validPrice)).toEqual([false, false, false, false]);
-    expect([1, 9999].map(validPrice)).toEqual([true, true]);
-    expect(createPotion(g0(), { ...input, price: 10000 }).error).toBeTruthy();
+  it("keeps the price inside the rank's band (whole numbers) and the name to 2+ letters", () => {
+    for (const rank of RANK_ORDER) {
+      const [lo, hi] = POTION_PRICE_BAND[rank];
+      expect([lo - 1, hi + 1, lo + 0.5, 0, -3].map((n) => validPrice(n, rank))).toEqual([false, false, false, false, false]);
+      expect([lo, hi].map((n) => validPrice(n, rank))).toEqual([true, true]);
+    }
+    expect(createPotion(g0(), { ...input, price: 151 }).error).toBeTruthy(); // one over the D band
+    expect(createPotion(g0(), { ...input, rank: "E", price: 150 }).error).toBeTruthy(); // fine for D, far too much for E
     expect(createPotion(g0(), { ...input, name: "A" }).error).toBeTruthy();
     expect(createPotion(g0(), { ...input, category: "Nope" }).error).toBeTruthy();
     expect(createPotion(g0(), { ...input, rule: " " }).error).toBeTruthy();

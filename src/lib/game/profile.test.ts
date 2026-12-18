@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildScenario } from "@/mocks/scenarios";
 import { overallProgress } from "./levels";
-import { addDomain, formatClock, setDomainWeight, updatePlayer, validateIdentity } from "./profile";
+import { addDomain, applyDomainChanges, cancelDomainChange, domainsAfterChanges, formatClock, scheduleDeleteDomain, setDomainWeight, updatePlayer, validateIdentity } from "./profile";
 
 const g0 = () => buildScenario("default", 1_700_000_000_000);
 const ok = { nickname: "Shoya", realName: "Alex Morgan", dateOfBirth: "1998-08-14", gender: "Male", weight: "72", height: "178" };
@@ -13,15 +13,36 @@ describe("domains", () => {
     expect(addDomain(g0(), "fitness").error).toBeTruthy();
     expect(addDomain(g0(), "   ").error).toBeTruthy();
   });
-  it("changing a weight moves the overall level, and weights stay 1 to 10", () => {
+  it("a weight change is scheduled for the day end, and weights stay 1 to 10", () => {
     const g = g0();
     const before = overallProgress(g.domains);
     const heavier = setDomainWeight(g, "d-cre", 10); // Creativity is the weakest domain
-    expect(heavier.domains.find((d) => d.id === "d-cre")?.weight).toBe(10);
-    const after = overallProgress(heavier.domains);
-    expect(after.level * 1000 + after.xp).toBeLessThan(before.level * 1000 + before.xp);
-    expect(setDomainWeight(g, "d-cre", 99).domains.find((d) => d.id === "d-cre")?.weight).toBe(10);
-    expect(setDomainWeight(g, "d-cre", 0).domains.find((d) => d.id === "d-cre")?.weight).toBe(1);
+    expect(heavier.domains.find((d) => d.id === "d-cre")?.weight).toBe(3); // nothing changes yet
+    expect(heavier.pendingDomainChanges).toEqual([{ domainId: "d-cre", kind: "weight", weight: 10 }]);
+    const after = overallProgress(domainsAfterChanges(heavier));
+    expect(after.level * 1000 + after.xp).toBeLessThan(before.level * 1000 + before.xp); // the preview
+    expect(applyDomainChanges(heavier).domains.find((d) => d.id === "d-cre")?.weight).toBe(10);
+    expect(setDomainWeight(g, "d-cre", 99).pendingDomainChanges[0].weight).toBe(10);
+    expect(setDomainWeight(g, "d-cre", 0).pendingDomainChanges[0].weight).toBe(1);
+  });
+  it("choosing the current weight again, or cancelling, removes the scheduled change", () => {
+    const g = setDomainWeight(g0(), "d-cre", 9);
+    expect(setDomainWeight(g, "d-cre", 3).pendingDomainChanges).toEqual([]);
+    expect(cancelDomainChange(g, "d-cre").pendingDomainChanges).toEqual([]);
+  });
+  it("deleting a domain is scheduled too, keeps at least one domain, and ignores weight changes meanwhile", () => {
+    let g = scheduleDeleteDomain(g0(), "d-cre").state;
+    expect(g.domains).toHaveLength(6);
+    expect(g.pendingDomainChanges).toEqual([{ domainId: "d-cre", kind: "delete" }]);
+    expect(setDomainWeight(g, "d-cre", 9)).toBe(g);
+    for (const id of ["d-fit", "d-stu", "d-car", "d-fin"]) g = scheduleDeleteDomain(g, id).state;
+    expect(scheduleDeleteDomain(g, "d-mnd").error).toMatch(/At least one/);
+  });
+  it("a new domain is added at once, at level 1 (it can pull the overall level down)", () => {
+    const g = g0();
+    const r = addDomain(g, "Social").state;
+    expect(overallProgress(r.domains).level).toBeLessThan(overallProgress(g.domains).level + 1);
+    expect(r.domains.at(-1)).toMatchObject({ level: 1, xp: 0 });
   });
 });
 
