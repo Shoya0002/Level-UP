@@ -85,6 +85,7 @@ function path(a: Action, g: GameState): [string, string, unknown?] | null {
     case "setDayEnd": return ["PUT", "/settings/day-end", { dayEnd: a.hhmm }];
     case "setSettings": return ["PUT", "/settings", { questReminders: g.settings.questReminders, warnings: g.settings.warnings, ...a.patch }];
     case "equipTitle": return ["PUT", "/title", { key: a.key }];
+    case "markGuideSeen": return ["POST", "/guide/seen"];
     case "ackReport": return ["POST", "/reports/ack", { endedAt: a.endedAt }];
     default: return null; // saveProfile (two calls), endDay / expireSpecials / markBackup (the server does these)
   }

@@ -72,6 +72,8 @@ class Player(Base):
     # The uploaded avatar (re-encoded 256x256 WebP, a few KB), when avatar_id is "up"
     avatar_image: Mapped[bytes | None] = mapped_column(LargeBinary)
     equipped_title: Mapped[str | None] = mapped_column(Text)
+    # The player has seen (or skipped) the first-visit System Guide on Home
+    guide_seen: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
     drachmae: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 

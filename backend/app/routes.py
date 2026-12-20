@@ -399,6 +399,16 @@ def equip_title(body: TitleIn, r: Runner = Depends(get_runner)) -> dict:
     return r.run(act)
 
 
+@router.post("/guide/seen")
+def guide_seen(r: Runner = Depends(get_runner)) -> dict:
+    """The player closed the first-visit guide (finished or skipped). Safe to call twice."""
+
+    def act(g: dict, c: Ctx) -> dict:
+        return {"state": {**g, "guideSeen": True}}
+
+    return r.run(act)
+
+
 # ------------------------------------------------------------------------------------------- push notifications
 
 

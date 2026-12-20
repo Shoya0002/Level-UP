@@ -117,6 +117,7 @@ const base = (now: number): GameState => {
     pendingDomainChanges: [],
     titles: [],
     equippedTitle: null,
+    guideSeen: true,
   };
 };
 
@@ -137,6 +138,7 @@ export function buildScenario(id: ScenarioId, now: number = Date.now()): GameSta
       return {
         ...s,
         onboarded: false,
+        guideSeen: false,
         player: { ...s.player, nickname: "", avatarId: "" },
         drachmae: 0,
         domains: [],

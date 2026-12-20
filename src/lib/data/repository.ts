@@ -23,6 +23,7 @@ export type Action =
   | { type: "setSettings"; patch: Partial<Pick<Settings, "questReminders" | "warnings">> }
   | { type: "ackReport"; endedAt: number }
   | { type: "equipTitle"; key: string | null }
+  | { type: "markGuideSeen" }
   // Mock only: in the API the server ends days and expires quests itself (see GameRepository.load).
   | { type: "endDay" | "expireSpecials" }
   | { type: "markBackup" };

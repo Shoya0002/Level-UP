@@ -147,6 +147,8 @@ export interface GameState {
   /** Earned titles, oldest first, and the one shown under the nickname (a key) or null. */
   titles: TitleEntry[];
   equippedTitle: string | null;
+  /** The first-visit System Guide on Home has been finished or skipped. */
+  guideSeen: boolean;
 }
 
 export interface PendingDomainChange {

@@ -37,6 +37,7 @@ function run(a: Action, g: GameState): Result {
     case "setDayEnd": { const r = setDayEnd(g, a.hhmm, now); return r.error ? fail(g, r.error) : ok(r.state); }
     case "setSettings": return ok({ ...g, settings: { ...g.settings, ...a.patch } });
     case "equipTitle": return a.key !== null && !g.titles.some((t) => t.key === a.key) ? fail(g, "You have not earned that title") : ok({ ...g, equippedTitle: a.key });
+    case "markGuideSeen": return ok({ ...g, guideSeen: true });
     case "ackReport": return ok({ ...g, pendingReports: g.pendingReports.slice(1) });
     case "endDay": { const r = endDay(g); return ok(r.state, r.events); }
     case "markBackup": return ok({ ...g, settings: { ...g.settings, lastBackupAt: now } });
@@ -47,6 +48,7 @@ function onboard(d: Draft, g: GameState): Result {
   return ok({
     ...g,
     onboarded: true,
+    guideSeen: false,
     player: {
       ...g.player,
       nickname: d.nickname.trim(),

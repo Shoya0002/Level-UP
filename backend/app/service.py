@@ -237,6 +237,7 @@ def load_state(db: Session, player: Player, now: int) -> dict:
         "pendingDomainChanges": [change(c) for c in changes],
         "titles": titles,
         "equippedTitle": player.equipped_title if any(t["key"] == player.equipped_title for t in titles) else None,
+        "guideSeen": player.guide_seen,
     }
 
 
@@ -282,6 +283,7 @@ def persist(db: Session, player: Player, before: dict, after: dict) -> None:
     player.day_ends_at = from_ms(after["dayEndsAt"])
     player.day_start = after["dayStart"]
     player.equipped_title = after.get("equippedTitle")
+    player.guide_seen = after.get("guideSeen", player.guide_seen)
     db.flush()
 
     # --- domains (position follows the list order)

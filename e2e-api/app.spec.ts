@@ -94,6 +94,15 @@ test("the whole game on the real server: onboard, play, days pass, reload, offli
   await signIn(page, user);
   await onboard(page);
 
+  // the first visit to Home opens the guide; finishing it is saved on the server
+  const guide = page.getByRole("dialog", { name: "System guide" });
+  await expect(guide).toBeVisible();
+  expect(sql(`select guide_seen from players where id = '${user.id}'`)).toBe("f");
+  while (await guide.getByRole("button", { name: "Next" }).count()) await guide.getByRole("button", { name: "Next" }).click();
+  await guide.getByRole("button", { name: "Enter the system" }).click();
+  await expect(guide).toHaveCount(0);
+  await expect.poll(() => sql(`select guide_seen from players where id = '${user.id}'`)).toBe("t");
+
   // what the server stored
   expect(sql(`select nickname || ',' || onboarded || ',' || avatar_id || ',' || (length(avatar_image) > 0) from players where id = '${user.id}'`)).toBe("Shadow,true,up,true");
   expect(sql(`select count(*) from domains where player_id = '${user.id}'`)).toBe("3");

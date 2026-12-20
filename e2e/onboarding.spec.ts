@@ -113,6 +113,18 @@ for (const s of [{ name: "desktop", width: 1440, height: 900 }, { name: "phone",
       await page.screenshot({ path: `test-results/ob-moment-${s.name}.png` });
       await expect(page).toHaveURL(/\/home$/, { timeout: 6000 });
       await expect(page.getByRole("status", { name: /Drachmae balance 0/ })).toBeVisible();
+
+      // the first visit to Home opens the System guide: pages, Skip is gone on the last page, then it stays closed
+      const guide = page.getByRole("dialog", { name: "System guide" });
+      await expect(guide).toBeVisible();
+      await expect(guide.getByText("01 / 06")).toBeVisible();
+      await page.screenshot({ path: `test-results/ob-guide-${s.name}.png` });
+      await guide.getByRole("button", { name: "Next" }).click();
+      await expect(guide.getByRole("heading", { name: "Daily quests" })).toBeVisible();
+      await guide.getByRole("button", { name: "Page 6: Track your progress" }).click();
+      await expect(guide.getByRole("button", { name: "Skip" })).toHaveCount(0);
+      await guide.getByRole("button", { name: "Enter the system" }).click();
+      await expect(guide).toHaveCount(0);
     });
   });
 }

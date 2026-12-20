@@ -1,0 +1,23 @@
+"""first-visit guide flag
+
+Players who have not seen the System Guide on Home yet (everyone, when this runs) see it once.
+
+Revision ID: c3d4e5f6a7b8
+Revises: b2c3d4e5f6a7
+"""
+
+import sqlalchemy as sa
+from alembic import op
+
+revision = "c3d4e5f6a7b8"
+down_revision = "b2c3d4e5f6a7"
+branch_labels = None
+depends_on = None
+
+
+def upgrade() -> None:
+    op.add_column("players", sa.Column("guide_seen", sa.Boolean(), server_default="false", nullable=False))
+
+
+def downgrade() -> None:
+    op.drop_column("players", "guide_seen")

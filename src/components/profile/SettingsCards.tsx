@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { AlertTriangle, Check, ChevronDown, Download, FileText, Lock, LogOut, Smartphone, X } from "lucide-react";
+import { AlertTriangle, BookOpen, Check, ChevronDown, Download, FileText, Lock, LogOut, Smartphone, X } from "lucide-react";
 import { Modal, Sheet } from "@/components/ui/Layer";
 import { SystemWindow } from "@/components/ui/SystemWindow";
 import { dayEndLocked } from "@/lib/game/day";
@@ -15,6 +15,7 @@ import { disablePush, enablePush, pushStatus, type PushStatus } from "@/lib/push
 import { useNow } from "@/lib/useNow";
 import { useGame } from "@/store/game";
 import { fmtTime } from "@/components/stats/format";
+import { SystemGuide } from "@/components/guide/SystemGuide";
 
 type Perm = "granted" | "denied" | "default" | "unsupported";
 const readPerm = (): Perm => (typeof Notification === "undefined" ? "unsupported" : Notification.permission);
@@ -225,6 +226,7 @@ export function DangerCard({ game }: { game: GameState }) {
 
 export function AboutCard() {
   const [terms, setTerms] = useState(false);
+  const [guide, setGuide] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const signOut = async () => {
     setLeaving(true);
@@ -235,9 +237,11 @@ export function AboutCard() {
     <SystemWindow title="ABOUT">
       <div className="pf-stack" style={{ gap: 14 }}>
         <div className="cap" style={{ letterSpacing: ".14em", color: "var(--text-primary)" }}>{USE_API ? "LEVELUP — V0.2" : "LEVELUP — V0.1 (LOCAL BUILD)"}</div>
+        <button type="button" className="pf-link" onClick={() => setGuide(true)}><BookOpen size={18} strokeWidth={2} aria-hidden />How to play</button>
         <button type="button" className="pf-link" onClick={() => setTerms(true)}><FileText size={18} strokeWidth={2} aria-hidden />Terms and conditions</button>
         {USE_API && <button type="button" className="pf-link" disabled={leaving} onClick={() => void signOut()}><LogOut size={18} strokeWidth={2} aria-hidden />Sign out</button>}
       </div>
+      {guide && <SystemGuide onClose={() => setGuide(false)} />}
       {terms && (
         <Sheet title="Terms and conditions" labelId="tc-title" onClose={() => setTerms(false)} foot={<button type="button" className="lu-btn lu-btn--sm" style={{ flex: 1 }} onClick={() => setTerms(false)}>Close</button>}>
           {USE_API ? (

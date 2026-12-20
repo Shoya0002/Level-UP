@@ -241,6 +241,14 @@ def test_state_survives_a_reload(me):
     assert r.json()["state"] == me.state()
 
 
+def test_guide_flag_starts_false_and_stays_true(me):
+    assert me.state()["guideSeen"] is False
+    for _ in range(2):  # calling it twice is harmless
+        r = me.post("/guide/seen")
+        assert r.status_code == 200 and r.json()["state"]["guideSeen"] is True
+    assert me.state()["guideSeen"] is True
+
+
 def test_onboarding_twice_is_a_conflict(me):
     assert me.post("/onboarding", onboarding_body()).status_code == 409
 

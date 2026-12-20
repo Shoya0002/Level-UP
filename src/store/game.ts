@@ -75,6 +75,8 @@ interface GameStore {
   /** The day is over (the clock passed the day-end time). */
   runEndDay: () => Promise<void>;
   ackReport: () => Promise<void>;
+  /** The player closed the first-visit guide (finished or skipped). */
+  markGuideSeen: () => Promise<void>;
   /** Quests tab. Each returns an error message, or null when it worked. */
   addDaily: (input: { name: string; domainId: string; rank: RankId }) => Promise<string | null>;
   addSpecial: (input: SpecialInput) => Promise<string | null>;
@@ -259,6 +261,12 @@ export const useGame = create<GameStore>((set, get) => {
       // Closing a report is not worth waiting for: it goes away at once, and the server hears about it.
       set((s) => ({ game: { ...s.game, pendingReports: s.game.pendingReports.slice(1) } }));
       if (USE_API) await fire({ type: "ackReport", endedAt: first.endedAt });
+    },
+    async markGuideSeen() {
+      if (get().game.guideSeen) return;
+      // The guide closes at once; the server hears about it afterwards.
+      set((s) => ({ game: { ...s.game, guideSeen: true } }));
+      await fire({ type: "markGuideSeen" });
     },
     addDaily: (input) => perform({ type: "addDaily", input }),
     addSpecial: (input) => perform({ type: "addSpecial", input }),
