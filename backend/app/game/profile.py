@@ -25,7 +25,7 @@ def domain_name_taken(domains: list[dict], name: str, except_id: str | None = No
 
 
 def add_domain(g: dict, name: str, new_id: Callable[[], str] | None = None) -> dict:
-    """A new domain starts at level 1 and counts at once (it can pull the overall level down)."""
+    """A new domain starts at level 1. It does not move the main level, which has its own XP."""
     n = name.strip()[:MAX_DOMAIN_NAME]
     if len(n) == 0:
         return {"state": g, "error": "Enter a name"}

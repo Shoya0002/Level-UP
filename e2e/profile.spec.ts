@@ -56,13 +56,13 @@ test.describe("profile desktop", () => {
     expect(avatarId).toBe("3");
   });
 
-  test("reweighting a domain changes the overall level live", async ({ page }) => {
+  test("reweighting a domain does not move the overall level (it has its own XP)", async ({ page }) => {
     await open(page, "/profile", "Default");
     await expect(overall(page)).toHaveText("14");
-    // Creativity (level 7) gets the maximum weight: the overall level drops
+    // Creativity (level 7) gets the maximum weight: scheduled for the day end, the overall level stays
     await page.getByRole("radiogroup", { name: /^Creativity weight/ }).getByRole("radio", { name: "Weight 10" }).click();
-    await expect(overall(page)).toContainText("→");
-    await expect(overall(page)).toHaveText(/14 → 1[0-3]/);
+    await expect(page.getByRole("button", { name: "Cancel the scheduled change for Creativity" })).toBeVisible();
+    await expect(overall(page)).toHaveText("14");
     await page.getByRole("radiogroup", { name: /^Creativity weight/ }).getByRole("radio", { name: "Weight 3" }).click();
     await expect(overall(page)).toHaveText("14");
   });
@@ -83,7 +83,6 @@ test.describe("profile desktop", () => {
     await page.getByRole("button", { name: "Delete Finance" }).click();
     const dlg = page.getByRole("alertdialog", { name: "Delete domain" });
     await expect(dlg.getByText("Its special quest log entries")).toBeVisible();
-    await expect(dlg.getByText(/→/)).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/profile-deldomain-1440.png` });
     await dlg.getByRole("button", { name: "Cancel" }).click();
     await expect(page.getByRole("radiogroup", { name: /^Finance weight/ })).toBeVisible();

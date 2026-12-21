@@ -31,7 +31,7 @@ An action that is refused saves nothing, not even the catch-up (it is simply red
 ## 2. Progression: XP, levels and rank
 
 ### The chain
-**Quest → XP into that quest's domain → domain level → overall level → rank**
+**Quest → XP into that quest's domain (domain level) and into the overall level (its own XP) → rank**
 
 ### XP needed for the next level (every domain)
 
@@ -59,17 +59,20 @@ need(L) = round( 100 × 1.06^L × min(1, 0.3 + 0.07 × L) )
 Total XP from level 1 to level 100: **563,344**.
 
 ### Level down
-If a penalty takes a domain's XP below 0, the domain drops a level and the leftover comes off the level below. A domain can't go below level 1 with 0 XP.
+If a penalty takes a domain's (or the overall level's) XP below 0, the domain drops a level and the leftover comes off the level below. A domain can't go below level 1 with 0 XP.
 
 ### Overall level
-The **weighted average of your domain levels**, counting partial progress. Weights run from 1 to 10.
+The overall level has **its own XP pool** and uses the same XP table as the domains. Every quest pays its XP into its domain **and** into the overall level, scaled by the domain's weight (1 to 10) against the average weight:
 
 ```
-overall = Σ (domain level × weight) ÷ Σ weight      (whole part = overall level)
+overall XP gained = round( quest XP × domain weight ÷ average weight of all domains )
 ```
 
-Example: Career L10 (weight 8), Health L5 (weight 5), Studies L8 (weight 3) → (80 + 25 + 24) ÷ 16 = 8.06 → **overall level 8 (Warrior)**.
-The Home bar moves by a domain's weighted share. A heavy domain moves it more than a light one.
+- **Equal weights:** the overall level gets exactly the card's XP (a +30 daily puts +30 on the Home bar).
+- Example: Career weight 10, Health 5, Studies 5 (average 6.67). A +30 Career quest gives Career +30 and the overall level +45. A +30 Health quest gives the overall level +23.
+- Penalties work the same way with a minus sign, and take back exactly what the reward would have given (rounding is half away from zero).
+- Adding or deleting a domain and changing a weight **do not move** the overall level. A weight change only affects XP earned after it lands.
+- Players from before the pool existed started from the level and XP the old weighted average gave them (migration `d4e5f6a7b8c9`).
 
 ### Rank bands
 The player's rank comes from the **overall level**. It can drop, and every promotion and demotion is logged with its date and time.
@@ -204,8 +207,8 @@ Weekly income: **~330 Dr as a Peasant → ~800 as a Knight → ~1,750 as Shadow 
 ## 6. Domains
 
 - **Defaults:** Career, Health, Studies (deletable). Weight 1–10.
-- **Adding a domain** is instant. **It starts at level 1 and counts immediately**, so it can lower the overall level and rank. A drop is logged as a demotion and returns the level / rank overlays.
-- **Weight changes and deletions are scheduled for the next day end.** They apply after that day's penalties, so they can't be used to dodge a demotion. The UI shows them as "scheduled" and they can be cancelled until then.
+- **Adding a domain** is instant. It starts at level 1. It does not move the overall level, which has its own XP.
+- **Weight changes and deletions are scheduled for the next day end.** They apply after that day's penalties. The UI shows them as "scheduled" and they can be cancelled until then.
 - **Deleting a domain wipes it completely:** its quests, XP history, special-quest history and any titles tied to it. A confirmation lists what will be wiped.
 
 ---
@@ -213,7 +216,7 @@ Weekly income: **~330 Dr as a Peasant → ~800 as a Knight → ~1,750 as Shadow 
 ## 7. Day end
 
 - **Timezone:** taken from the browser automatically (`Intl.DateTimeFormat().resolvedOptions().timeZone`) and sent with every request. There's no setting. If it changes (travel), the new zone applies from the next day.
-- **Level-down warning is exact:** the Home bar turns red only when failing every pending daily would really lower the overall level (the penalties are played on a copy); otherwise it is amber. Weight changes and deletions count only once they have landed at the day end.
+- **Level-down warning is exact:** the Home bar turns red only when failing every pending daily would really lower the overall level (the weighted penalties are played on a copy); otherwise it is amber.
 - **Day-end time:** set by the player, default 12:00 AM. A change takes effect **from the next day**, and the setting is **locked during the last hour** of the day.
 - **What a day end does**, in order:
   1. Each unfinished daily quest loses its XP (§3).

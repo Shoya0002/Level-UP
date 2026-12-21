@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildScenario } from "@/mocks/scenarios";
-import { overallProgress } from "./levels";
+import { mainProgress, overallProgress } from "./levels";
 import { applyDomainChanges, scheduleDeleteDomain, setDomainWeight } from "./profile";
 import { dayEndLocked, endDay, riskState } from "./day";
 import { completeDaily, xpAtStake } from "./quests";
@@ -33,8 +33,8 @@ describe("riskState", () => {
   });
   it("stays amber when the overall level would survive the penalties", () => {
     const g = buildScenario("red", NOW);
-    // 200 XP into every level-14 domain is a cushion: 110 XP of penalties spread over three domains do not cross a level
-    const padded = { ...g, domains: g.domains.map((d) => ({ ...d, xp: 200 })) };
+    // 200 main XP is a cushion: 110 XP of penalties (equal weights, so 110 main XP) do not cross a level
+    const padded = { ...g, main: { level: 14, xp: 200 } };
     expect(riskState(padded, NOW).tone).toBe("amber");
   });
   it("is none once everything is done", () => {
@@ -53,7 +53,9 @@ describe("completeDaily", () => {
     expect(ev.type).toBe("questComplete");
     if (ev.type === "questComplete") {
       expect(ev.xp).toBe(50);
-      expect(ev.xpTo).toBeGreaterThan(ev.xpFrom); // the overall bar moves by its weighted share
+      // the main bar moves by the quest's XP scaled by its domain's weight: Fitness 8 against an average of 6
+      expect(ev.xpFrom).toBe(114);
+      expect(ev.xpTo).toBe(114 + 67);
       expect(ev.xpMax).toBe(226);
     }
     expect(xpAtStake(r.state)).toBe(60); // two D quests left
@@ -65,11 +67,10 @@ describe("completeDaily", () => {
   });
   it("fires a level up event when the overall level rises", () => {
     const g = buildScenario("default", NOW);
-    // every domain is one XP short of level 15, so +50 in Fitness lifts the weighted average past 15
-    const edge = { ...g, domains: g.domains.map((d) => ({ ...d, level: 14, xp: 225 })) };
+    // the main level is one XP short of 15, so +50 in Fitness lifts it
+    const edge = { ...g, main: { level: 14, xp: 225 } };
     const r = completeDaily(edge, "q1");
-    expect(overallProgress(edge.domains).level).toBe(14);
-    expect(overallProgress(r.state.domains).level).toBe(15);
+    expect(r.state.main.level).toBe(15);
     expect(r.events.some((e) => e.type === "levelUp")).toBe(true);
   });
 });
@@ -77,7 +78,7 @@ describe("completeDaily", () => {
 describe("endDay", () => {
   it("builds a partial report and charges the missed quests", () => {
     const g = buildScenario("default", NOW);
-    const before = overallProgress(g.domains);
+    const before = mainProgress(g.main);
     const r = endDay(g); // default: only Inbox zero done -> 1 of 4
     const report = r.state.pendingReports[0];
     expect(report.kind).toBe("partial");
@@ -86,14 +87,14 @@ describe("endDay", () => {
     expect(report.dayStake).toBe(125);
     expect(r.state.dailyQuests.every((q) => !q.done)).toBe(true);
     expect(r.state.dayEndsAt).toBe(g.dayEndsAt + 24 * 60 * 60 * 1000);
-    expect(overallProgress(r.state.domains).xp).not.toBe(before.xp);
+    expect(mainProgress(r.state.main).xp).not.toBe(before.xp);
   });
   it("a failed day can drop the level", () => {
     const g = buildScenario("red", NOW);
     const r = endDay({ ...g, dailyQuests: g.dailyQuests.map((q) => ({ ...q, done: false })) });
     expect(r.state.pendingReports[0].kind).toBe("failed");
     expect(r.events.some((e) => e.type === "levelDown")).toBe(true);
-    expect(overallProgress(r.state.domains).level).toBeLessThan(14);
+    expect(r.state.main.level).toBeLessThan(14);
   });
   it("a perfect day reports perfect", () => {
     const r = endDay(buildScenario("cleared", NOW));

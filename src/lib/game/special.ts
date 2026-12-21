@@ -1,7 +1,7 @@
 import type { GameEvent } from "./events";
 import { logRanks, logXp } from "./history";
 import { eligibility, rankForLevel, rollChest } from "./ranks";
-import { gainXp, standingEvents, type ActionResult } from "./quests";
+import { gainMain, gainXp, standingEvents, type ActionResult } from "./quests";
 import { chestRangeFor, DAILY_RANKS, RANK_ORDER, SPECIAL_DURATIONS, specialXpFor, type RankId } from "./rules";
 import type { DailyQuest, GameState, SpecialQuest } from "./types";
 
@@ -66,11 +66,13 @@ export function acceptSpecial(g: GameState, id: string, now: number): GameState 
 function penalise(g: GameState, q: SpecialQuest, status: "abandoned" | "overdue", at: number): ActionResult {
   const xp = specialXp(q.rank, q.durationDays);
   const domains = gainXp(g.domains, q.domainId, -xp);
-  const events = standingEvents(g.domains, domains, xp);
+  const main = gainMain(g.main, g.domains, q.domainId, -xp);
+  const events = standingEvents(g.main, main, xp);
   return {
     state: {
       ...setStatus(g, q.id, { status, endedAt: at }),
       domains,
+      main,
       xpLog: logXp(g, domains, { at, domainId: q.domainId, source: "penalty", name: q.name, amount: -xp }),
       rankHistory: logRanks(g, events, at),
     },
@@ -105,12 +107,14 @@ export function completeSpecial(g: GameState, id: string, now: number, rand: () 
   const xp = specialXp(q.rank, q.durationDays);
   const drachmae = rollChest(q.rank, q.durationDays, rand);
   const domains = gainXp(g.domains, q.domainId, xp);
+  const main = gainMain(g.main, g.domains, q.domainId, xp);
   const [lo, hi] = chestRangeFor(q.rank, q.durationDays);
-  const standing = standingEvents(g.domains, domains);
+  const standing = standingEvents(g.main, main);
   return {
     state: {
       ...setStatus(g, id, { status: "completed", endedAt: now, reward: drachmae }),
       domains,
+      main,
       drachmae: g.drachmae + drachmae,
       xpLog: logXp(g, domains, { at: now, domainId: q.domainId, source: "special", name: q.name, amount: xp }),
       rankHistory: logRanks(g, standing, now),

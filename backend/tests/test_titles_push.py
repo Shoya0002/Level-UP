@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.config import Settings, get_settings
-from app.game import titles
+from app.game import levels, titles
 from app.main import app
 from app.models import PushLog, PushSubscription
 from app.push import get_pusher
@@ -49,7 +49,9 @@ def state(**over) -> dict:
         "titles": [],
         "equippedTitle": None,
     }
-    return {**base, **over}
+    g = {**base, **over}
+    # the main level has its own XP; these tests set it from the domains unless they give one
+    return {"main": levels.main_from_domains(g["domains"]), **g}
 
 
 def test_streak_titles_use_the_longest_run_and_skip_empty_days():
@@ -71,7 +73,7 @@ def test_phoenix_needs_seven_perfect_days_straight_after_a_failed_day():
     assert "phoenix" in titles.earned_keys(state(days=[FAILED, EMPTY, *[PERFECT] * 7]))
 
 
-def test_rank_titles_come_from_the_overall_level_and_domain_titles_from_the_domain():
+def test_rank_titles_come_from_the_main_level_and_domain_titles_from_the_domain():
     d = lambda lvl: [{"id": "d1", "name": "Health", "weight": 5, "level": lvl, "xp": 0}]
     assert titles.earned_keys(state(domains=d(5))) == []
     assert titles.earned_keys(state(domains=d(6))) == ["rank:D"]

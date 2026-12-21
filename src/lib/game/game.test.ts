@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildScenario } from "@/mocks/scenarios";
-import { applyXp, levelProgress, overallLevel } from "./levels";
-import { gainXp } from "./quests";
+import { applyXp, levelProgress, mainShare, overallLevel } from "./levels";
+import { addDomain } from "./profile";
+import { completeDaily, gainXp } from "./quests";
 import { eligibility, rankForLevel, rankTitle, rollChest } from "./ranks";
 import { chestRangeFor, DAILY_DRACHMAE, DAILY_XP, MAX_LEVEL, POTION_PRICE_BAND, RANK_ORDER, SPECIAL_DURATIONS, specialXpFor, xpToNextLevel } from "./rules";
 
@@ -147,5 +148,33 @@ describe("chest roll", () => {
         expect(rollChest(r, d, () => 0.999999)).toBe(hi);
       }
     }
+  });
+});
+
+describe("main level XP pool", () => {
+  const equal = [{ id: "a", weight: 5 }, { id: "b", weight: 5 }, { id: "c", weight: 5 }];
+  it("gets exactly the quest's XP when every weight is equal", () => {
+    expect(mainShare(equal, "a", 30)).toBe(30);
+  });
+  it("gets more from a heavier domain and less from a lighter one", () => {
+    const w = [{ id: "a", weight: 10 }, { id: "b", weight: 5 }, { id: "c", weight: 5 }];
+    expect(mainShare(w, "a", 30)).toBe(45); // 30 x 10 / (20 / 3)
+    expect(mainShare(w, "b", 30)).toBe(23); // 22.5 rounds up
+  });
+  it("a penalty takes back exactly what the reward gave", () => {
+    const w = [{ id: "a", weight: 10 }, { id: "b", weight: 5 }, { id: "c", weight: 5 }];
+    expect(mainShare(w, "b", -30)).toBe(-23);
+  });
+  it("a +30 daily puts +30 on the main bar with equal weights", () => {
+    const g = buildScenario("default");
+    const even = { ...g, domains: g.domains.map((d) => ({ ...d, weight: 5 })), main: { level: 14, xp: 100 } };
+    const r = completeDaily(even, "q2"); // a rank D daily: +30
+    expect(r.state.main).toEqual({ level: 14, xp: 130 });
+    const ev = r.events[0];
+    if (ev.type === "questComplete") expect(ev.xpTo - ev.xpFrom).toBe(30);
+  });
+  it("adding a domain does not move the main level", () => {
+    const g = buildScenario("default");
+    expect(addDomain(g, "Music").state.main).toEqual(g.main);
   });
 });

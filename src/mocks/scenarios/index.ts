@@ -1,5 +1,5 @@
 import { endDay } from "@/lib/game/day";
-import { overallProgress } from "@/lib/game/levels";
+import { mainFromDomains, overallProgress } from "@/lib/game/levels";
 import { completeDaily } from "@/lib/game/quests";
 import { dateKey } from "@/lib/game/history";
 import { DAILY_XP, specialXpFor, xpToNextLevel } from "@/lib/game/rules";
@@ -97,6 +97,7 @@ const base = (now: number): GameState => {
     settings: { questReminders: false, warnings: false, dayEnd: "00:00" },
     drachmae: 1240,
     domains: d,
+    main: mainFromDomains(d),
     dailyQuests: dailies(),
     specialQuests: [
       { id: "s1", name: "Launch the side project", domainId: "d-car", rank: "C", status: "active", durationDays: 14, deadlineAt: now + 100 * MIN },
@@ -142,6 +143,7 @@ export function buildScenario(id: ScenarioId, now: number = Date.now()): GameSta
         player: { ...s.player, nickname: "", avatarId: "" },
         drachmae: 0,
         domains: [],
+        main: { level: 1, xp: 0 },
         dailyQuests: [],
         specialQuests: [],
         potions: [],
@@ -155,7 +157,7 @@ export function buildScenario(id: ScenarioId, now: number = Date.now()): GameSta
     case "fresh": {
       // A player who just finished onboarding: level 1 everywhere, nothing in the history yet.
       const d = s.domains.map((x) => ({ ...x, level: 1, xp: 0 }));
-      return { ...s, domains: d, dayStart: overallProgress(d), drachmae: 0, specialQuests: [], days: [], xpLog: [], rankHistory: [], dailyQuests: s.dailyQuests.map((q) => ({ ...q, done: false })) };
+      return { ...s, domains: d, main: mainFromDomains(d), dayStart: overallProgress(d), drachmae: 0, specialQuests: [], days: [], xpLog: [], rankHistory: [], dailyQuests: s.dailyQuests.map((q) => ({ ...q, done: false })) };
     }
     case "poor":
       return { ...s, drachmae: 90 };
@@ -166,17 +168,18 @@ export function buildScenario(id: ScenarioId, now: number = Date.now()): GameSta
     case "overdue":
       return { ...s, specialQuests: [...s.specialQuests, { id: "s4", name: "Finish the course", domainId: "d-stu", rank: "D", status: "overdue", durationDays: 14, deadlineAt: now - 130 * MIN }] };
     case "amber":
-      return { ...s, dayEndsAt: now + 64 * MIN };
+      // 200 of 226 XP: failing today's pending dailies (137 main XP after weighting) costs XP but not the level.
+      return { ...s, main: { level: 14, xp: 200 }, dayEndsAt: now + 64 * MIN };
     case "red": {
       // Every domain is exactly level 14 with 0 XP: failing anything today (110 XP at stake) drops the overall level to 13.
       const d = s.domains.map((x) => ({ ...x, level: 14, xp: 0 }));
-      return { ...s, domains: d, dayStart: overallProgress(d), dayEndsAt: now + 64 * MIN };
+      return { ...s, domains: d, main: mainFromDomains(d), dayStart: overallProgress(d), dayEndsAt: now + 64 * MIN };
     }
     case "cleared":
       return { ...s, dailyQuests: s.dailyQuests.map((q) => ({ ...q, done: true })) };
     case "level100": {
       const d = s.domains.map((x) => ({ ...x, level: 100, xp: 0 }));
-      return { ...s, domains: d, dayStart: overallProgress(d), dailyQuests: s.dailyQuests.map((q, i) => ({ ...q, done: i % 3 === 0 })) };
+      return { ...s, domains: d, main: mainFromDomains(d), dayStart: overallProgress(d), dailyQuests: s.dailyQuests.map((q, i) => ({ ...q, done: i % 3 === 0 })) };
     }
     case "dayEnded": {
       // Yesterday: three of four quests done, one missed. The report is waiting.

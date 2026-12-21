@@ -24,7 +24,6 @@ from app.auth import current_user_id
 from app.config import Settings, get_settings
 from app.db import get_db
 from app.game.catch_up import catch_up
-from app.game.history import log_ranks
 from app.game.quests import standing_events
 from app.game.rules import DAY_MS
 from app.game.titles import award_titles, describe
@@ -190,6 +189,7 @@ def load_state(db: Session, player: Player, now: int) -> dict:
         "player": p,
         "settings": settings,
         "drachmae": player.drachmae,
+        "main": {"level": player.main_level, "xp": player.main_xp},
         "domains": [
             {"id": str(d.id), "name": d.name, "weight": d.weight, "level": d.level, "xp": d.xp} for d in domains
         ],
@@ -275,6 +275,8 @@ def persist(db: Session, player: Player, before: dict, after: dict) -> None:
     if p["avatarId"] != "up":
         player.avatar_image = None
     player.drachmae = after["drachmae"]
+    player.main_level = after["main"]["level"]
+    player.main_xp = after["main"]["xp"]
     player.day_end = s["dayEnd"]
     player.next_day_end = s.get("nextDayEnd")
     player.quest_reminders = s["questReminders"]
@@ -552,13 +554,7 @@ def _summarise(before: dict, after: dict) -> list[dict]:
     lost = sum(
         -e["amount"] for e in after["xpLog"][len(before["xpLog"]) :] if e["source"] == "penalty" and e["amount"] < 0
     )
-    return standing_events(before["domains"], after["domains"], lost)
-
-
-def log_standing_change(before: dict, after_domains: list[dict], at: int) -> dict:
-    """For actions that move the overall standing without a quest (adding a domain): events plus the rank log."""
-    events = standing_events(before["domains"], after_domains)
-    return {"events": events, "rankHistory": log_ranks(before, events, at)}
+    return standing_events(before["main"], after["main"], lost)
 
 
 def get_runner(

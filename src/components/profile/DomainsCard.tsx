@@ -5,34 +5,27 @@ import { AlertTriangle, Plus, Trash2, X } from "lucide-react";
 import { Modal } from "@/components/ui/Layer";
 import { SystemWindow } from "@/components/ui/SystemWindow";
 import { playSound } from "@/lib/fx/audio";
-import { overallProgress } from "@/lib/game/levels";
-import { domainNameTaken, domainsAfterChanges, MAX_DOMAIN_NAME, pendingChange } from "@/lib/game/profile";
+import { domainNameTaken, MAX_DOMAIN_NAME, pendingChange } from "@/lib/game/profile";
 import { WEIGHT_MAX } from "@/lib/game/rules";
 import { useGame } from "@/store/game";
 
 const WIPES = ["Its XP and level", "Its daily and special quests", "Its stats and history", "Its special quest log entries"];
 
-/** Add, reweight and delete domains. The overall level follows the weights live. */
+/** Add, reweight and delete domains. A weight sets how much main-level XP that domain's quests give. */
 export function DomainsCard() {
   const game = useGame((s) => s.game);
   const setWeight = useGame((s) => s.setWeight);
   const add = useGame((s) => s.addDomain);
   const remove = useGame((s) => s.removeDomain);
   const cancel = useGame((s) => s.cancelDomainChange);
-  // the overall level when this page opened, so the change is visible as "14 → 12"
-  const [base] = useState(() => overallProgress(game.domains).level);
   const [name, setName] = useState("");
   const [del, setDel] = useState<string | null>(null);
   const [live, setLive] = useState("");
-  const now = overallProgress(game.domains).level;
-  // changes are scheduled for the day end, so show what the overall level will be then
-  const scheduled = game.pendingDomainChanges.length > 0;
-  const atDayEnd = overallProgress(domainsAfterChanges(game)).level;
+  const now = game.main.level;
   const leaving = game.pendingDomainChanges.filter((c) => c.kind === "delete").length;
   const lastOne = game.domains.length - leaving <= 1;
   const dupe = name.trim().length > 0 && domainNameTaken(game.domains, name);
   const target = game.domains.find((d) => d.id === del);
-  const afterDelete = target ? overallProgress(domainsAfterChanges(game).filter((d) => d.id !== target.id)).level : now;
 
   const [addError, setAddError] = useState("");
   const submitAdd = async () => {
@@ -46,8 +39,8 @@ export function DomainsCard() {
   return (
     <SystemWindow title="DOMAINS">
       <div className="pf-dtop">
-        <div className="cap" style={{ letterSpacing: ".14em" }}>WEIGHT 1 TO 10. HIGHER WEIGHT MOVES YOUR OVERALL LEVEL MORE. CHANGES AND DELETIONS TAKE EFFECT AT THE NEXT DAY END.</div>
-        <div className="pf-overall"><span className="cap">OVERALL LEVEL</span><b role="status" aria-label={scheduled ? `Overall level ${now}, ${atDayEnd} at day end` : `Overall level ${now}`}>{scheduled ? `${now} → ${atDayEnd} AT DAY END` : now !== base ? `${base} → ${now}` : now}</b></div>
+        <div className="cap" style={{ letterSpacing: ".14em" }}>WEIGHT 1 TO 10. HIGHER WEIGHT GIVES YOUR OVERALL LEVEL MORE XP FROM THAT DOMAIN&apos;S QUESTS. CHANGES AND DELETIONS TAKE EFFECT AT THE NEXT DAY END.</div>
+        <div className="pf-overall"><span className="cap">OVERALL LEVEL</span><b role="status" aria-label={`Overall level ${now}`}>{now}</b></div>
       </div>
       <ul className="pf-doms" aria-label="Domains">
         {game.domains.map((d) => {
@@ -91,7 +84,6 @@ export function DomainsCard() {
             <dt>Domain</dt><dd>{target.name.toUpperCase()}</dd>
             <dt>Level</dt><dd>{target.level}</dd>
             <dt>Weight</dt><dd>{target.weight}</dd>
-            <dt>Overall level at day end</dt><dd>{atDayEnd} → {afterDelete}</dd>
           </dl>
           <p className="pf-wipe-t">THIS WIPES</p>
           <ul className="pf-wipe">{WIPES.map((w) => <li key={w}><X size={16} strokeWidth={2.25} aria-hidden /><span>{w}</span></li>)}</ul>

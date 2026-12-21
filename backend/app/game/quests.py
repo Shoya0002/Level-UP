@@ -1,7 +1,7 @@
 """Daily quests and XP movement. Port of src/lib/game/quests.ts."""
 
 from app.game.history import log_ranks, log_xp
-from app.game.levels import apply_xp, overall_progress
+from app.game.levels import apply_xp, main_progress, main_share
 from app.game.ranks import rank_for_level
 from app.game.rules import DAILY_DRACHMAE, DAILY_XP, RANK_ORDER
 
@@ -24,10 +24,10 @@ def xp_at_stake(g: dict) -> int:
     return sum(daily_xp(q) for q in pending_dailies(g))
 
 
-def standing_events(before: list[dict], after: list[dict], lost: int = 0) -> list[dict]:
-    """Overall level / rank events caused by moving from one set of domains to another."""
-    b = overall_progress(before)
-    a = overall_progress(after)
+def standing_events(before: dict, after: dict, lost: int = 0) -> list[dict]:
+    """Main level / rank events caused by the main level ({"level", "xp"}) moving from `before` to `after`."""
+    b = main_progress(before)
+    a = main_progress(after)
     events: list[dict] = []
     if a["level"] > b["level"]:
         events.append({"type": "levelUp", "from": b["level"], "to": a["level"], "nextAt": a["need"]})
@@ -43,14 +43,19 @@ def standing_events(before: list[dict], after: list[dict], lost: int = 0) -> lis
 
 
 def gain_xp(domains: list[dict], domain_id: str, delta: int) -> list[dict]:
-    """Add (or, when negative, take away) XP in one domain. A card that says +50 gives that domain exactly +50;
-    the overall level then follows from the weighted average of the domains."""
+    """Add (or, when negative, take away) XP in one domain. A card that says +50 gives that domain exactly +50.
+    The main level moves separately, with gain_main."""
     if not any(x["id"] == domain_id for x in domains):
         return domains
     return [
         {**x, **apply_xp({"level": x["level"], "xp": x["xp"]}, delta)["next"]} if x["id"] == domain_id else x
         for x in domains
     ]
+
+
+def gain_main(main: dict, domains: list[dict], domain_id: str, delta: int) -> dict:
+    """The main level's share of XP earned (or lost) in a domain: see main_share."""
+    return apply_xp(main, main_share(domains, domain_id, delta))["next"]
 
 
 def complete_daily(g: dict, quest_id: str, at: int) -> dict:
@@ -60,9 +65,10 @@ def complete_daily(g: dict, quest_id: str, at: int) -> dict:
         return {"state": g, "events": []}
     xp = daily_xp(q)
     drachmae = DAILY_DRACHMAE.get(q["rank"], 0)
-    before = overall_progress(g["domains"])
+    before = main_progress(g["main"])
     domains = gain_xp(g["domains"], q["domainId"], xp)
-    after = overall_progress(domains)
+    main = gain_main(g["main"], g["domains"], q["domainId"], xp)
+    after = main_progress(main)
     leveled = after["level"] > before["level"]
     domain_name = next((d["name"] for d in g["domains"] if d["id"] == q["domainId"]), "")
     xp_to = before["need"] if leveled else after["xp"]
@@ -80,11 +86,12 @@ def complete_daily(g: dict, quest_id: str, at: int) -> dict:
             "toNext": max(0, before["need"] - xp_to),
             "nextLevel": before["level"] + 1,
         },
-        *standing_events(g["domains"], domains),
+        *standing_events(g["main"], main),
     ]
     state = {
         **g,
         "domains": domains,
+        "main": main,
         "drachmae": g["drachmae"] + drachmae,
         "dailyQuests": [{**x, "done": True} if x["id"] == quest_id else x for x in g["dailyQuests"]],
         "xpLog": log_xp(

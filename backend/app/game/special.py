@@ -3,7 +3,7 @@
 from collections.abc import Callable
 
 from app.game.history import log_ranks, log_xp
-from app.game.quests import gain_xp, standing_events
+from app.game.quests import gain_main, gain_xp, standing_events
 from app.game.ranks import eligibility, rank_for_level, roll_chest
 from app.game.rules import (
     DAILY_RANKS,
@@ -127,10 +127,12 @@ def _penalise(g: dict, q: dict, status: str, at: int) -> dict:
     """Failing a special quest (abandon or deadline) costs the same XP it would have paid."""
     xp = special_xp(q["rank"], q["durationDays"])
     domains = gain_xp(g["domains"], q["domainId"], -xp)
-    events = standing_events(g["domains"], domains, xp)
+    main = gain_main(g["main"], g["domains"], q["domainId"], -xp)
+    events = standing_events(g["main"], main, xp)
     state = {
         **_set_status(g, q["id"], {"status": status, "endedAt": at}),
         "domains": domains,
+        "main": main,
         "xpLog": log_xp(
             g, domains, {"at": at, "domainId": q["domainId"], "source": "penalty", "name": q["name"], "amount": -xp}
         ),
@@ -166,11 +168,13 @@ def complete_special(g: dict, qid: str, now: int, rand: Callable[[], float]) -> 
     xp = special_xp(q["rank"], q["durationDays"])
     drachmae = roll_chest(q["rank"], q["durationDays"], rand)
     domains = gain_xp(g["domains"], q["domainId"], xp)
+    main = gain_main(g["main"], g["domains"], q["domainId"], xp)
     lo, hi = chest_range_for(q["rank"], q["durationDays"])
-    standing = standing_events(g["domains"], domains)
+    standing = standing_events(g["main"], main)
     state = {
         **_set_status(g, qid, {"status": "completed", "endedAt": now, "reward": drachmae}),
         "domains": domains,
+        "main": main,
         "drachmae": g["drachmae"] + drachmae,
         "xpLog": log_xp(
             g, domains, {"at": now, "domainId": q["domainId"], "source": "special", "name": q["name"], "amount": xp}

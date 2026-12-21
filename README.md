@@ -71,7 +71,7 @@ The full rulebook, with every number and worked examples, is in [backend-logic.m
 | | |
 |---|---|
 | **Ranks** (overall level) | Peasant `E` 1–5 · Warrior `D` 6–15 · Knight `C` 16–30 · King `B` 31–50 · Monarch `A` 51–75 · Shadow Monarch `S` 76–100 |
-| **Overall level** | The weighted average of your domain levels (you set the weights, 1–10) |
+| **Overall level** | Its own XP: every quest adds its XP here too, more from heavier domains (you set the weights, 1–10) |
 | **Daily quest XP** | E 15 · D 30 · C 50, plus Drachmae 6 · 9 · 12 paid instantly |
 | **Special quest XP** | E 100 · D 250 · C 500 · B 1,200 · A 3,000 · S 7,000, with a small bonus for longer contracts (up to ×1.3 at 30 days) and a Drachmae chest on completion |
 | **Failing** | Costs the same XP it would have paid. Never costs Drachmae |

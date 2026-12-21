@@ -4,7 +4,7 @@ The rules here are pure. `award_titles` looks at the state and returns the title
 layer (app/service.py) stores them and tells the browser with a `titleAcquired` event. The state carries
 `titles` (earned entries, oldest first) and `equippedTitle` (a key or None)."""
 
-from app.game.levels import overall_progress
+from app.game.levels import main_progress
 from app.game.ranks import rank_for_level
 from app.game.rules import RANK_ORDER
 
@@ -106,7 +106,7 @@ def earned_keys(g: dict) -> list[str]:
     if phoenix:
         keys.append("phoenix")
 
-    overall = overall_progress(g["domains"])["level"]
+    overall = main_progress(g["main"])["level"]
     i = RANK_ORDER.index(rank_for_level(overall))
     keys += [f"rank:{r}" for r in RANK_ORDER[1 : i + 1]]
     if overall >= 100:

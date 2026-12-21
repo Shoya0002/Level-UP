@@ -3,9 +3,17 @@
 from datetime import datetime, timedelta, tzinfo
 
 from app.game.history import date_key, log_ranks, log_xp
-from app.game.levels import overall_progress
+from app.game.levels import main_progress
 from app.game.profile import apply_domain_changes
-from app.game.quests import active_dailies, daily_xp, gain_xp, pending_dailies, standing_events, xp_at_stake
+from app.game.quests import (
+    active_dailies,
+    daily_xp,
+    gain_main,
+    gain_xp,
+    pending_dailies,
+    standing_events,
+    xp_at_stake,
+)
 from app.game.rules import AMBER_WINDOW_MS, DAILY_DRACHMAE, DAY_END_LOCK_MS, DAY_MS
 
 
@@ -25,17 +33,17 @@ def _ms(d: datetime) -> int:
 
 
 def risk_state(g: dict, now: int) -> dict:
-    """amber: under 2 h left and XP at stake. red: failing every pending daily would drop the overall level.
+    """amber: under 2 h left and XP at stake. red: failing every pending daily would drop the main level.
     Returns {"tone", "riskXp", "lowerLevel"}."""
     risk_xp = xp_at_stake(g)
-    overall = overall_progress(g["domains"])
+    overall = main_progress(g["main"])
     if risk_xp == 0 or g["dayEndsAt"] - now > AMBER_WINDOW_MS:
         return {"tone": "none", "riskXp": risk_xp, "lowerLevel": max(1, overall["level"] - 1)}
-    # Play the penalties on a copy, so the warning is exact: it is red only when the overall level really would fall.
-    after = g["domains"]
+    # Play the penalties on a copy, so the warning is exact: it is red only when the main level really would fall.
+    after = g["main"]
     for q in pending_dailies(g):
-        after = gain_xp(after, q["domainId"], -daily_xp(q))
-    lower = overall_progress(after)["level"]
+        after = gain_main(after, g["domains"], q["domainId"], -daily_xp(q))
+    lower = after["level"]
     if lower < overall["level"]:
         return {"tone": "red", "riskXp": risk_xp, "lowerLevel": lower}
     return {"tone": "amber", "riskXp": risk_xp, "lowerLevel": overall["level"]}
@@ -51,6 +59,7 @@ def end_day(g: dict, tz: tzinfo) -> dict:
     starts with a clean list. Returns {"state", "events"}."""
     quests = active_dailies(g)
     domains = g["domains"]
+    main = g["main"]
     gained = 0
     lost = 0
     drachmae = 0
@@ -62,6 +71,7 @@ def end_day(g: dict, tz: tzinfo) -> dict:
             drachmae += DAILY_DRACHMAE.get(q["rank"], 0)
         else:
             lost += xp
+            main = gain_main(main, domains, q["domainId"], -xp)
             domains = gain_xp(domains, q["domainId"], -xp)
             xp_log = log_xp(
                 {**g, "xpLog": xp_log},
@@ -75,12 +85,11 @@ def end_day(g: dict, tz: tzinfo) -> dict:
                 },
             )
     done = sum(1 for q in quests if q["done"])
-    # Scheduled weight changes and deletions land after the day's penalties, so they can not dodge a demotion.
-    changed = apply_domain_changes({**g, "domains": domains, "xpLog": xp_log})
+    # Scheduled weight changes and deletions land after the day's penalties (they do not move the main level).
+    changed = apply_domain_changes({**g, "domains": domains, "main": main, "xpLog": xp_log})
     final_domains = changed["domains"]
-    after = overall_progress(final_domains)
-    # Report the penalties first, then whatever the scheduled changes did on top (a reweight can not hide a demotion).
-    events = [*standing_events(g["domains"], domains, lost), *standing_events(domains, final_domains)]
+    after = main_progress(main)
+    events = standing_events(g["main"], main, lost)
     # A day-end time chosen today starts now: it sets the end of the new day, and then it is the normal time.
     next_day_end = g["settings"].get("nextDayEnd")
     next_end = next_day_end_at(g["dayEndsAt"], next_day_end, tz) if next_day_end else g["dayEndsAt"] + DAY_MS

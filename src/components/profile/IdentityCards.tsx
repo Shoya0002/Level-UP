@@ -9,7 +9,7 @@ import { RankBadge } from "@/components/ui/RankBadge";
 import { SystemWindow } from "@/components/ui/SystemWindow";
 import { playSound } from "@/lib/fx/audio";
 import { MAX_NICKNAME, type IdentityErrors } from "@/lib/game/profile";
-import { overallProgress } from "@/lib/game/levels";
+import { mainProgress } from "@/lib/game/levels";
 import { rankForLevel, rankTitle } from "@/lib/game/ranks";
 import type { GameState } from "@/lib/game/types";
 import { GENDERS } from "@/lib/validation/details";
@@ -89,7 +89,7 @@ function AvatarPicker({ value, onPick, onClose }: { value: Pick<Identity, "avata
 
 export function PlayerCard({ game, id, errors, onChange }: { game: GameState; id: Identity; errors: IdentityErrors; onChange: (p: Partial<Identity>) => void }) {
   const [picking, setPicking] = useState(false);
-  const o = overallProgress(game.domains);
+  const o = mainProgress(game.main);
   const rank = rankForLevel(o.level);
   return (
     <SystemWindow title="PLAYER">

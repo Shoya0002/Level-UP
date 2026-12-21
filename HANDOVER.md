@@ -10,7 +10,7 @@ What this build is: the full frontend, running on in-memory sample data. A reloa
 
 ## What is a placeholder
 - **Game numbers are now the agreed ones** (2026-12-17, see `backend-logic.md`), all in `src/lib/game/rules.ts` and mirrored in `backend/app/game/rules.py`: XP curve, rank bands, daily and special XP, duration bonus, chest ranges, potion price bands. Change both files together; `npm test` and `uv run pytest` fail if they differ (see Parity below). Still placeholder: risk windows (`AMBER_WINDOW_MS`, `DAY_END_LOCK_MS`).
-- **Quest XP goes straight into the quest's domain** (`gainXp`). The Home bar moves by that domain's weighted share.
+- **Quest XP goes straight into the quest's domain** (`gainXp`) **and into the main level's own XP pool** (`gainMain`, `state.main`), scaled by `mainShare`: quest XP × domain weight ÷ average weight (equal weights: exactly the card's XP).
 - **SYSTEM SUGGESTS** hints on Stats (`suggest.ts`) and the "total XP" figure on Stats.
 - **Mock data**: `src/mocks/scenarios/index.ts` (default player, about 90 days of history, 10 potions, and the preview states).
 - **Terms and conditions**: a placeholder sheet. **Avatars**: seven placeholder glyphs (the real ones were not supplied).

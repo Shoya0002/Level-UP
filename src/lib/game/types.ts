@@ -123,6 +123,8 @@ export interface GameState {
   settings: Settings;
   drachmae: number;
   domains: Domain[];
+  /** The main level's own XP pool. Quests add to it, scaled by their domain's weight (levels.ts `mainShare`). */
+  main: { level: number; xp: number };
   dailyQuests: DailyQuest[];
   specialQuests: SpecialQuest[];
   /** Potions the player has listed in the Marketplace. */
@@ -138,7 +140,7 @@ export interface GameState {
   /** epoch ms: "now" for this state, and when the current day ends. */
   now: number;
   dayEndsAt: number;
-  /** Overall standing at the start of today (the Daily Report compares it with the end of the day). */
+  /** Main level standing at the start of today (the Daily Report compares it with the end of the day). */
   dayStart: { level: number; xp: number; need: number };
   /** Days that ended and whose report the player has not seen yet, oldest first. Several queue up after missed days. */
   pendingReports: DailyReport[];

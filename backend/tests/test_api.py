@@ -171,6 +171,11 @@ def set_domain_level(db, uid, name: str, level: int, xp: int = 0) -> None:
     db.commit()
 
 
+def set_main_level(db, uid, level: int, xp: int = 0) -> None:
+    db.execute(update(Player).where(Player.id == uid).values(main_level=level, main_xp=xp))
+    db.commit()
+
+
 def new_day(api: Api, clock: Clock) -> dict:
     """Move past the first day end so quests created today count."""
     clock.ms = FIRST_DAY_END + HOUR
@@ -367,8 +372,12 @@ def test_missed_days_end_in_order_with_the_full_penalty(me, clock):
     assert len(s["days"]) == 3 and s["dayEndsAt"] == FIRST_DAY_END + 4 * DAY
     assert [e["source"] for e in s["xpLog"]].count("penalty") == 6
     assert s["dayStart"] == {"level": 1, "xp": 0, "need": 39}
-    # the overall level stayed at 1, so only the first perfect day is announced (the Awakened title)
-    assert [e["key"] for e in r.json()["events"]] == ["awakened"]
+    # the perfect day lifted the main level to 2 and the two failed days took it back: one drop for the whole gap,
+    # then the Awakened title for the first perfect day
+    assert s["main"] == {"level": 1, "xp": 0}
+    events = r.json()["events"]
+    assert [e["type"] for e in events] == ["levelDown", "titleAcquired"]
+    assert (events[0]["from"], events[0]["to"], events[1]["key"]) == (2, 1, "awakened")
     # asking again does not end the days twice
     again = me.get("/state").json()
     assert again["state"] == s and again["events"] == []
@@ -377,6 +386,7 @@ def test_missed_days_end_in_order_with_the_full_penalty(me, clock):
 def test_a_long_absence_announces_the_level_drop_once(me, clock, db):
     set_domain_level(db, me.uid, "Fitness", 5)
     set_domain_level(db, me.uid, "Studies", 5)
+    set_main_level(db, me.uid, 5)
     for name in ("A one", "B two", "C three"):
         add_daily(me, name)
     new_day(me, clock)
@@ -639,9 +649,10 @@ def test_a_new_day_end_time_starts_with_the_next_day(me, clock):
 # ----------------------------------------------------------------------------------------------- domains
 
 
-def test_adding_a_domain_can_demote(me, db):
+def test_adding_a_domain_does_not_move_the_main_level(me, db):
     set_domain_level(db, me.uid, "Fitness", 20)
     set_domain_level(db, me.uid, "Studies", 20)
+    set_main_level(db, me.uid, 20)
     r = me.post("/domains", {"name": "Career"})
     assert r.status_code == 201, r.text
     s = r.json()["state"]
@@ -652,9 +663,10 @@ def test_adding_a_domain_can_demote(me, db):
         "level": 1,
         "xp": 0,
     }
-    types = [e["type"] for e in r.json()["events"]]
-    assert "levelDown" in types and "rankDown" in types
-    assert [(x["kind"], x["from"], x["to"]) for x in s["rankHistory"]] == [("down", "C", "D")]
+    # the main level has its own XP: a new level-1 domain does not pull it down (only the rank titles for the
+    # level the test set are awarded)
+    assert {e["type"] for e in r.json()["events"]} == {"titleAcquired"}
+    assert s["main"] == {"level": 20, "xp": 0} and s["rankHistory"] == []
     assert me.post("/domains", {"name": " career "}).status_code == 422
 
 

@@ -152,6 +152,7 @@ export function buildBackup(g: GameState, now: number) {
     player: g.player,
     settings: g.settings,
     drachmae: g.drachmae,
+    main: g.main,
     domains: g.domains,
     pendingDomainChanges: g.pendingDomainChanges,
     dailyQuests: g.dailyQuests,

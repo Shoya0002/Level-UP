@@ -52,7 +52,7 @@ describe("history is written by actions", () => {
   it("a rank change is written to the rank history", () => {
     // push the player over the D to E line (level 6 to 5) with a failed day on a level-6 player
     let g = g0();
-    g = { ...g, domains: g.domains.map((d) => ({ ...d, level: 6, xp: 0 })) };
+    g = { ...g, domains: g.domains.map((d) => ({ ...d, level: 6, xp: 0 })), main: { level: 6, xp: 0 } };
     g = { ...g, dayStart: { level: 6, xp: 0, need: 102 } };
     const r = endDay(g).state;
     expect(r.rankHistory.at(-1)).toMatchObject({ kind: "down", from: "D", to: "E", at: g.dayEndsAt });
@@ -133,7 +133,7 @@ describe("day-end time", () => {
 describe("backup", () => {
   it("contains the whole session and nothing from the dev tools", () => {
     const b = buildBackup(g0(), NOW);
-    expect(Object.keys(b).sort()).toEqual(["app", "dailyQuests", "domains", "drachmae", "exportedAt", "history", "inventory", "pendingDomainChanges", "player", "potions", "retired", "settings", "specialQuests", "version"]);
+    expect(Object.keys(b).sort()).toEqual(["app", "dailyQuests", "domains", "drachmae", "exportedAt", "history", "inventory", "main", "pendingDomainChanges", "player", "potions", "retired", "settings", "specialQuests", "version"]);
     expect(Object.keys(b.history)).toEqual(["days", "xpLog", "rankHistory"]);
     expect(b.exportedAt).toBe(new Date(NOW).toISOString());
     expect(() => JSON.stringify(b)).not.toThrow();

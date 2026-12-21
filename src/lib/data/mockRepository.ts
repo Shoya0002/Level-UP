@@ -61,6 +61,7 @@ function onboard(d: Draft, g: GameState): Result {
       avatarUrl: d.avatarId === "up" ? d.uploadUrl : undefined,
     },
     domains: d.domains.map((x) => ({ id: x.id, name: x.name, weight: x.weight, level: 1, xp: 0 })),
+    main: { level: 1, xp: 0 },
     dailyQuests: [],
     specialQuests: [],
     potions: [],

@@ -76,13 +76,16 @@ class Player(Base):
     guide_seen: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
     drachmae: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # The main level's own XP pool (quests add to it, scaled by their domain's weight)
+    main_level: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    main_xp: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
     # Day clock. Timezone comes from the browser (IANA name); day_end is local "HH:MM".
     timezone: Mapped[str] = mapped_column(Text, default="UTC", server_default="UTC")
     day_end: Mapped[str] = mapped_column(String(5), default="00:00", server_default="00:00")
     next_day_end: Mapped[str | None] = mapped_column(String(5))
     day_ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
-    # Overall standing at the start of the current day: {"level", "xp", "need"}
+    # Main level standing at the start of the current day: {"level", "xp", "need"}
     day_start: Mapped[dict | None] = mapped_column(JSONB)
 
     # Settings

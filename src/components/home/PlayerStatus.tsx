@@ -1,6 +1,6 @@
 "use client";
 
-import { overallProgress } from "@/lib/game/levels";
+import { mainProgress } from "@/lib/game/levels";
 import type { Risk } from "@/lib/game/day";
 import { rankForLevel, rankTitle } from "@/lib/game/ranks";
 import { MAX_LEVEL } from "@/lib/game/rules";
@@ -12,7 +12,7 @@ import { XpBar } from "@/components/ui/XpBar";
 import { EquippedTitle } from "@/components/profile/EquippedTitle";
 
 export function PlayerStatus({ game, risk }: { game: GameState; risk: Risk }) {
-  const o = overallProgress(game.domains);
+  const o = mainProgress(game.main);
   const rank = rankForLevel(o.level);
   const maxed = o.level >= MAX_LEVEL;
   const lit = Math.round((o.xp / o.need) * 25);

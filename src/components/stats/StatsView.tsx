@@ -6,7 +6,7 @@ import { RankBadge } from "@/components/ui/RankBadge";
 import { SystemWindow } from "@/components/ui/SystemWindow";
 import { XpBar } from "@/components/ui/XpBar";
 import { dateKey, dayStatus, type DayStatus } from "@/lib/game/history";
-import { overallProgress } from "@/lib/game/levels";
+import { mainProgress } from "@/lib/game/levels";
 import { rankForLevel, rankTitle } from "@/lib/game/ranks";
 import { MAX_LEVEL, RANK_ORDER, specialXpFor, xpToNextLevel, type RankId } from "@/lib/game/rules";
 import type { GameState, SpecialQuest } from "@/lib/game/types";
@@ -18,14 +18,14 @@ import { DaySheet, DomainSheet } from "./Sheets";
 
 /** XP earned over the whole game so far: every finished level plus the progress inside the current one (placeholder maths). */
 const totalXp = (g: GameState): number => {
-  const o = overallProgress(g.domains);
+  const o = mainProgress(g.main);
   let t = o.xp;
   for (let l = 1; l < o.level; l++) t += xpToNextLevel(l);
   return t;
 };
 
 function Master({ game }: { game: GameState }) {
-  const o = overallProgress(game.domains);
+  const o = mainProgress(game.main);
   const rank = rankForLevel(o.level);
   const maxed = o.level >= MAX_LEVEL;
   return (

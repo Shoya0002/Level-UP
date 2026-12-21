@@ -17,7 +17,7 @@ from app.avatar import process_avatar
 from app.config import Settings, get_settings
 from app.db import get_db
 from app.game.day import day_end_locked, next_day_end_at
-from app.game.levels import overall_progress
+from app.game.levels import main_progress
 from app.game.potions import buy_potion, consume_potion, create_potion, delete_potion, edit_potion, find_potion
 from app.game.profile import (
     add_domain,
@@ -65,7 +65,6 @@ from app.service import (
     get_clock,
     get_rand,
     get_runner,
-    log_standing_change,
     new_uuid,
     parse_id,
 )
@@ -169,7 +168,8 @@ def onboarding(body: OnboardingIn, r: Runner = Depends(get_runner)) -> dict:
             **res["state"],
             "onboarded": True,
             "domains": domains,
-            "dayStart": overall_progress(domains),
+            "main": {"level": 1, "xp": 0},
+            "dayStart": main_progress({"level": 1, "xp": 0}),
             "dayEndsAt": next_day_end_at(c.now, g["settings"]["dayEnd"], c.tz),
         }
         return {"state": state}
@@ -492,9 +492,8 @@ def new_domain(body: DomainNameIn, r: Runner = Depends(get_runner)) -> dict:
         res = add_domain(g, body.name, new_uuid)
         if res.get("error"):
             return res
-        # A new domain starts at level 1 and counts at once, so it can lower the overall level and rank.
-        change = log_standing_change(g, res["state"]["domains"], c.now)
-        return {"state": {**res["state"], "rankHistory": change["rankHistory"]}, "events": change["events"]}
+        # A new domain starts at level 1. The main level has its own XP, so adding one does not move it.
+        return {"state": res["state"]}
 
     return r.run(act)
 
@@ -555,6 +554,7 @@ def export_data(r: Runner = Depends(get_runner)) -> JSONResponse:
         "player": g["player"],
         "settings": g["settings"],
         "drachmae": g["drachmae"],
+        "main": g["main"],
         "domains": g["domains"],
         "pendingDomainChanges": g["pendingDomainChanges"],
         "dailyQuests": g["dailyQuests"],

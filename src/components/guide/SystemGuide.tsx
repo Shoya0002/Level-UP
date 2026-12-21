@@ -46,9 +46,9 @@ const PAGES: Page[] = [
   {
     icon: TrendingUp,
     title: "XP, levels and ranks",
-    lead: "Every quest feeds the domain it belongs to.",
+    lead: "Every quest feeds the domain it belongs to, and your overall level.",
     points: [
-      "Your overall level is the weighted average of your domains.",
+      "Your overall level gets the quest's XP too: more from heavier domains, less from lighter ones.",
       `Ranks climb from ${RANKS.E.title} to ${RANKS.S.title}. Levels and ranks can fall too.`,
       "Press and hold the XP bar on Home to see exact numbers.",
       "An amber bar means XP is at stake. A red bar means failing would drop you a level.",

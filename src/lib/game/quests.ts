@@ -1,6 +1,6 @@
 import type { GameEvent } from "./events";
 import { logRanks, logXp } from "./history";
-import { applyXp, overallProgress } from "./levels";
+import { applyXp, mainProgress, mainShare, type MainLevel } from "./levels";
 import { rankForLevel } from "./ranks";
 import { DAILY_DRACHMAE, DAILY_XP, RANK_ORDER } from "./rules";
 import type { DailyQuest, Domain, GameState } from "./types";
@@ -18,10 +18,10 @@ export const dailyXp = (q: DailyQuest): number => DAILY_XP[q.rank] ?? 0;
 /** XP the player could lose if every pending daily quest is failed. */
 export const xpAtStake = (g: GameState): number => pendingDailies(g).reduce((a, q) => a + dailyXp(q), 0);
 
-/** Overall level / XP / rank events caused by moving from one set of domains to another. */
-export function standingEvents(before: Domain[], after: Domain[], lost = 0): GameEvent[] {
-  const b = overallProgress(before);
-  const a = overallProgress(after);
+/** Main level / rank events caused by the main level moving from `before` to `after`. */
+export function standingEvents(before: MainLevel, after: MainLevel, lost = 0): GameEvent[] {
+  const b = mainProgress(before);
+  const a = mainProgress(after);
   const events: GameEvent[] = [];
   if (a.level > b.level) events.push({ type: "levelUp", from: b.level, to: a.level, nextAt: a.need });
   if (a.level < b.level) events.push({ type: "levelDown", from: b.level, to: a.level, lost });
@@ -32,11 +32,16 @@ export function standingEvents(before: Domain[], after: Domain[], lost = 0): Gam
   return events;
 }
 
-/** Add (or, when negative, take away) XP in one domain. A card that says +50 gives that domain exactly +50;
- * the overall level then follows from the weighted average of the domains. */
+/** Add (or, when negative, take away) XP in one domain. A card that says +50 gives that domain exactly +50.
+ * The main level moves separately, with `gainMain`. */
 export function gainXp(domains: Domain[], domainId: string, delta: number): Domain[] {
   if (!domains.some((x) => x.id === domainId)) return domains;
   return domains.map((x) => (x.id === domainId ? { ...x, ...applyXp({ level: x.level, xp: x.xp }, delta).next } : x));
+}
+
+/** The main level's share of XP earned (or lost) in a domain: see `mainShare`. */
+export function gainMain(main: MainLevel, domains: Domain[], domainId: string, delta: number): MainLevel {
+  return applyXp(main, mainShare(domains, domainId, delta)).next;
 }
 
 /** The player completed a daily quest (after the 1.2 s press-and-hold). */
@@ -45,9 +50,10 @@ export function completeDaily(g: GameState, questId: string, at: number = Date.n
   if (!q || q.done || q.startsTomorrow) return { state: g, events: [] };
   const xp = dailyXp(q);
   const drachmae = DAILY_DRACHMAE[q.rank] ?? 0;
-  const before = overallProgress(g.domains);
+  const before = mainProgress(g.main);
   const domains = gainXp(g.domains, q.domainId, xp);
-  const after = overallProgress(domains);
+  const main = gainMain(g.main, g.domains, q.domainId, xp);
+  const after = mainProgress(main);
   const leveled = after.level > before.level;
   const domainName = g.domains.find((d) => d.id === q.domainId)?.name ?? "";
   const xpTo = leveled ? before.need : after.xp;
@@ -65,12 +71,13 @@ export function completeDaily(g: GameState, questId: string, at: number = Date.n
       toNext: Math.max(0, before.need - xpTo),
       nextLevel: before.level + 1,
     },
-    ...standingEvents(g.domains, domains),
+    ...standingEvents(g.main, main),
   ];
   return {
     state: {
       ...g,
       domains,
+      main,
       drachmae: g.drachmae + drachmae,
       dailyQuests: g.dailyQuests.map((x) => (x.id === questId ? { ...x, done: true } : x)),
       xpLog: logXp(g, domains, { at, domainId: q.domainId, source: "daily", name: q.name, amount: xp }),

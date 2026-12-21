@@ -11,10 +11,10 @@ import { dirname, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildScenario } from "@/mocks/scenarios";
 import { endDay, dayEndLocked, nextDayEndAt, riskState } from "./day";
-import { applyXp, levelProgress, overallLevel, overallProgress } from "./levels";
+import { applyXp, levelProgress, mainFromDomains, mainProgress, mainShare, overallLevel, overallProgress } from "./levels";
 import { buyPotion, consumePotion, createPotion, deletePotion, editPotion, findPotion, validPrice } from "./potions";
 import { addDomain, applyDomainChanges, cancelDomainChange, deleteDomain, domainsAfterChanges, scheduleDeleteDomain, setDayEnd, setDomainWeight, updatePlayer, validateIdentity } from "./profile";
-import { completeDaily, gainXp, standingEvents } from "./quests";
+import { completeDaily, gainMain, gainXp, standingEvents } from "./quests";
 import { eligibility, rankForLevel, rollChest } from "./ranks";
 import { chestRangeFor, RANK_ORDER, SPECIAL_DURATIONS, specialXpFor, xpToNextLevel } from "./rules";
 import { abandonSpecial, acceptSpecial, completeSpecial, createDaily, createSpecial, dailyRanks, editSpecial, expireSpecials, specialRanks } from "./special";
@@ -50,10 +50,10 @@ const states: Record<string, GameState> = {
   fresh: state("fresh"),
   // three dailies pending, every domain exactly level 14: any penalty lowers the overall level
   redFailed: (() => { const g = state("red"); return { ...g, dailyQuests: g.dailyQuests.map((q) => ({ ...q, done: false })) }; })(),
-  // every domain one XP short of level 15
-  edge: { ...base, domains: base.domains.map((d) => ({ ...d, level: 14, xp: 225 })) },
+  // every domain and the main level one XP short of level 15
+  edge: { ...base, domains: base.domains.map((d) => ({ ...d, level: 14, xp: 225 })), main: { level: 14, xp: 225 } },
   // domains at the bottom of each rank band
-  peasant: { ...base, domains: base.domains.map((d, i) => ({ ...d, level: i === 0 ? 3 : 1, xp: 0 })) },
+  peasant: (() => { const d = base.domains.map((x, i) => ({ ...x, level: i === 0 ? 3 : 1, xp: 0 })); return { ...base, domains: d, main: mainFromDomains(d) }; })(),
   // a weight change and a deletion already scheduled
   scheduled: { ...base, pendingDomainChanges: [{ domainId: "d-fit", kind: "weight", weight: 2 }, { domainId: "d-cre", kind: "delete" }] },
   // a day-end time change is waiting
@@ -93,10 +93,18 @@ for (const r of RANK_ORDER) for (const p of [0, 19, 20, 60, 61, 150, 151, 2000, 
 
 // quests
 for (const [id, delta] of [["d-fit", 50], ["d-cre", 50], ["d-fit", -50], ["d-stu", -5000], ["nope", 10], ["d-car", 100000]] as const) add("gainXp", [id, delta], "default", `gainXp ${id} ${delta}`);
-add("standingEvents", [states.red.domains, gainXp(states.red.domains, "d-fit", -50), 50], undefined, "standingEvents level down");
-add("standingEvents", [states.edge.domains, gainXp(states.edge.domains, "d-fit", 50)], undefined, "standingEvents level up");
-add("standingEvents", [states.peasant.domains, states.edge.domains], undefined, "standingEvents rank up");
-add("standingEvents", [states.edge.domains, states.peasant.domains, 99], undefined, "standingEvents rank down");
+add("standingEvents", [states.red.main, gainMain(states.red.main, states.red.domains, "d-fit", -50), 50], undefined, "standingEvents level down");
+add("standingEvents", [states.edge.main, gainMain(states.edge.main, states.edge.domains, "d-fit", 50)], undefined, "standingEvents level up");
+add("standingEvents", [states.peasant.main, states.edge.main], undefined, "standingEvents rank up");
+add("standingEvents", [states.edge.main, states.peasant.main, 99], undefined, "standingEvents rank down");
+for (const [id, delta] of [["d-fit", 50], ["d-cre", 50], ["d-fin", 30], ["d-fit", -50], ["d-cre", -7], ["d-stu", 1], ["d-stu", 0], ["nope", 10], ["d-car", 100000]] as const) {
+  add("mainShare", [id, delta], "default", `mainShare ${id} ${delta}`);
+  add("gainMain", [id, delta], "default", `gainMain ${id} ${delta}`);
+}
+for (const doms of [[{ id: "a", weight: 5 }, { id: "b", weight: 5 }], [{ id: "a", weight: 1 }, { id: "b", weight: 10 }, { id: "c", weight: 4 }], [{ id: "a", weight: 3 }, { id: "b", weight: 0 }, { id: "c", weight: 11 }], [{ id: "a", weight: 7 }]]) {
+  for (const delta of [30, -30, 15, 1, 7000]) add("mainShareList", [doms, "a", delta]);
+}
+for (const m of [{ level: 14, xp: 113 }, { level: 100, xp: 5 }, { level: 1, xp: 0 }]) add("mainProgress", [m]);
 for (const id of ["q1", "q2", "q3", "q4", "nope"]) add("completeDaily", [id, NOW], "default", `completeDaily ${id}`);
 add("completeDaily", ["q1", NOW], "edge", "completeDaily level up");
 add("completeDaily", ["q1", NOW], "level100", "completeDaily at level 100");
@@ -198,7 +206,7 @@ for (const [st, days] of [["default", 0], ["default", 1], ["default", 3], ["red"
 states.retiredP7 = { ...base, potions: base.potions.filter((p) => p.id !== "p7"), retired: base.potions.filter((p) => p.id === "p7") };
 states.oneLeft = { ...base, domains: [base.domains[3]], dailyQuests: [], specialQuests: [] };
 states.allDelete = { ...base, pendingDomainChanges: base.domains.map((d) => ({ domainId: d.id, kind: "delete" as const })) };
-states.padded = { ...states.red, domains: states.red.domains.map((d) => ({ ...d, xp: 200 })) };
+states.padded = { ...states.red, main: { level: 14, xp: 200 } };
 states["sched-demotion"] = { ...states.redFailed, pendingDomainChanges: [{ domainId: "d-car", kind: "weight", weight: 10 }, { domainId: "d-cre", kind: "delete" }] };
 states.newPlayer = buildScenario("newPlayer", NOW);
 // every domain level 14 with 0 XP and a 500 XP rank C special running: failing it drops the overall level
@@ -223,6 +231,10 @@ function run(c: Case): unknown {
     case "validPrice": return validPrice(a[0], a[1]);
     case "gainXp": return gainXp(G.domains, a[0], a[1]);
     case "standingEvents": return standingEvents(a[0], a[1], a[2]);
+    case "mainShare": return mainShare(G.domains, a[0], a[1]);
+    case "mainShareList": return mainShare(a[0], a[1], a[2]);
+    case "gainMain": return gainMain(G.main, G.domains, a[0], a[1]);
+    case "mainProgress": return mainProgress(a[0]);
     case "completeDaily": return completeDaily(G, a[0], a[1]);
     case "specialRanks": return specialRanks(G, a[0]);
     case "dailyRanks": return dailyRanks(G, a[0]);

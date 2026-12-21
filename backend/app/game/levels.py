@@ -48,6 +48,35 @@ def overall_level(domains: list[dict]) -> int:
     return overall_progress(domains)["level"]
 
 
+def main_progress(m: dict) -> dict:
+    """The main level (its own XP pool) with the XP its next level needs: {"level", "xp", "need"}."""
+    level = m["level"]
+    return {"level": level, "xp": 0 if level >= MAX_LEVEL else m["xp"], "need": xp_to_next_level(level)}
+
+
+def _clamp_weight(w: float) -> int:
+    return min(WEIGHT_MAX, max(WEIGHT_MIN, math.floor(w + 0.5)))
+
+
+def main_share(domains: list[dict], domain_id: str, delta: int) -> int:
+    """XP the main level gets when a domain gains (or, negative, loses) `delta`: scaled by that domain's weight
+    against the average weight, so with equal weights it is exactly `delta`. Rounded half away from zero in whole
+    numbers (no float drift between the two implementations), so a penalty takes back exactly what the reward gave."""
+    d = next((x for x in domains if x["id"] == domain_id), None)
+    if d is None or delta == 0:
+        return 0
+    total = sum(_clamp_weight(x["weight"]) for x in domains)
+    num = abs(delta) * _clamp_weight(d["weight"]) * len(domains)
+    share = (2 * num + total) // (2 * total)
+    return -share if delta < 0 else share
+
+
+def main_from_domains(domains: list[dict]) -> dict:
+    """The weighted average of the domains as a main level. Only seeds the pool (players from before it existed)."""
+    o = overall_progress(domains)
+    return {"level": o["level"], "xp": o["xp"]}
+
+
 def level_progress(domain: dict) -> float:
     """0..1 share of the current level already earned."""
     if domain["level"] >= MAX_LEVEL:

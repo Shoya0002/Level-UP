@@ -5,7 +5,7 @@ import { AlertTriangle, BookOpen, Check, ChevronDown, Download, FileText, Lock, 
 import { Modal, Sheet } from "@/components/ui/Layer";
 import { SystemWindow } from "@/components/ui/SystemWindow";
 import { dayEndLocked } from "@/lib/game/day";
-import { overallProgress } from "@/lib/game/levels";
+import { mainProgress } from "@/lib/game/levels";
 import { DAY_END_OPTIONS, formatClock } from "@/lib/game/profile";
 import { USE_API } from "@/lib/data";
 import { rankForLevel, rankTitle } from "@/lib/game/ranks";
@@ -177,7 +177,7 @@ export function DangerCard({ game }: { game: GameState }) {
   const [gone, setGone] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const o = overallProgress(game.domains);
+  const o = mainProgress(game.main);
   const confirm = async () => {
     if (busy) return;
     setBusy(true);
